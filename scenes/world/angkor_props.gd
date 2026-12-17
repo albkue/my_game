@@ -596,29 +596,48 @@ static func scatter_district_grass(parent: Node3D, map_rows: Array[String]) -> v
 	parent.add_child(mmi)
 
 
-## Dense lush green estate-garden canopy trees rising behind the east/north perimeter wall
-## so the player literally sees the shockingly green watered estate gardens in dry season!
+## Dense lush green estate-garden tropical canopy tree using layered alpha-cutout foliage cards
+## (no plastic green spheres!) rising behind the estate wall.
 static func add_lush_tree(parent: Node3D, at: Vector3, scale_val := 1.0, seed_val := 50) -> void:
 	var root := Node3D.new()
 	root.position = at
 	root.scale = Vector3.ONE * scale_val
 	parent.add_child(root)
 	var trunk := make_textured_material("palm_trunk", COL_PALM_TRUNK, 0.92)
-	var foliage_dark := mat_simple("garden_tree_dark", Color(0.16, 0.34, 0.13), 0.88)
-	var foliage_mid := mat_simple("garden_tree_mid", Color(0.24, 0.44, 0.17), 0.85)
-	_add_cyl(root, 0.18, 0.26, 2.8, Vector3(0, 1.4, 0), trunk, Vector3.ZERO, 7)
+	var frond_tex := AssetLoader.load_texture("palm_frond", "albedo")
+	var mat_dark: StandardMaterial3D = _mat_cache.get("lush_tree_card_dark")
+	var mat_mid: StandardMaterial3D = _mat_cache.get("lush_tree_card_mid")
+	if mat_dark == null:
+		mat_dark = StandardMaterial3D.new()
+		mat_dark.albedo_texture = frond_tex
+		mat_dark.albedo_color = Color(0.72, 0.86, 0.65)
+		mat_dark.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		mat_dark.alpha_scissor_threshold = 0.40
+		mat_dark.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mat_dark.roughness = 0.85
+		_mat_cache["lush_tree_card_dark"] = mat_dark
+	if mat_mid == null:
+		mat_mid = mat_dark.duplicate()
+		mat_mid.albedo_color = Color(0.95, 1.05, 0.78)
+		_mat_cache["lush_tree_card_mid"] = mat_mid
+
+	_add_cyl(root, 0.14, 0.24, 2.9, Vector3(0, 1.45, 0), trunk, Vector3.ZERO, 7)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_val
-	for i in 5:
-		var ang := float(i) / 5.0 * TAU
-		var s := SphereMesh.new()
-		s.radius = rng.randf_range(0.95, 1.45)
-		s.height = s.radius * 1.4
-		var n := MeshInstance3D.new()
-		n.mesh = s
-		n.material_override = foliage_mid if i % 2 == 0 else foliage_dark
-		n.position = Vector3(cos(ang) * 0.65, 2.9 + rng.randf_range(-0.3, 0.55), sin(ang) * 0.65)
-		root.add_child(n)
+	# 14 crossed leafy canopy planes arranged in an organic tropical dome.
+	for i in 14:
+		var ang := (float(i) / 14.0) * TAU + rng.randf_range(-0.2, 0.2)
+		var ring_r := rng.randf_range(0.25, 1.15)
+		var y := rng.randf_range(2.35, 3.65)
+		var plane := PlaneMesh.new()
+		var sz := rng.randf_range(1.6, 2.35)
+		plane.size = Vector2(sz, sz)
+		var leaf := MeshInstance3D.new()
+		leaf.mesh = plane
+		leaf.material_override = mat_mid if i % 2 == 0 else mat_dark
+		leaf.position = Vector3(cos(ang) * ring_r, y, sin(ang) * ring_r)
+		leaf.rotation = Vector3(rng.randf_range(-0.65, 0.65), ang, rng.randf_range(-0.55, 0.55))
+		root.add_child(leaf)
 
 
 ## Water gate masonry piers & timber winch beam flanking a 2-tile canal mouth (G).

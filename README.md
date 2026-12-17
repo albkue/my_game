@@ -41,7 +41,7 @@ The entire **10-day Act 1 vertical slice** is playable from title screen to act 
 - **Investigation Board:** Collect clues across days and link them into insights and the **Water Ledger** truth piece (strong or weak, depending on what you proved).
 - **Night Stealth & Consequences:** Slip past lantern-carrying watchmen after dark; rising suspicion triggers room searches or early transfer.
 - **Side Quests & Autosave:** *Pheap's Field*, *The Measuring Rod*, *Over the Wall*, *Short Rations*, dynamic journal goals, synthesized time-of-day ambience, and versioned JSON autosave.
-- **266 Automated Checks Passing** across 11 Godot test suites plus flag/dialogue validators.
+- **287 Automated Checks Passing** across 12 Godot test suites plus flag/dialogue validators.
 
 ---
 
@@ -55,6 +55,16 @@ The entire **10-day Act 1 vertical slice** is playable from title screen to act 
 
 ---
 
+## Live 3D Visual Benchmark (M10 Beauty Corner)
+
+| Concept Art Target | Live Godot 4.8 Build (`beauty_corner.tscn`) |
+| :---: | :---: |
+| ![Concept Art](art/concepts/place_canal_rice_fields.png) | ![Live Godot 4.8 Beauty Corner](art/screenshots/m10_beauty_corner.png) |
+
+*Sculpted 3D terrain heightfield (`terrain_splat.gdshader`), reflective olive-teal water shader, ACES + SSAO + golden-hour fog, telephoto `33°` camera, straddling timber sluice gate house, contrasting Voronoi cracked-clay vs. flooded green rice paddies, staggered Khmer stilt houses, village pond, buffalo, ox cart, and drop-in `.glb` character/building support (`data/models.json`). Press `C` inside `beauty_corner.tscn` to toggle between Gameplay Camera and Concept-Art Showcase Camera.*
+
+---
+
 ## Project Roadmap
 
 | Milestone | Scope | Status |
@@ -62,8 +72,8 @@ The entire **10-day Act 1 vertical slice** is playable from title screen to act 
 | **M1–M7** | Movement, dialogue runner, 5-phase day cycle, water puzzle, investigation board, story events, save/load & Act 1 ending | Done |
 | **M9** | Full 3D port with turnable/zoomable telephoto camera, dry canals, waded fords, river canoes & Khmer text shaping | Done |
 | **Visual & UX Pass** | 21 PBR texture sets, Khmer architecture & props, pleated character figures, action-cost badges & drop-in `.glb` asset loader | Done |
+| **M10** | **Beauty Corner** — 24 m × 24 m sculpted-terrain vertical slice (`scenes/world/beauty_corner.tscn`), terrain splatmap shader & `test_m10_beauty_corner.tscn` (21 checks) | Done |
 | **M8** | Play-test Act 1 with testers and tune pacing | Next |
-| **M10** | Beauty Corner — drop in final sculpted `.glb` characters & hero buildings (`art/models/`) | Planned |
 
 ---
 
@@ -97,7 +107,7 @@ Open the project folder in Godot 4.8 and press **F5**, or launch from PowerShell
 
 ## Automated Tests & Validators
 
-Every system and story branch is backed by headless tests (`266` checks across `11` suites):
+Every system and story branch is backed by headless tests (`287` checks across `12` suites):
 
 ```powershell
 $godot = "<path-to-godot>\Godot_v4.8-stable_win64_console.exe"
