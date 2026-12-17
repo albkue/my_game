@@ -343,26 +343,31 @@ func _decorate_district() -> void:
 	# Wet ox-cart ruts on the reservoir road (shown from Day 4 onward when night carts start).
 	_cart_ruts = AngkorProps.build_cart_ruts(self, Vector3(15.5, 0, 4.8))
 
-	# Hidden dry-canal detail: an illegal wooden side-drain outlet revealed in the East canal bed
-	# when the East gate is closed and drained (subtle environmental storytelling!).
-	_dry_east_hint = Node3D.new()
-	_dry_east_hint.position = Vector3(24.85, -CANAL_BED_DEPTH + 0.08, 7.5)
-	add_child(_dry_east_hint)
+	# Playable dry-canal secret: an illegal timber side-drain & crimson wax tally tucked inside the
+	# East canal bed (tile 24, 7). Submerged and unreachable while water flows; closing the East gate
+	# drains the canal so Rith can climb down and discover C4 in daylight without risking night watchmen!
+	var culvert := Interactable.new()
+	culvert.setup("Hidden culvert", "dry_culvert", false, "")
+	culvert.position = Vector3(24.5, -CANAL_BED_DEPTH, 7.5)
+	culvert.activated.connect(_on_activated)
+	add_child(culvert)
+	_dry_east_hint = culvert
 	var pipe := MeshInstance3D.new()
 	var pm := BoxMesh.new()
-	pm.size = Vector3(0.28, 0.16, 0.42)
+	pm.size = Vector3(0.36, 0.22, 0.56)
 	pipe.mesh = pm
+	pipe.position = Vector3(0.32, 0.14, 0.0)
 	pipe.material_override = AngkorProps.mat_simple("secret_drain", Color(0.28, 0.18, 0.11), 0.9)
-	_dry_east_hint.add_child(pipe)
+	culvert.add_child(pipe)
 	var seal := MeshInstance3D.new()
 	var sm := CylinderMesh.new()
-	sm.top_radius = 0.09
-	sm.bottom_radius = 0.09
-	sm.height = 0.04
+	sm.top_radius = 0.11
+	sm.bottom_radius = 0.11
+	sm.height = 0.045
 	seal.mesh = sm
-	seal.position = Vector3(-0.32, -0.05, 0.05)
-	seal.material_override = AngkorProps.mat_simple("virendra_crimson", AngkorProps.COL_CRIMSON, 0.5)
-	_dry_east_hint.add_child(seal)
+	seal.position = Vector3(-0.08, 0.04, 0.08)
+	seal.material_override = AngkorProps.mat_simple("virendra_crimson", AngkorProps.COL_CRIMSON, 0.45)
+	culvert.add_child(seal)
 
 
 func _add_district_lantern(at: Vector3) -> void:
@@ -624,6 +629,8 @@ func _update_canals() -> void:
 			wall.collision_layer = 0 if dry or canal_low[g] else 1
 	if _dry_east_hint:
 		_dry_east_hint.visible = canal_dry[1]
+		if _dry_east_hint.has_method("set_enabled"):
+			_dry_east_hint.set_enabled(canal_dry[1])
 
 
 ## The ground at a world position: (height, speed factor). A dry canal bed is lower; a ford at

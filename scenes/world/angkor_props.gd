@@ -998,6 +998,9 @@ static func build_interactable_prop(parent: Node3D, display_name: String, action
 				cnode.material_override = primary
 				cnode.position = Vector3(0.38, 1.75, 0)
 				parent.add_child(cnode)
+			elif display_name.contains("Hidden culvert"):
+				# Custom culvert timber drain & crimson wax seal are attached directly by canal_district.gd.
+				primary.albedo_color = COL_CRIMSON
 			else:
 				primary.albedo_color = Color(0.68, 0.54, 0.30)
 				_add_box(parent, Vector3(0.65, 0.48, 0.65), Vector3(0, 0.24, 0), primary)
