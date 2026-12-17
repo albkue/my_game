@@ -67,8 +67,8 @@ func edit_gates() -> bool:
 	_total = Label.new()
 	_body.add_child(_total)
 	var need := Label.new()
-	need.text = tr("Each place uses %d units a day. Below that, its water level drops.") % Water.NEED
-	need.add_theme_color_override("font_color", Color(0.75, 0.75, 0.75))
+	need.text = tr("Each place uses %d units a day. Closing a gate drains its canal bed; half-open opens stepping-stone fords.") % Water.NEED
+	need.add_theme_color_override("font_color", Color(0.84, 0.78, 0.66))
 	_body.add_child(need)
 	var actions := HBoxContainer.new()
 	_release = Button.new()
@@ -167,6 +167,11 @@ func _log_table() -> String:
 		lines += "[cell]%d[/cell]" % int(entry["day"])
 		for g in Water.GATES.size():
 			var point: String = Water.POINTS[g]
-			var measured: String = str(int(entry["measured"][point])) if entry["measured"].has(point) else "-"
-			lines += "[cell]%s %d · %s %s[/cell]" % [tr("record"), int(entry["recorded"][g]), tr("measured"), measured]
+			var rec := int(entry["recorded"][g])
+			var has_meas: bool = entry["measured"].has(point)
+			var measured: String = str(int(entry["measured"][point])) if has_meas else "-"
+			var cell := "%s %d · %s %s" % [tr("record"), rec, tr("measured"), measured]
+			if has_meas and int(entry["measured"][point]) < rec:
+				cell = "[color=#ff9a62]%s[/color]" % cell
+			lines += "[cell]%s[/cell]" % cell
 	return lines + "[/table]"

@@ -160,6 +160,7 @@ func _test_act_end() -> void:
 	var player: CharacterBody3D = district.get_node("Player")
 	var box: CanvasLayer = district.get_node("DialogueBox")
 	var hud: CanvasLayer = district.get_node("DayHud")
+	var logs_before: Array = Array(DirAccess.get_files_at("user://playtest"))
 	await _use(district, player, "Rith's mat")
 	var key := InputEventKey.new()
 	key.keycode = KEY_1
@@ -172,6 +173,15 @@ func _test_act_end() -> void:
 	_check(hud.end_panel.visible and player.frozen, "then the end screen, and Rith stays still")
 	_check(summary.contains("to Bopha") and summary.contains("(strong)"), "the summary names the ledger outcome")
 	_check(summary.contains("suspicion: 2 of 5") and summary.contains("Clues found: 0 of 7"), "the summary counts suspicion and clues")
+	# Only the log this test wrote is read and removed; real play-test logs stay untouched.
+	var logs: Array = Array(DirAccess.get_files_at("user://playtest")).filter(func(f: String) -> bool: return not logs_before.has(f))
+	_check(summary.contains("Play-test log saved to:") and logs.size() == 1, "a real game saves a play-test log at the end of the act")
+	if logs.size() == 1:
+		var log: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("user://playtest/" + logs[0]))
+		var actions: Array = log["state"]["systems"]["playtest"]["actions"]
+		_check(log["state"]["flags"]["ledger_state"] == "passed" and actions[-1]["used"] == "Rith's mat",
+			"the log holds the outcome and what Rith did last")
+		DirAccess.remove_absolute("user://playtest/" + logs[0])
 	district.queue_free()
 	await _frames(1)
 

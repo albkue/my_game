@@ -89,6 +89,11 @@
       "hint": "The gate wheel by the gate house. 6 units a day to share between the town, Pheap's field and the moat."
     },
     {
+      "id": "tip_water",
+      "text": "The gates change the canals",
+      "hint": "A closed gate drains its canal: you can walk along the empty bed. With a gate half open, you can wade across where stepping stones mark a ford. The boats at the river landings need water in the moat."
+    },
+    {
       "id": "tip_sleep",
       "text": "Sleep on your mat to end the day",
       "hint": "Your mat is next to your house, in the south-west. Day 10 is the last day of the season."
@@ -96,7 +101,7 @@
     {
       "id": "tip_keys",
       "text": "Keys",
-      "hint": "E: talk or use. J: this journal. Talking that matters, setting the gates and night actions each use up part of the day."
+      "hint": "WASD or arrows: walk. Q / R or right-mouse drag: turn the camera. Mouse wheel: zoom. E: talk or use. J: this journal. Talking that matters, setting the gates and night actions each use up part of the day."
     }
   ]
 }

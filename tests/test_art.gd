@@ -16,6 +16,26 @@ func _ready() -> void:
 	var box: CanvasLayer = district.get_node("DialogueBox")
 	var portrait: TextureRect = box._portrait
 
+	# Grey-box figures wear each character's colours from data/characters.json.
+	var Figure := load("res://scenes/characters/figure.gd")
+	var rith_body: Node3D = district.player.get_node("Body")
+	_check(rith_body.cloth_material.albedo_color == Figure.look_for("Rith")["cloth"], "Rith wears his indigo cloth")
+	var ta_som: Node = null
+	for child in district.get_children():
+		if child.get("display_name") == "Ta Som":
+			ta_som = child
+	_check(ta_som != null and ta_som._material.albedo_color == Figure.look_for("Ta Som")["cloth"], "Ta Som wears his own colour")
+	var crimson: Color = Figure.look_for("Lord Virendra")["cloth"]
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/characters.json"))
+	var wearing_crimson: Array = []
+	for who: String in data["characters"]:
+		if Figure.look_for(who)["cloth"] == crimson:
+			wearing_crimson.append(who)
+	wearing_crimson.sort()
+	_check(wearing_crimson == ["Lord Virendra", "Steward Heng"], "only Virendra's household wears crimson (%s)" % [wearing_crimson])
+	_check(Figure.look_for("Chenda")["top"] != null and Figure.look_for("Bopha")["top"] != null,
+		"the two girls under 18 are always covered above the waist")
+
 	box.play("pheap_day2")
 	await _frames(1)
 	_check(box._runner.speaker == "Pheap" and portrait.visible and portrait.texture != null, "Pheap's lines show her portrait")

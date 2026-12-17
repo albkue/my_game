@@ -5,9 +5,9 @@ extends CanvasLayer
 signal closed
 
 const KIND_COLOR := {
-	"clue": Color(1, 1, 1),
-	"insight": Color(0.75, 0.88, 1.0),
-	"truth": Color(1.0, 0.85, 0.45),
+	"clue": Color(0.98, 0.94, 0.84),  # warm palm-leaf parchment
+	"insight": Color(0.76, 0.86, 1.0),  # faded indigo deduction
+	"truth": Color(1.0, 0.84, 0.42),  # gold truth piece
 }
 
 var active := false
@@ -91,12 +91,32 @@ func select(card_id: String, on: bool) -> void:
 func link_selected() -> String:
 	if _selected.size() != 2:
 		return ""
-	var made := Board.link(_selected[0], _selected[1])
-	_message.text = tr("New on the board: %s") % tr(Board.card(made)["title"]) if made != "" \
-		else tr("These two don't fit together.")
+	var a := _selected[0]
+	var b := _selected[1]
+	var made := Board.link(a, b)
+	if made != "":
+		_message.text = tr("New on the board: %s") % tr(Board.card(made)["title"])
+	else:
+		_message.text = _wrong_link_thought(a, b)
 	_selected.clear()
 	_refresh(made)
 	return made
+
+
+## Gives Rith a short detective thought on a mismatch so players reason rather than click blindly.
+func _wrong_link_thought(a: String, b: String) -> String:
+	var ka: String = Board.card(a)["kind"]
+	var kb: String = Board.card(b)["kind"]
+	var hint := tr("Look for two clues that answer the same question: how water is lost, when it is taken, or who is behind it.")
+	if ka == "insight" and kb == "clue":
+		hint = tr("An insight needs another insight, or direct proof with a name or seal.")
+	elif ka == "clue" and kb == "insight":
+		hint = tr("Pair plain clues together first, or bring a seal that names who ordered the theft.")
+	elif (a.contains("night") or a.contains("side_gate") or b.contains("night") or b.contains("side_gate")):
+		hint = tr("The night clues belong with each other — what happens at night on the canals?")
+	elif (a.contains("dry_field") or a.contains("measured") or b.contains("dry_field") or b.contains("measured")):
+		hint = tr("Match what the farmers suffer with what my own measuring rod proves.")
+	return tr("These two don't fit together.") + " " + hint
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -34,13 +34,40 @@ func _run() -> void:
 	var house_z := player.position.z
 	_check(absf(house_z - 20.375) < 0.05, "Rith is stopped by the house (z = %.2f)" % house_z)
 
-	# The fixed three-quarter camera looks down at Rith from above and to the south.
+	# The three-quarter camera starts south of Rith, above him, looking north and down at him.
 	player.snap_camera()
 	var camera: Camera3D = player.camera
 	_check(camera.global_position.y > 5.0 and camera.global_position.z > player.position.z,
-		"the camera is above and south of Rith")
-	_check(is_equal_approx(camera.rotation_degrees.x, -player.CAMERA_PITCH_DEGREES) and camera.rotation_degrees.y == 0.0,
-		"the camera keeps its fixed angle")
+		"the camera starts above and south of Rith")
+	_check(_looks_at(camera, player.global_position), "the camera looks at Rith")
+
+	# Turned a quarter (camera east of Rith, looking west), "up" walks away from the camera: west.
+	player.position = Vector3(10.5, 0, 9.5)  # open ground east of the first canal
+	player.camera_yaw = PI / 2
+	player.snap_camera()
+	_check(camera.global_position.x > player.position.x + 3.0, "turned, the camera is east of Rith")
+	_check(_looks_at(camera, player.global_position), "turned, the camera still looks at Rith")
+	var before: Vector3 = player.position
+	await _hold("ui_up", 20)
+	var moved: Vector3 = player.position - before
+	_check(moved.x < -0.5 and absf(moved.z) < 0.05, "turned, up walks away from the camera (moved %s)" % moved)
+
+	# Zooming in brings the camera closer and lower.
+	var far_distance: float = camera.global_position.distance_to(player.global_position)
+	var far_height: float = camera.global_position.y
+	player.camera_zoom = 1.0
+	player.snap_camera()
+	_check(camera.global_position.distance_to(player.global_position) < far_distance
+		and camera.global_position.y < far_height, "zooming in brings the camera closer and lower")
+
+	# Turning with the keys changes the heading; it is locked while Rith is frozen (dialogue).
+	var yaw: float = player.camera_yaw
+	await _hold_frames("camera_left", 10)
+	_check(player.camera_yaw > yaw, "Q turns the camera")
+	player.frozen = true
+	yaw = player.camera_yaw
+	await _hold_frames("camera_left", 10)
+	_check(player.camera_yaw == yaw, "the camera does not turn during a conversation")
 
 	quit(1 if _failed else 0)
 
@@ -54,6 +81,20 @@ func _hold(action: String, frames: int) -> void:
 		await physics_frame
 	Input.action_release(action)
 	await physics_frame
+
+
+func _hold_frames(action: String, frames: int) -> void:
+	Input.action_press(action)
+	for i in frames:
+		await process_frame
+	Input.action_release(action)
+	await process_frame
+
+
+## True if `point` is near the middle of the camera's view.
+func _looks_at(camera: Camera3D, point: Vector3) -> bool:
+	var forward := -camera.global_transform.basis.z
+	return forward.angle_to(point - camera.global_position) < 0.1
 
 
 func _check(ok: bool, message: String) -> void:

@@ -1,0 +1,19 @@
+{
+  "_note": "Grey-box look per character: cloth = wrapped lower garment, top = breast cloth or shawl (none = bare above the waist, as in the reliefs), hair = hair colour. Colours follow the vault note 'Character Design' (read from above: one main colour each; deep crimson belongs to Virendra's household only). Characters not listed use 'default'.",
+  "default": {"cloth": "#7A6A52", "hair": "#1A1714"},
+  "characters": {
+    "Rith": {"cloth": "#3E4A6B", "hair": "#1A1714"},
+    "Ta Som": {"cloth": "#B9BFCC", "hair": "#C9C6C0"},
+    "Sambath": {"cloth": "#7A6A52", "hair": "#1A1714"},
+    "Pheap": {"cloth": "#6E7348", "top": "#8A7E5E", "hair": "#1A1714"},
+    "Mae Srey": {"cloth": "#6B4A32", "top": "#5E7F7A", "hair": "#2A2420"},
+    "Chenda": {"cloth": "#6B4A32", "top": "#5E7F7A", "hair": "#1A1714"},
+    "Night guard": {"cloth": "#4A4038", "hair": "#1A1714"},
+    "Trader": {"cloth": "#8C7A5B", "top": "#A89A7A", "hair": "#1A1714"},
+    "Watchman": {"cloth": "#2E3350", "hair": "#1A1714"},
+    "Kosal": {"cloth": "#A2452B", "hair": "#1A1714"},
+    "Bopha": {"cloth": "#E9DFC8", "top": "#C98A86", "hair": "#1A1714"},
+    "Lord Virendra": {"cloth": "#7A1E26", "hair": "#6E6A66"},
+    "Steward Heng": {"cloth": "#7A1E26", "hair": "#1A1714"}
+  }
+}

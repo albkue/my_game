@@ -155,6 +155,34 @@
       ],
       "kind": "person",
       "dialogue": "trader"
+    },
+    {
+      "name": "Boat (west landing)",
+      "tile": [
+        3,
+        20
+      ],
+      "kind": "object",
+      "action": "boat",
+      "to": [
+        44,
+        20
+      ],
+      "point": "moat"
+    },
+    {
+      "name": "Boat (east landing)",
+      "tile": [
+        44,
+        20
+      ],
+      "kind": "object",
+      "action": "boat",
+      "to": [
+        3,
+        20
+      ],
+      "point": "moat"
     }
   ]
 }

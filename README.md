@@ -1,6 +1,6 @@
 # Before the Fire
 
-A top-down story RPG set in the Khmer capital in 1177, in the last weeks before the Cham attack. Four young people each find one piece of a betrayal; only the player sees the whole picture. The world is stylized low-poly 3D, seen from a fixed three-quarter camera. Built with Godot 4.
+A top-down story RPG set in the Khmer capital in 1177, in the last weeks before the Cham attack. Four young people each find one piece of a betrayal; only the player sees the whole picture. The world is stylized low-poly 3D, seen from a three-quarter camera that the player can turn and zoom. Built with Godot 4.
 
 This repository holds the **grey-box prototype of Act 1** (Rith, a water engineer in the canal district). Everything is drawn with simple coloured blocks, so the game loop can be tested before any real art is made.
 
@@ -18,7 +18,9 @@ This repository holds the **grey-box prototype of Act 1** (Rith, a water enginee
 | M9 | Port of the world from 2D to 3D | Done |
 | M8 | Play-test with three people | Next |
 
-Act 1 is playable from start to finish, including side quests, night stealth and all ledger outcomes.
+Act 1 is playable from start to finish, including side quests, night stealth and all ledger outcomes. The water puzzle also changes the map: a closed gate drains its canal so it can be walked, a half-open gate leaves low water that can be waded at the fords, and boats between the river landings need water to run. People are simple figures in their character colours, and the background sound follows the time of day.
+
+Concept art for characters and places (AI-generated references for the artist) is in `art/concepts/`.
 
 ## Requirements
 
@@ -40,7 +42,9 @@ The game starts at the title screen (New game / Continue). Progress is saved aut
 
 | Action | Keys |
 |---|---|
-| Walk | WASD, arrow keys or gamepad stick |
+| Walk (relative to the camera) | WASD, arrow keys or left stick |
+| Turn the camera | Q / R, drag with the right mouse button, or right stick left/right |
+| Zoom | Mouse wheel or right stick up/down |
 | Talk, use, next line | E |
 | Pick a dialogue choice | 1, 2, 3 |
 | Journal (goals and hints) | J |

@@ -32,7 +32,8 @@ func _test_journal_logic() -> void:
 	_fresh()
 	Journal.refresh(true)
 	_check(Journal.current_goal()["id"] == "ta_som", "first goal: learn the gates from Ta Som")
-	_check(Journal.tips().size() == 3, "three everyday tips")
+	_check(Journal.tips().size() == 4 and Journal.tips().any(func(t: Dictionary) -> bool: return t["id"] == "tip_water"),
+		"four everyday tips, including how the gates change the canals")
 	var added: Array[String] = []
 	var done: Array[String] = []
 	var on_added := func(goal: Dictionary) -> void: added.append(goal["id"])
@@ -86,6 +87,16 @@ func _test_world() -> void:
 	_check(not journal.active and not district.player.frozen, "J closes it again")
 
 	_check(not district.watchmen[0].visible, "no watchmen in the daytime")
+	var ambience: Node = district.ambience
+	_check(ambience.current == "day", "morning sounds like water and birds")
+	var bed: AudioStreamWAV = ambience._players[ambience._active].stream
+	_check(bed != null and bed.loop_mode == AudioStreamWAV.LOOP_FORWARD and bed.data.size() > 0,
+		"the background sound is a seamless loop")
+	GameState.phase = 4
+	GameState.time_changed.emit(GameState.day, 4)
+	_check(ambience.current == "night", "at night it changes to crickets and frogs")
+	GameState.phase = 0
+	GameState.time_changed.emit(GameState.day, 0)
 	district.queue_free()
 	await _frames(1)
 
