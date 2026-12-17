@@ -78,6 +78,56 @@ func _test_world() -> void:
 	_check(district.canal_water[1].get_shader_parameter("flow") == Vector2.ZERO, "a closed canal is still")
 	_check(district.gate_boards[1].scale.y > district.gate_boards[0].scale.y, "a closed gate's board covers more than an open one")
 
+	# Action-cost icons on interactables (free vs morning vs sleep vs night risk).
+	var gate_wheel: Node = null
+	var mat_obj: Node = null
+	var town_post: Node = null
+	var road_obj: Node = null
+	for child in district.get_children():
+		match child.get("display_name"):
+			"Gate wheel": gate_wheel = child
+			"Rith's mat": mat_obj = child
+			"Post: town": town_post = child
+			"Reservoir road": road_obj = child
+	_check(gate_wheel != null and gate_wheel.prompt_badge().contains("Uses morning"), "Gate wheel prompt shows morning time-cost icon")
+	_check(mat_obj != null and mat_obj.prompt_badge().contains("Sleep"), "Rith's mat prompt shows sleep badge")
+	_check(town_post != null and town_post.prompt_badge() == "", "free measuring post has no time-cost badge")
+
+	# Dry-canal secret: hidden culvert is revealed when East gate is closed and grants C4 in daylight.
+	var culvert: Node = district._dry_east_hint
+	_check(culvert != null and culvert.visible, "closing East gate reveals the hidden dry-canal culvert")
+	var player: CharacterBody3D = district.player
+	var box: CanvasLayer = district.get_node("DialogueBox")
+	player.position = culvert.position + Vector3(0, 0, 0.7)
+	await _frames(3)
+	_push_key_action("interact")
+	await _frames(2)
+	for i in 12:
+		if not box.active:
+			break
+		_push_key_action("interact")
+		await _frames(1)
+	await _frames(2)
+	_check(GameState.has_card("c4_side_gate"), "inspecting the hidden dry-canal culvert grants the side-gate clue")
+	Water.set_gates([1, 1, 1])
+	_check(not culvert.visible, "refilling the East canal hides the dry-canal culvert again")
+
+	# Board wrong-link feedback gives a helpful deduction hint (not just bare failure).
+	GameState.add_card("c1_dry_field")
+	GameState.add_card("c3_night_carts")
+	var board: CanvasLayer = district.get_node("BoardPanel")
+	board.select("c1_dry_field", true)
+	board.select("c3_night_carts", true)
+	board.link_selected()
+	_check(board._message.text.contains("don't fit") and board._message.text.length() > 40,
+		"board wrong-link feedback gives a helpful deduction thought")
+
+	GameState.day = 4
+	GameState.phase = 4
+	_check(road_obj != null and road_obj.prompt_badge().contains("Risk"), "night clue spot shows suspicion risk badge at night")
+	GameState.day = 1
+	GameState.phase = 0
+
 	var journal: CanvasLayer = district.get_node("JournalPanel")
 	_push_key_action("journal")
 	await _frames(2)

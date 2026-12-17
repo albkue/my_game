@@ -32,6 +32,12 @@ func _test_rules() -> void:
 	_check(arrived["town"] == 4 and arrived["field"] == 1 and arrived["moat"] == 0, "the field gets 1 unit less than released")
 	GameState.spend_phases(1)
 	_check(not Water.set_gates([1, 1, 1]) and Water.gates() == [2, 1, 0], "gates cannot be changed after the morning")
+	# Escalating dry-season drought: from Day 7 supply drops from 6 to 4 units.
+	GameState.day = 7
+	GameState.phase = 0
+	_check(Water.daily_supply() == 4, "on Day 7 deep drought drops reservoir supply to 4 units")
+	_check(not Water.set_gates([2, 1, 0]), "6 units is refused on Day 7 drought")
+	_check(Water.set_gates([2, 0, 0]), "4 units is allowed on Day 7 drought")
 
 
 func _test_levels_and_gap() -> void:

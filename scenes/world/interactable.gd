@@ -21,6 +21,7 @@ var destination := Vector2i(-1, -1)  # boats: the landing tile they go to
 var name_label: Label3D
 var _material: StandardMaterial3D
 var _figure: Node3D
+var _zone: Area3D
 
 
 func setup(p_name: String, p_dialogue: String, is_person: bool, p_action := "") -> void:
@@ -56,16 +57,23 @@ func setup(p_name: String, p_dialogue: String, is_person: bool, p_action := "") 
 		body_shape.position.y = 0.6
 		add_child(body_shape)
 
-	var zone := Area3D.new()
+	_zone = Area3D.new()
 	var zone_shape := CollisionShape3D.new()
 	var sphere := SphereShape3D.new()
 	sphere.radius = TALK_RADIUS
 	zone_shape.shape = sphere
 	zone_shape.position.y = 0.6
-	zone.add_child(zone_shape)
-	zone.body_entered.connect(_on_body_entered)
-	zone.body_exited.connect(_on_body_exited)
-	add_child(zone)
+	_zone.add_child(zone_shape)
+	_zone.body_entered.connect(_on_body_entered)
+	_zone.body_exited.connect(_on_body_exited)
+	add_child(_zone)
+
+
+## Toggles whether this interactable can be targeted (e.g., hidden dry-canal culvert).
+func set_enabled(on: bool) -> void:
+	visible = on
+	if _zone:
+		_zone.monitoring = on
 
 
 ## Clear action-cost / risk badge shown in Rith's [E] prompt so players know before clicking
@@ -73,19 +81,19 @@ func setup(p_name: String, p_dialogue: String, is_person: bool, p_action := "") 
 func prompt_badge() -> String:
 	match action:
 		"gates":
-			return "  ·  " + tr("Uses morning") if Water.can_set_gates() else ""
+			return "  ·  [⏳ " + tr("Uses morning") + "]" if Water.can_set_gates() else ""
 		"measure", "water_log", "board", "boat":
 			return ""
 	match dialogue_id:
 		"rith_mat":
-			return "  ·  " + tr("Sleep until dawn")
+			return "  ·  [🌙 " + tr("Sleep until dawn") + "]"
 		"night_carts", "side_gate", "night_guard":
 			if GameState.phase_name() == "Night" and GameState.day >= 4:
-				return "  ·  " + tr("Uses night · Risk")
+				return "  ·  [👁 " + tr("Uses night · Risk") + "]"
 			return ""
 		"estate_wall":
 			if GameState.get_flag("wall_invited"):
-				return "  ·  " + tr("Uses phase")
+				return "  ·  [⏳ " + tr("Uses phase") + "]"
 			return ""
 	return ""
 

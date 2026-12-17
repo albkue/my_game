@@ -41,7 +41,7 @@ The entire **10-day Act 1 vertical slice** is playable from title screen to act 
 - **Investigation Board:** Collect clues across days and link them into insights and the **Water Ledger** truth piece (strong or weak, depending on what you proved).
 - **Night Stealth & Consequences:** Slip past lantern-carrying watchmen after dark; rising suspicion triggers room searches or early transfer.
 - **Side Quests & Autosave:** *Pheap's Field*, *The Measuring Rod*, *Over the Wall*, *Short Rations*, dynamic journal goals, synthesized time-of-day ambience, and versioned JSON autosave.
-- **287 Automated Checks Passing** across 12 Godot test suites plus flag/dialogue validators.
+- **298 Automated Checks Passing** across 12 Godot test suites plus flag/dialogue validators.
 
 ---
 
@@ -107,7 +107,7 @@ Open the project folder in Godot 4.8 and press **F5**, or launch from PowerShell
 
 ## Automated Tests & Validators
 
-Every system and story branch is backed by headless tests (`287` checks across `12` suites):
+Every system and story branch is backed by headless tests (`298` checks across `12` suites):
 
 ```powershell
 $godot = "<path-to-godot>\Godot_v4.8-stable_win64_console.exe"

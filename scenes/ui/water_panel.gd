@@ -64,6 +64,17 @@ func edit_gates() -> bool:
 			buttons.append(button)
 		_rows.append(buttons)
 		_body.add_child(row)
+	var status := Label.new()
+	if GameState.day >= Water.DROUGHT_FROM_DAY:
+		status.text = tr("Deep drought (Day %d): reservoir drops to %d units today. You cannot keep every place full.") % [GameState.day, Water.daily_supply()]
+		status.add_theme_color_override("font_color", Color(1.0, 0.62, 0.42))
+	elif GameState.day >= Water.MOAT_THEFT_FROM_DAY:
+		status.text = tr("Dry season (Day %d): the moat is dropping faster than the record says. Supply: %d units.") % [GameState.day, Water.daily_supply()]
+		status.add_theme_color_override("font_color", Color(0.95, 0.82, 0.52))
+	else:
+		status.text = tr("Dry season (Day %d): reservoir holds %d units today.") % [GameState.day, Water.daily_supply()]
+		status.add_theme_color_override("font_color", Color(0.84, 0.78, 0.66))
+	_body.add_child(status)
 	_total = Label.new()
 	_body.add_child(_total)
 	var need := Label.new()
@@ -135,8 +146,9 @@ func _on_setting_toggled(_on: bool) -> void:
 
 func _update_total() -> void:
 	var total := Water.total(selected())
-	_total.text = tr("Water released: %d of %d units") % [total, Water.SUPPLY]
-	_release.disabled = total > Water.SUPPLY
+	var cap := Water.daily_supply()
+	_total.text = tr("Water released: %d of %d units") % [total, cap]
+	_release.disabled = total > cap
 
 
 func _finish(release: bool) -> void:

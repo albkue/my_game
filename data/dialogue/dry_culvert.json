@@ -1,0 +1,36 @@
+{
+  "entries": [
+    {
+      "if": "card.c4_side_gate == true",
+      "node": "done"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "text": "Down here in the drained mud: a hidden timber culvert cut right through the east bank, completely underwater whenever the gate is open.",
+      "next": "a2",
+      "inner": true
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "Wedged in the sill is a broken crimson wax tally—Lord Virendra's colour. This channel drains Pheap's water straight toward the estates.",
+      "next": "a3",
+      "inner": true,
+      "card": "c4_side_gate"
+    },
+    "a3": {
+      "speaker": "Rith",
+      "text": "Closing the East gate starved the field for a day, but without draining the canal I never would have seen it in daylight.",
+      "inner": true
+    },
+    "done": {
+      "speaker": "Rith",
+      "text": "The hidden timber culvert under the east bank, and the scrap of crimson wax in the mud. Proof enough that the theft was built into the canal.",
+      "inner": true
+    }
+  }
+}

@@ -13,7 +13,9 @@ const GATES: Array[String] = ["North", "East", "River"]
 const POINTS: Array[String] = ["town", "field", "moat"]  # where each gate's canal ends
 const SETTINGS: Array[String] = ["closed", "half", "open"]
 const FLOW: Array[int] = [0, 2, 4]  # units released per day for closed, half, open
-const SUPPLY := 6  # what the reservoir can give per day in the dry season
+const SUPPLY := 6  # what the reservoir can give per day in the early/mid dry season (Days 1-6)
+const DROUGHT_FROM_DAY := 7  # from Day 7 the dry season bites harder
+const DROUGHT_SUPPLY := 4  # reduced daily supply in deep drought (Days 7-10)
 const NEED := 2  # what each place uses per day; less than this and its level drops
 const START_LEVEL := 5
 const MAX_LEVEL := 10
@@ -52,13 +54,19 @@ func total(settings: Array) -> int:
 	return sum
 
 
+## Daily reservoir supply: 6 units on Days 1-6, dropping to 4 units from Day 7 as drought deepens.
+func daily_supply(day := -1) -> int:
+	var d := GameState.day if day < 0 else day
+	return DROUGHT_SUPPLY if d >= DROUGHT_FROM_DAY else SUPPLY
+
+
 func can_set_gates() -> bool:
 	return GameState.phase == 0 and not GameState.is_act_over()
 
 
-## Set today's gates (morning only). Returns false if not allowed or more than the supply.
+## Set today's gates (morning only). Returns false if not allowed or more than today's supply.
 func set_gates(settings: Array) -> bool:
-	if not can_set_gates() or settings.size() != GATES.size() or total(settings) > SUPPLY:
+	if not can_set_gates() or settings.size() != GATES.size() or total(settings) > daily_supply():
 		return false
 	state()["gates"] = settings.map(func(g: Variant) -> int: return int(g))
 	_entry(GameState.day)["recorded"] = _flows(gates())
