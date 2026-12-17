@@ -1,0 +1,9 @@
+{
+  "_note": "Dialogue portraits: speaker name -> image. AI-generated placeholders (2026-12-16); replace with the artist's portraits. Speakers without an entry show no portrait.",
+  "portraits": {
+    "Rith": "res://art/ai/portrait_rith.png",
+    "Ta Som": "res://art/ai/portrait_ta_som.png",
+    "Pheap": "res://art/ai/portrait_pheap.png",
+    "Lord Virendra": "res://art/ai/portrait_virendra.png"
+  }
+}

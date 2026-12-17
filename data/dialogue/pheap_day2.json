@@ -1,0 +1,113 @@
+{
+  "entries": [
+    {
+      "if": "pheap_field_done == true",
+      "node": "grateful"
+    },
+    {
+      "if": "card.c1_dry_field == false",
+      "node": "start"
+    },
+    {
+      "if": "water.field >= 8",
+      "node": "field_wet"
+    },
+    {
+      "if": "trust_farmers >= 1",
+      "node": "promised"
+    },
+    {
+      "if": "trust_farmers < 0",
+      "node": "dismissed"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "Pheap",
+      "text": "You. Engineer.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "Pheap. Good afternoon. You look...",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "Pheap",
+      "text": "Dry. I look dry. My field looks dry. My rice looks like old rope. Your record says my canal was full yesterday. Full!",
+      "next": "a4"
+    },
+    "a4": {
+      "speaker": "Rith",
+      "text": "Let me see. It does say full.",
+      "next": "a5"
+    },
+    "a5": {
+      "speaker": "Pheap",
+      "text": "Then come and drink from it.",
+      "next": "a6",
+      "card": "c1_dry_field"
+    },
+    "a6": {
+      "speaker": "Rith",
+      "text": "I set that gate myself. I'm sure I did. Almost sure.",
+      "inner": true,
+      "choices": [
+        {
+          "text": "I'll look into it. Today. I promise.",
+          "set": [
+            "trust_farmers += 1"
+          ],
+          "next": "yes",
+          "time": 1
+        },
+        {
+          "text": "The record can't be wrong, Pheap. Maybe the ground is drinking it.",
+          "set": [
+            "trust_farmers -= 1"
+          ],
+          "next": "no",
+          "time": 1
+        }
+      ]
+    },
+    "yes": {
+      "speaker": "Pheap",
+      "text": "Promises don't grow rice. But fine. Today.",
+      "next": "end"
+    },
+    "no": {
+      "speaker": "Pheap",
+      "text": "The ground. The ground has been drinking it for twenty years and never got this thirsty.",
+      "next": "end"
+    },
+    "end": {
+      "speaker": "Rith",
+      "text": "Maybe I made a mistake. I probably made a mistake.",
+      "inner": true
+    },
+    "promised": {
+      "speaker": "Pheap",
+      "text": "Today, you said. I'm still standing in a dry field, engineer."
+    },
+    "dismissed": {
+      "speaker": "Pheap",
+      "text": "The ground and I have nothing more to say to you, engineer."
+    },
+    "field_wet": {
+      "speaker": "Pheap",
+      "text": "It's wet. My field is wet. Engineer, I could kiss you. I won't. But I could.",
+      "set": [
+        "pheap_field_done = true",
+        "trust_farmers += 2"
+      ]
+    },
+    "grateful": {
+      "speaker": "Pheap",
+      "text": "The rice is standing up again, engineer. I'll remember who did that."
+    }
+  }
+}

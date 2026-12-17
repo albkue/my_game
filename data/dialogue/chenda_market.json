@@ -1,0 +1,92 @@
+{
+  "entries": [
+    {
+      "if": "day < 5",
+      "node": "busy"
+    },
+    {
+      "if": "card.c7_green_gardens == true",
+      "node": "saw"
+    },
+    {
+      "if": "wall_invited == true",
+      "node": "waiting"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "Chenda",
+      "text": "Rith! Ma says you're thin. Ma says everyone is thin.",
+      "next": "a3",
+      "branch": [
+        {
+          "if": "prologue_helped_indra == true",
+          "next": "guards"
+        }
+      ]
+    },
+    "guards": {
+      "speaker": "Rith",
+      "text": "Two river guards pass along the steps. Chenda stops talking and watches them until they're gone.",
+      "next": "guards2",
+      "inner": true
+    },
+    "guards2": {
+      "speaker": "Rith",
+      "text": "You watched them like they owed you money.",
+      "next": "guards3"
+    },
+    "guards3": {
+      "speaker": "Chenda",
+      "text": "Nothing. A fisherman I met. He left.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "Rith",
+      "text": "The estates behind the north road. Have you ever seen inside?",
+      "next": "a4"
+    },
+    "a4": {
+      "speaker": "Chenda",
+      "text": "I've seen over. There's a tree by the back wall. You can see everything from the third branch. Why?",
+      "next": "a5"
+    },
+    "a5": {
+      "speaker": "Rith",
+      "text": "I want to know if their gardens are green.",
+      "next": "a6"
+    },
+    "a6": {
+      "speaker": "Chenda",
+      "text": "In the dry season? Nobody's gardens are green.",
+      "next": "a7"
+    },
+    "a7": {
+      "speaker": "Rith",
+      "text": "That's what I want to know.",
+      "next": "a8"
+    },
+    "a8": {
+      "speaker": "Chenda",
+      "text": "An engineer climbing a tree. I'm coming. Meet me at the estate wall, by the old tree.",
+      "set": [
+        "wall_invited = true"
+      ]
+    },
+    "busy": {
+      "speaker": "Chenda",
+      "text": "Ma says I can't talk, I have to sell fish. Come back on market day!"
+    },
+    "waiting": {
+      "speaker": "Chenda",
+      "text": "The old tree by the estate wall. Third branch. Don't be slow."
+    },
+    "saw": {
+      "speaker": "Chenda",
+      "text": "Green. In the dry season. I keep thinking about it."
+    }
+  }
+}

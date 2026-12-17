@@ -1,0 +1,79 @@
+{
+  "nodes": {
+    "start": {
+      "speaker": "Lord Virendra",
+      "text": "So this is where the city's water is decided. Smaller than I imagined. That is always the way with important places.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "My lord. Welcome. We weren't told...",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "Lord Virendra",
+      "text": "No, no. If I tell you I am coming, you clean everything, and I learn nothing. Ta Som's student, yes? He speaks well of nobody, so his praise of you is high praise.",
+      "next": "a4"
+    },
+    "a4": {
+      "speaker": "Lord Virendra",
+      "text": "Rice for the men. The season is hard. I know it.",
+      "next": "a5"
+    },
+    "a5": {
+      "speaker": "Lord Virendra",
+      "text": "Tell me. Is anything troubling you? Anything at all. The keeper of the reservoirs should know what troubles his engineers.",
+      "choices": [
+        {
+          "text": "The measurements at the fields are lower than the record, my lord. I can't explain it.",
+          "set": [
+            "virendra_suspicion += 1"
+          ],
+          "next": "numbers"
+        },
+        {
+          "text": "The crew's rations were cut. They work hard.",
+          "set": [
+            "trust_crew += 1"
+          ],
+          "next": "rations"
+        },
+        {
+          "text": "Nothing, my lord. A dry year.",
+          "next": "nothing"
+        }
+      ]
+    },
+    "numbers": {
+      "speaker": "Lord Virendra",
+      "text": "Lower. Hm. Measurement is a difficult art. A rod in the mud, a man's eye, the wind on the water. And the record is written by men who do nothing but count, all day long.",
+      "next": "numbers2"
+    },
+    "numbers2": {
+      "speaker": "Lord Virendra",
+      "text": "A good engineer watches the water. A wise one leaves the numbers to the clerks. Both are needed. Be the first, Rith. You are very good at it.",
+      "next": "numbers3"
+    },
+    "numbers3": {
+      "speaker": "Rith",
+      "text": "He said it so kindly. Why do I feel like I've been told to sit down?",
+      "next": "end",
+      "inner": true
+    },
+    "rations": {
+      "speaker": "Lord Virendra",
+      "text": "Cut? By whom? I will look into it.",
+      "next": "end"
+    },
+    "nothing": {
+      "speaker": "Lord Virendra",
+      "text": "A dry year. Yes. We must all be patient.",
+      "next": "end"
+    },
+    "end": {
+      "speaker": "Rith",
+      "text": "His clerk looked at me like a man looks at a snake he hasn't decided about.",
+      "inner": true
+    }
+  }
+}

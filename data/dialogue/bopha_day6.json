@@ -1,0 +1,71 @@
+{
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "text": "Evening at Mae Srey's house. Bopha is home for one night.",
+      "next": "a2",
+      "inner": true
+    },
+    "a2": {
+      "speaker": "Bopha",
+      "text": "Rith. You're thin.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "Rith",
+      "text": "I've been told.",
+      "next": "a4"
+    },
+    "a4": {
+      "speaker": "Bopha",
+      "text": "We're rehearsing every day now. There's a Cham embassy coming to court. A peace embassy.",
+      "next": "a5"
+    },
+    "a5": {
+      "speaker": "Rith",
+      "text": "Peace? After the fighting in the east?",
+      "next": "a6"
+    },
+    "a6": {
+      "speaker": "Bopha",
+      "text": "That's what they say. After the war, they want peace now. The court is very happy.",
+      "next": "a7"
+    },
+    "a7": {
+      "speaker": "Rith",
+      "text": "A peace embassy, and a city that can't keep its own moat full. I wonder which of those they'll notice first.",
+      "next": "a8",
+      "inner": true
+    },
+    "a8": {
+      "speaker": "Bopha",
+      "text": "Something's wrong. You've been quiet all evening. You're never quiet.",
+      "choices": [
+        {
+          "text": "The water. Someone's taking it, selling it maybe. The record is false and I don't know who to tell.",
+          "set": [
+            "bopha_knows_water = true"
+          ],
+          "next": "tell"
+        },
+        {
+          "text": "Work. Dry year. Nothing for a dancer to worry about.",
+          "next": "keep"
+        }
+      ]
+    },
+    "tell": {
+      "speaker": "Bopha",
+      "text": "Don't tell anyone else. Not yet. At the temple I've learned something: when something's wrong, the person who says it first is the one who gets blamed.",
+      "next": "tell2"
+    },
+    "tell2": {
+      "speaker": "Bopha",
+      "text": "But if you find proof, real proof, the ministers come to the temple for the embassy. I can get close to them. Closer than you can."
+    },
+    "keep": {
+      "speaker": "Bopha",
+      "text": "Nothing for a dancer to worry about. You sound like the priests."
+    }
+  }
+}

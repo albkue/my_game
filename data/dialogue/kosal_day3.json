@@ -1,0 +1,80 @@
+{
+  "nodes": {
+    "start": {
+      "speaker": "Kosal",
+      "text": "Engineer! I brought food. You look like a man who forgets to eat.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "I look like a man who eats at Mae Srey's house four nights a week.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "Kosal",
+      "text": "Then you look like a man who forgets the other three. Here.",
+      "next": "a4"
+    },
+    "a4": {
+      "speaker": "Kosal",
+      "text": "I have news. Big news. The gallery, the section I'm working on. They say the king might walk through it this season. The king, Rith. Looking at my stone.",
+      "next": "a5"
+    },
+    "a5": {
+      "speaker": "Rith",
+      "text": "Your stone? Your master's stone.",
+      "next": "a6"
+    },
+    "a6": {
+      "speaker": "Kosal",
+      "text": "My hands. My stone. Thon only shouts at it.",
+      "next": "a7"
+    },
+    "a7": {
+      "speaker": "Kosal",
+      "text": "And Thon has taken some strange extra work. Repairs on the river landing embankment, by the river gate. Royal order, well paid. He says money is money.",
+      "next": "a8"
+    },
+    "a8": {
+      "speaker": "Rith",
+      "text": "Money is money. Everyone is saying that lately.",
+      "next": "a9",
+      "inner": true
+    },
+    "a9": {
+      "speaker": "Kosal",
+      "text": "You keep looking at your rod. You measure water like I measure stone. Twice, then once more.",
+      "choices": [
+        {
+          "text": "The water's going somewhere it shouldn't. The record says one thing, the fields say another.",
+          "set": [
+            "kosal_knows_water = true"
+          ],
+          "next": "share"
+        },
+        {
+          "text": "Just the season. Dry year.",
+          "next": "keep"
+        }
+      ]
+    },
+    "share": {
+      "speaker": "Kosal",
+      "text": "Someone's counting wrong?",
+      "next": "share2"
+    },
+    "share2": {
+      "speaker": "Rith",
+      "text": "Probably me.",
+      "next": "share3"
+    },
+    "share3": {
+      "speaker": "Kosal",
+      "text": "Rith. It is never you. You are the most careful man I know. If the numbers are wrong, someone made them wrong."
+    },
+    "keep": {
+      "speaker": "Kosal",
+      "text": "Dry year. Yes."
+    }
+  }
+}

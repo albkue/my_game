@@ -1,0 +1,78 @@
+{
+  "nodes": {
+    "start": {
+      "speaker": "Lord Virendra",
+      "text": "Rith. Sit. Tea? No? Sit anyway.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "Lord Virendra",
+      "text": "I have watched your work. Ta Som is old. The canal district needs a chief engineer. Someone young. Someone who understands water.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "Lord Virendra",
+      "text": "There's one small thing. The record must be signed as correct by the engineer of the district before it goes to the palace. A formality. This season, I'd like you to sign.",
+      "next": "a4"
+    },
+    "a4": {
+      "speaker": "Rith",
+      "text": "The numbers on the leaf are the official ones, the ones that don't match the fields. He knows I know. And he's smiling.",
+      "inner": true,
+      "choices": [
+        {
+          "text": "Sign the record.",
+          "set": [
+            "rith_promoted = true",
+            "rith_signed = true",
+            "trust_crew -= 1"
+          ],
+          "next": "sign"
+        },
+        {
+          "text": "Let me finish the season's measurements first, my lord.",
+          "set": [
+            "virendra_suspicion += 1"
+          ],
+          "next": "delay"
+        },
+        {
+          "text": "I can't sign it, my lord. The numbers are wrong.",
+          "tag": "Honest",
+          "set": [
+            "virendra_suspicion += 2"
+          ],
+          "next": "refuse"
+        }
+      ]
+    },
+    "sign": {
+      "speaker": "Lord Virendra",
+      "text": "Chief engineer Rith. It suits you.",
+      "next": "sign2"
+    },
+    "sign2": {
+      "speaker": "Rith",
+      "text": "It's only a mark on a leaf. It's only a mark on a leaf.",
+      "inner": true
+    },
+    "delay": {
+      "speaker": "Lord Virendra",
+      "text": "Of course. A careful man. Come back when you're ready."
+    },
+    "refuse": {
+      "speaker": "Lord Virendra",
+      "text": "Wrong. You know, Rith, the most dangerous thing in a city is not a thief. It's an honest man who doesn't understand what he's looking at.",
+      "next": "refuse2"
+    },
+    "refuse2": {
+      "speaker": "Rith",
+      "text": "Then explain it to me.",
+      "next": "refuse3"
+    },
+    "refuse3": {
+      "speaker": "Lord Virendra",
+      "text": "No. Go back to your gates."
+    }
+  }
+}

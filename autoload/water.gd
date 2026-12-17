@@ -1,0 +1,143 @@
+extends Node
+## Act 1 water puzzle. Each morning Rith sets three gates. Each gate's canal ends at a measuring
+## point: North -> town, East -> Pheap's field, River -> the moat. The official record lists what
+## left the gates; Rith's own measurements show what arrived. Someone takes water on the way:
+## through the hidden side gate on the East canal (every day) and with night carts on the River
+## canal (from day 4, when the carts appear). So the field, and later the moat, get less than the
+## record says, and with only 6 units a day, something always runs short.
+## State lives in GameState.systems["water"] so it is saved with the game.
+
+signal changed
+
+const GATES: Array[String] = ["North", "East", "River"]
+const POINTS: Array[String] = ["town", "field", "moat"]  # where each gate's canal ends
+const SETTINGS: Array[String] = ["closed", "half", "open"]
+const FLOW: Array[int] = [0, 2, 4]  # units released per day for closed, half, open
+const SUPPLY := 6  # what the reservoir can give per day in the dry season
+const NEED := 2  # what each place uses per day; less than this and its level drops
+const START_LEVEL := 5
+const MAX_LEVEL := 10
+const DRY_LEVEL := 2  # at or below this, the place counts as dry
+const STOLEN := {"field": 1, "moat": 1}  # units taken on the way, per day
+const MOAT_THEFT_FROM_DAY := 4
+
+
+func _ready() -> void:
+	GameState.time_changed.connect(_on_time_changed)
+
+
+func state() -> Dictionary:
+	if not GameState.systems.has("water"):
+		GameState.systems["water"] = {
+			"gates": [1, 1, 1],
+			"last_day": GameState.day,
+			"levels": {"town": START_LEVEL, "field": START_LEVEL, "moat": START_LEVEL},
+			"log": [],
+		}
+	return GameState.systems["water"]
+
+
+func gates() -> Array:
+	return state()["gates"].map(func(g: Variant) -> int: return int(g))
+
+
+func level(point: String) -> int:
+	return int(state()["levels"][point])
+
+
+func total(settings: Array) -> int:
+	var sum := 0
+	for g in settings:
+		sum += FLOW[int(g)]
+	return sum
+
+
+func can_set_gates() -> bool:
+	return GameState.phase == 0 and not GameState.is_act_over()
+
+
+## Set today's gates (morning only). Returns false if not allowed or more than the supply.
+func set_gates(settings: Array) -> bool:
+	if not can_set_gates() or settings.size() != GATES.size() or total(settings) > SUPPLY:
+		return false
+	state()["gates"] = settings.map(func(g: Variant) -> int: return int(g))
+	_entry(GameState.day)["recorded"] = _flows(gates())
+	changed.emit()
+	return true
+
+
+## What arrives at each point today with the current gates.
+func arrivals() -> Dictionary:
+	var flows := _flows(gates())
+	var result := {}
+	for i in POINTS.size():
+		var point := POINTS[i]
+		result[point] = maxi(flows[i] - _stolen(point, GameState.day), 0)
+	return result
+
+
+## Rith measures at a point: the amount is written in his own log and returned. Free action.
+func measure(point: String) -> int:
+	var amount: int = arrivals()[point]
+	_entry(GameState.day)["measured"][point] = amount
+	changed.emit()
+	return amount
+
+
+func log_entries() -> Array:
+	return state()["log"]
+
+
+## Days on which Rith measured at two or more points and at least one got less than the record.
+## Three such days are what the investigation board needs for the "measured less" clue (C2).
+func gap_days() -> int:
+	var count := 0
+	for entry in state()["log"]:
+		var measured: Dictionary = entry["measured"]
+		if measured.size() < 2:
+			continue
+		for i in POINTS.size():
+			var point := POINTS[i]
+			if measured.has(point) and int(measured[point]) < int(entry["recorded"][i]):
+				count += 1
+				break
+	return count
+
+
+func _on_time_changed(day: int, _phase: int) -> void:
+	var s := state()
+	# Settle every day that has ended, once each, with the gates as they were.
+	while int(s["last_day"]) < day:
+		_settle(int(s["last_day"]))
+		s["last_day"] = int(s["last_day"]) + 1
+	changed.emit()
+
+
+func _settle(day: int) -> void:
+	_entry(day)  # the official record is written every day, measured or not
+	var flows := _flows(gates())
+	var levels: Dictionary = state()["levels"]
+	for i in POINTS.size():
+		var point := POINTS[i]
+		var arrived := maxi(flows[i] - _stolen(point, day), 0)
+		levels[point] = clampi(int(levels[point]) + arrived - NEED, 0, MAX_LEVEL)
+
+
+func _stolen(point: String, day: int) -> int:
+	if point == "moat" and day < MOAT_THEFT_FROM_DAY:
+		return 0
+	return STOLEN.get(point, 0)
+
+
+func _flows(settings: Array) -> Array:
+	return settings.map(func(g: Variant) -> int: return FLOW[int(g)])
+
+
+func _entry(day: int) -> Dictionary:
+	var entries: Array = state()["log"]
+	for entry in entries:
+		if int(entry["day"]) == day:
+			return entry
+	var entry := {"day": day, "recorded": _flows(gates()), "measured": {}}
+	entries.append(entry)
+	return entry

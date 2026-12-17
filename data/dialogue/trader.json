@@ -1,0 +1,50 @@
+{
+  "entries": [
+    {
+      "if": "rod_quest == asked",
+      "node": "offer"
+    },
+    {
+      "if": "rod_quest == found",
+      "node": "sold"
+    },
+    {
+      "if": "rod_quest == returned",
+      "node": "sold"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "Trader",
+      "text": "Salt, cloth, old tools. Buying or looking?"
+    },
+    "offer": {
+      "speaker": "Trader",
+      "text": "An old measuring rod, marked all along? A crew boy sold it to me. Cheap, he said, and I believed him. For you, a day's wages.",
+      "choices": [
+        {
+          "text": "Pay for it.",
+          "set": [
+            "rod_quest = found"
+          ],
+          "next": "paid"
+        },
+        {
+          "text": "Not now."
+        }
+      ]
+    },
+    "paid": {
+      "speaker": "Rith",
+      "text": "Ta Som's rod. His teacher's marks, every one.",
+      "inner": true
+    },
+    "sold": {
+      "speaker": "Trader",
+      "text": "Tell the old man I took good care of it."
+    }
+  }
+}

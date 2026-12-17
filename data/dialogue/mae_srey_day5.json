@@ -1,0 +1,18 @@
+{
+  "nodes": {
+    "start": {
+      "speaker": "Mae Srey",
+      "text": "Rith! You're thin.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "Everyone says that. I'm starting to believe it.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "Mae Srey",
+      "text": "Believe it. Eat tonight. The big fish is for you. The estate servant can eat the small one for once."
+    }
+  }
+}

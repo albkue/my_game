@@ -1,0 +1,74 @@
+extends Node
+## Saves GameState only (not the scene tree) as versioned JSON in user://.
+## The district autosaves after every action, but only once a real game was started from the title
+## screen: scenes loaded directly (tests, screenshot tools, F6 in the editor) never touch a save.
+
+## 2: Rith's position is stored in tiles (the 3D world) instead of 2D pixels.
+const SAVE_VERSION := 2
+const PIXELS_PER_TILE := 32.0  # the 2D grey box, for migrating version 1 saves
+const SAVE_PATH := "user://save_%d.json"
+
+var autosave_enabled := false
+var autosave_slot := 0
+
+
+func autosave() -> void:
+	if autosave_enabled:
+		save_game(autosave_slot)
+
+
+func save_game(slot := 0) -> Error:
+	var path := SAVE_PATH % slot
+	var tmp_path := path + ".tmp"
+	var file := FileAccess.open(tmp_path, FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	file.store_string(JSON.stringify({"version": SAVE_VERSION, "state": GameState.to_dict()}))
+	file.close()
+	# Write to a temp file first so a crash mid-write never corrupts the existing save.
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)
+	return DirAccess.rename_absolute(tmp_path, path)
+
+
+## Loads a save into GameState. On any error GameState is left untouched.
+func load_game(slot := 0) -> Error:
+	var path := SAVE_PATH % slot
+	if not FileAccess.file_exists(path):
+		return ERR_FILE_NOT_FOUND
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not data is Dictionary or not data.get("state") is Dictionary:
+		return ERR_PARSE_ERROR
+	if int(data.get("version", 0)) > SAVE_VERSION:
+		return ERR_INVALID_DATA  # made by a newer version of the game
+	GameState.from_dict(_migrate(data["state"], int(data.get("version", 0))))
+	return OK
+
+
+## Brings a saved state from an older version up to SAVE_VERSION, one step per version.
+static func _migrate(state: Dictionary, version: int) -> Dictionary:
+	if version < 2:
+		var pos: Array = state.get("systems", {}).get("player", {}).get("pos", [])
+		if pos.size() == 2:
+			state["systems"]["player"]["pos"] = [float(pos[0]) / PIXELS_PER_TILE, float(pos[1]) / PIXELS_PER_TILE]
+	return state
+
+
+## The saved state without loading it (act, day, phase...), or {} if there is no readable save.
+func peek(slot := 0) -> Dictionary:
+	var path := SAVE_PATH % slot
+	if not FileAccess.file_exists(path):
+		return {}
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if data is Dictionary and data.get("state") is Dictionary:
+		return data["state"]
+	return {}
+
+
+func has_save(slot := 0) -> bool:
+	return FileAccess.file_exists(SAVE_PATH % slot)
+
+
+func delete_save(slot := 0) -> void:
+	if has_save(slot):
+		DirAccess.remove_absolute(SAVE_PATH % slot)

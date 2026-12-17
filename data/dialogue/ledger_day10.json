@@ -1,0 +1,161 @@
+{
+  "entries": [
+    {
+      "if": "card.water_ledger == true",
+      "node": "start"
+    },
+    {
+      "node": "no_ledger"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "Steward Heng",
+      "text": "The season's record, engineer. Lord Virendra's compliments.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "It's all here. The water, the carts, the gate. Everything except what to do with it.",
+      "inner": true,
+      "choices": [
+        {
+          "text": "Give the ledger to Lord Virendra.",
+          "set": [
+            "ledger_state = hidden"
+          ],
+          "next": "hidden"
+        },
+        {
+          "text": "Keep it hidden for now.",
+          "set": [
+            "ledger_state = kept"
+          ],
+          "next": "kept"
+        },
+        {
+          "text": "Give it to Bopha, for Minister Sankara.",
+          "set": [
+            "ledger_state = passed"
+          ],
+          "next": "passed"
+        }
+      ]
+    },
+    "hidden": {
+      "speaker": "Lord Virendra",
+      "text": "Rith. Thank you. You did exactly the right thing. Leave this with me. I will deal with it.",
+      "next": "hidden2"
+    },
+    "hidden2": {
+      "speaker": "Rith",
+      "text": "The next morning a transfer order arrives. I am sent to a reservoir two days' walk from the city.",
+      "inner": true,
+      "branch": [
+        {
+          "if": "dara_state == witness",
+          "next": "dara_gone"
+        }
+      ]
+    },
+    "dara_gone": {
+      "speaker": "Sambath",
+      "text": "Engineer! Dara is gone. No one saw him leave.",
+      "set": [
+        "dara_state = missing"
+      ]
+    },
+    "kept": {
+      "speaker": "Rith",
+      "text": "Not with Heng watching. But where?",
+      "inner": true,
+      "choices": [
+        {
+          "text": "With Ta Som.",
+          "set": [
+            "ledger_hidden_with = ta_som"
+          ],
+          "next": "with_ta_som"
+        },
+        {
+          "text": "With Mae Srey.",
+          "set": [
+            "ledger_hidden_with = mae_srey"
+          ],
+          "next": "with_mae_srey"
+        },
+        {
+          "text": "Under my floor board.",
+          "set": [
+            "ledger_hidden_with = room"
+          ],
+          "next": "in_room"
+        }
+      ]
+    },
+    "passed": {
+      "speaker": "Bopha",
+      "text": "Proof that someone is stealing the city's water. Someone important. And you want me to give it to a minister?",
+      "next": "passed2"
+    },
+    "passed2": {
+      "speaker": "Rith",
+      "text": "You're the only person I know who gets close to them. Be careful.",
+      "next": "passed3"
+    },
+    "passed3": {
+      "speaker": "Bopha",
+      "text": "You said that to me when I was six and climbing the roof.",
+      "next": "passed4"
+    },
+    "passed4": {
+      "speaker": "Rith",
+      "text": "You fell off the roof.",
+      "next": "passed5"
+    },
+    "passed5": {
+      "speaker": "Bopha",
+      "text": "Then I'll be more careful than that."
+    },
+    "no_ledger": {
+      "speaker": "Steward Heng",
+      "text": "The season's record, engineer. Lord Virendra's compliments.",
+      "next": "no_ledger2",
+      "set": [
+        "ledger_state = missed"
+      ]
+    },
+    "no_ledger2": {
+      "speaker": "Rith",
+      "text": "I have suspicions and no proof. That's all I have.",
+      "inner": true
+    },
+    "with_ta_som": {
+      "speaker": "Ta Som",
+      "text": "Under the box with the map. Old leaves keep each other company."
+    },
+    "with_mae_srey": {
+      "speaker": "Mae Srey",
+      "text": "I won't ask what it is. I'll put it with the cloth. No one searches a fishwife's cloth."
+    },
+    "in_room": {
+      "speaker": "Rith",
+      "text": "Under the floor board. Where else would I hide it? Everyone hides things under floor boards.",
+      "inner": true,
+      "branch": [
+        {
+          "if": "virendra_suspicion >= 3",
+          "next": "room_found"
+        }
+      ]
+    },
+    "room_found": {
+      "speaker": "Rith",
+      "text": "That night the floor board is pried up again. The ledger is gone. They were never going to stop looking.",
+      "inner": true,
+      "set": [
+        "ledger_hidden_with = lost"
+      ]
+    }
+  }
+}

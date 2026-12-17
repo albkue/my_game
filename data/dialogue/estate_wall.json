@@ -1,0 +1,86 @@
+{
+  "entries": [
+    {
+      "if": "card.c7_green_gardens == true",
+      "node": "done"
+    },
+    {
+      "if": "day < 5",
+      "node": "early"
+    },
+    {
+      "if": "wall_invited == false",
+      "node": "alone"
+    },
+    {
+      "if": "phase == Night",
+      "node": "dark"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "text": "Chenda is already in the old tree, waving. We climb to the third branch.",
+      "next": "a2",
+      "inner": true
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "Below: fountains running. Fruit trees heavy and green. In the dry season.",
+      "next": "a3",
+      "inner": true
+    },
+    "early": {
+      "speaker": "Rith",
+      "text": "A high wall. Lord Virendra's estates are behind it, they say.",
+      "inner": true
+    },
+    "dark": {
+      "speaker": "Rith",
+      "text": "Too dark to see anything over the wall.",
+      "inner": true
+    },
+    "done": {
+      "speaker": "Rith",
+      "text": "Green, behind a wall, in the dry season. I won't forget it.",
+      "inner": true
+    },
+    "a3": {
+      "speaker": "Chenda",
+      "text": "Green. Everything's green. In the dry season.",
+      "next": "a4"
+    },
+    "a4": {
+      "speaker": "Rith",
+      "text": "Yes.",
+      "next": "a5"
+    },
+    "a5": {
+      "speaker": "Chenda",
+      "text": "That's the water from Pheap's field, isn't it?",
+      "next": "a6"
+    },
+    "a6": {
+      "speaker": "Rith",
+      "text": "Get down from the tree, Chenda.",
+      "next": "a7"
+    },
+    "a7": {
+      "speaker": "Chenda",
+      "text": "That means yes.",
+      "card": "c7_green_gardens",
+      "time": 1,
+      "set": [
+        "chenda_rith_bond += 1"
+      ]
+    },
+    "alone": {
+      "speaker": "Rith",
+      "text": "A high wall. Lord Virendra's estates are behind it. I can't see a way up. Chenda would know one; she climbs everything.",
+      "inner": true
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "entries": [
+    {
+      "if": "card.c4_side_gate == true",
+      "node": "done"
+    },
+    {
+      "if": "day < 4",
+      "node": "quiet"
+    },
+    {
+      "if": "phase != Night",
+      "node": "daylight"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "text": "Behind the tall reeds: a small gate I have never seen on any plan. It's open. Water slides through it into a new channel, toward the estates.",
+      "next": "a2",
+      "inner": true,
+      "card": "c4_side_gate",
+      "time": 1
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "I have walked this bank a hundred times. I never looked behind the reeds. Nobody looks behind reeds.",
+      "inner": true
+    },
+    "quiet": {
+      "speaker": "Rith",
+      "text": "Tall reeds along the reservoir bank. Frogs, mud, nothing else.",
+      "inner": true
+    },
+    "daylight": {
+      "speaker": "Rith",
+      "text": "Something gurgles behind the reeds. In daylight, with people around, I'd rather not be seen wading in.",
+      "inner": true
+    },
+    "done": {
+      "speaker": "Rith",
+      "text": "The side gate is still open. Of course it is.",
+      "inner": true
+    }
+  }
+}

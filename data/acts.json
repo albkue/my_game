@@ -1,0 +1,29 @@
+{
+  "_note": "Days per act, from the act notes in the vault (09-Game/Storyline).",
+  "acts": {
+    "0": {
+      "name": "Prologue",
+      "days": 1
+    },
+    "1": {
+      "name": "Low Water",
+      "days": 10
+    },
+    "2": {
+      "name": "The Dance for the Envoy",
+      "days": 8
+    },
+    "3": {
+      "name": "The Crack",
+      "days": 8
+    },
+    "4": {
+      "name": "The Night of Fire",
+      "days": 1
+    },
+    "5": {
+      "name": "Ashes",
+      "days": 10
+    }
+  }
+}

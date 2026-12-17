@@ -1,0 +1,160 @@
+{
+  "people": [
+    {
+      "name": "Ta Som",
+      "tile": [
+        2,
+        7
+      ],
+      "kind": "person",
+      "dialogue": "ta_som_day1"
+    },
+    {
+      "name": "Sambath",
+      "tile": [
+        5,
+        7
+      ],
+      "kind": "person",
+      "dialogue": "sambath_day1"
+    },
+    {
+      "name": "Water record",
+      "tile": [
+        1,
+        5
+      ],
+      "kind": "object",
+      "action": "water_log"
+    },
+    {
+      "name": "Pheap",
+      "tile": [
+        31,
+        12
+      ],
+      "kind": "person",
+      "dialogue": "pheap_day2"
+    },
+    {
+      "name": "Mae Srey",
+      "tile": [
+        11,
+        17
+      ],
+      "kind": "person",
+      "dialogue": "mae_srey_day5"
+    },
+    {
+      "name": "Rith's mat",
+      "tile": [
+        6,
+        17
+      ],
+      "kind": "object",
+      "dialogue": "rith_mat"
+    },
+    {
+      "name": "Gate wheel",
+      "tile": [
+        6,
+        4
+      ],
+      "kind": "object",
+      "action": "gates"
+    },
+    {
+      "name": "Post: town",
+      "tile": [
+        9,
+        10
+      ],
+      "kind": "object",
+      "action": "measure",
+      "point": "town"
+    },
+    {
+      "name": "Post: field",
+      "tile": [
+        26,
+        10
+      ],
+      "kind": "object",
+      "action": "measure",
+      "point": "field"
+    },
+    {
+      "name": "Post: moat",
+      "tile": [
+        40,
+        19
+      ],
+      "kind": "object",
+      "action": "measure",
+      "point": "moat"
+    },
+    {
+      "name": "Board",
+      "tile": [
+        1,
+        16
+      ],
+      "kind": "object",
+      "action": "board"
+    },
+    {
+      "name": "Reservoir road",
+      "tile": [
+        13,
+        4
+      ],
+      "kind": "object",
+      "dialogue": "night_carts"
+    },
+    {
+      "name": "Reeds",
+      "tile": [
+        30,
+        4
+      ],
+      "kind": "object",
+      "dialogue": "side_gate"
+    },
+    {
+      "name": "Night guard",
+      "tile": [
+        32,
+        5
+      ],
+      "kind": "person",
+      "dialogue": "night_guard"
+    },
+    {
+      "name": "Estate wall",
+      "tile": [
+        46,
+        10
+      ],
+      "kind": "object",
+      "dialogue": "estate_wall"
+    },
+    {
+      "name": "Chenda",
+      "tile": [
+        11,
+        18
+      ],
+      "kind": "person",
+      "dialogue": "chenda_market"
+    },
+    {
+      "name": "Trader",
+      "tile": [
+        18,
+        16
+      ],
+      "kind": "person",
+      "dialogue": "trader"
+    }
+  ]
+}

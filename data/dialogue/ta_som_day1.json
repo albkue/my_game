@@ -1,0 +1,85 @@
+{
+  "nodes": {
+    "start": {
+      "speaker": "Ta Som",
+      "text": "Reading again. Always reading.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "Good morning, teacher. The record says North canal, full release. East canal, half. River canal, closed.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "Ta Som",
+      "text": "And the water? What does the water say?",
+      "next": "a4"
+    },
+    "a4": {
+      "speaker": "Rith",
+      "text": "The water doesn't say anything. It's water.",
+      "next": "a5"
+    },
+    "a5": {
+      "speaker": "Ta Som",
+      "text": "Then you have not been listening. The record is what someone wrote. The water is what is true. Learn to tell the two apart.",
+      "next": "a6"
+    },
+    "a6": {
+      "speaker": "Rith",
+      "text": "And if they're different?",
+      "next": "a7"
+    },
+    "a7": {
+      "speaker": "Ta Som",
+      "text": "Then one of them is lying. And the water has never learned how.",
+      "next": "a8"
+    },
+    "a8": {
+      "speaker": "Rith",
+      "text": "He says things like that as if they are obvious. They are only obvious after he says them.",
+      "inner": true,
+      "next": "rod"
+    },
+    "rod": {
+      "speaker": "Ta Som",
+      "text": "One more thing. My old measuring rod is gone. My teacher's marks are on it. Someone said it was seen at the market.",
+      "set": [
+        "rod_quest = asked"
+      ]
+    },
+    "reminder": {
+      "speaker": "Ta Som",
+      "text": "My rod, Rith. The market. Someone there knows."
+    },
+    "rod_back": {
+      "speaker": "Ta Som",
+      "text": "My teacher's marks. I thought they were gone. Some things come back, Rith. Not many. Some.",
+      "set": [
+        "rod_quest = returned",
+        "ta_som_bond += 2"
+      ]
+    },
+    "after": {
+      "speaker": "Ta Som",
+      "text": "Measure twice, Rith. Then once more."
+    }
+  },
+  "entries": [
+    {
+      "if": "rod_quest == found",
+      "node": "rod_back"
+    },
+    {
+      "if": "rod_quest == returned",
+      "node": "after"
+    },
+    {
+      "if": "rod_quest == asked",
+      "node": "reminder"
+    },
+    {
+      "node": "start"
+    }
+  ]
+}

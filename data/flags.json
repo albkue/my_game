@@ -1,0 +1,488 @@
+{
+  "_note": "Every story flag. Keep in sync with the design notes in the Obsidian vault (09-Game/Storyline). Checked by tools/check_flags.py. 'retired' lists removed flags that notes may still mention as history.",
+  "flags": {
+    "prologue_helped_indra": {
+      "type": "bool",
+      "default": false,
+      "set_in": "prologue"
+    },
+    "prologue_reported_indra": {
+      "type": "bool",
+      "default": false,
+      "set_in": "prologue"
+    },
+    "told_indra_gate": {
+      "type": "enum",
+      "values": [
+        "full",
+        "vague",
+        "none"
+      ],
+      "default": "none",
+      "set_in": "prologue"
+    },
+    "chenda_has_token": {
+      "type": "bool",
+      "default": false,
+      "set_in": "prologue"
+    },
+    "chenda_rith_bond": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "set_in": "prologue, act1"
+    },
+    "sisters_bond": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "set_in": "prologue"
+    },
+    "ledger_state": {
+      "type": "enum",
+      "values": [
+        "missed",
+        "hidden",
+        "kept",
+        "passed"
+      ],
+      "default": "missed",
+      "set_in": "act1"
+    },
+    "ledger_strength": {
+      "type": "enum",
+      "values": [
+        "none",
+        "weak",
+        "strong"
+      ],
+      "default": "none",
+      "set_in": "act1"
+    },
+    "dara_state": {
+      "type": "enum",
+      "values": [
+        "silent",
+        "fled",
+        "witness",
+        "missing"
+      ],
+      "default": "silent",
+      "set_in": "act1"
+    },
+    "virendra_suspicion": {
+      "type": "int",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "set_in": "act1"
+    },
+    "rith_promoted": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act1"
+    },
+    "rith_signed": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act1"
+    },
+    "trust_farmers": {
+      "type": "int",
+      "min": -1,
+      "max": 3,
+      "default": 0,
+      "set_in": "act1"
+    },
+    "trust_crew": {
+      "type": "int",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "set_in": "act1"
+    },
+    "ta_som_bond": {
+      "type": "int",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "set_in": "act1"
+    },
+    "knows_old_channels": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act1"
+    },
+    "kosal_knows_water": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act1"
+    },
+    "bopha_knows_water": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act1"
+    },
+    "ledger_hidden_with": {
+      "type": "enum",
+      "values": [
+        "none",
+        "ta_som",
+        "mae_srey",
+        "room",
+        "lost"
+      ],
+      "default": "none",
+      "set_in": "act1"
+    },
+    "pheap_field_done": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act1"
+    },
+    "rod_quest": {
+      "type": "enum",
+      "values": [
+        "none",
+        "asked",
+        "found",
+        "returned"
+      ],
+      "default": "none",
+      "set_in": "act1"
+    },
+    "wall_invited": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act1"
+    },
+    "name_state": {
+      "type": "enum",
+      "values": [
+        "missed",
+        "delivered",
+        "wasted",
+        "kept",
+        "carried_home"
+      ],
+      "default": "missed",
+      "set_in": "act2"
+    },
+    "name_strength": {
+      "type": "enum",
+      "values": [
+        "none",
+        "weak",
+        "strong"
+      ],
+      "default": "none",
+      "set_in": "act2"
+    },
+    "watched": {
+      "type": "int",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "set_in": "act2"
+    },
+    "bopha_voice": {
+      "type": "int",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "set_in": "act2"
+    },
+    "bopha_said_no": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act2"
+    },
+    "bopha_informant": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act2"
+    },
+    "kanha_ally": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act2"
+    },
+    "sankara_trust": {
+      "type": "int",
+      "min": -2,
+      "max": 2,
+      "default": 0,
+      "set_in": "act2"
+    },
+    "neary_ally": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act2"
+    },
+    "leakena_ally": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act2"
+    },
+    "card_boy_was_cham": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act2"
+    },
+    "wall_state": {
+      "type": "enum",
+      "values": [
+        "weak",
+        "guarded",
+        "repaired",
+        "guarded_repaired"
+      ],
+      "default": "weak",
+      "set_in": "act3"
+    },
+    "wall_strength": {
+      "type": "enum",
+      "values": [
+        "none",
+        "weak",
+        "strong"
+      ],
+      "default": "none",
+      "set_in": "act3"
+    },
+    "thon_state": {
+      "type": "enum",
+      "values": [
+        "silent",
+        "shamed",
+        "redeemed",
+        "arrested"
+      ],
+      "default": "silent",
+      "set_in": "act3"
+    },
+    "kosal_famous": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act3"
+    },
+    "carving_theme": {
+      "type": "int",
+      "min": -6,
+      "max": 6,
+      "default": 0,
+      "set_in": "act3"
+    },
+    "workers_trust": {
+      "type": "int",
+      "min": -1,
+      "max": 4,
+      "default": 0,
+      "set_in": "act3"
+    },
+    "wall_watch": {
+      "type": "int",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "set_in": "act3"
+    },
+    "vichet_safe": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act3"
+    },
+    "truth_count": {
+      "type": "int",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "set_in": "act4"
+    },
+    "water_gate": {
+      "type": "enum",
+      "values": [
+        "closed",
+        "half",
+        "open"
+      ],
+      "default": "open",
+      "set_in": "act4"
+    },
+    "embankment": {
+      "type": "enum",
+      "values": [
+        "held",
+        "breached_late",
+        "breached"
+      ],
+      "default": "breached",
+      "set_in": "act4"
+    },
+    "rith_alive": {
+      "type": "bool",
+      "default": true,
+      "set_in": "act4"
+    },
+    "bopha_alive": {
+      "type": "bool",
+      "default": true,
+      "set_in": "act4"
+    },
+    "kosal_alive": {
+      "type": "bool",
+      "default": true,
+      "set_in": "act4"
+    },
+    "rith_complicit": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act4"
+    },
+    "rith_warned_family": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act4"
+    },
+    "mae_srey_alive": {
+      "type": "bool",
+      "default": true,
+      "set_in": "act4"
+    },
+    "thon_alive": {
+      "type": "bool",
+      "default": true,
+      "set_in": "act4"
+    },
+    "ta_som_alive": {
+      "type": "bool",
+      "default": true,
+      "set_in": "act4"
+    },
+    "sankara_alive": {
+      "type": "bool",
+      "default": true,
+      "set_in": "act4"
+    },
+    "kanha_alive": {
+      "type": "bool",
+      "default": true,
+      "set_in": "act4"
+    },
+    "dara_alive": {
+      "type": "bool",
+      "default": true,
+      "set_in": "act4"
+    },
+    "khim_alive": {
+      "type": "bool",
+      "default": true,
+      "set_in": "act4"
+    },
+    "refugees": {
+      "type": "int",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "set_in": "act4"
+    },
+    "workers_saved": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act4"
+    },
+    "palace_warned": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act4"
+    },
+    "virendra_exposed": {
+      "type": "enum",
+      "values": [
+        "none",
+        "suspected",
+        "accused"
+      ],
+      "default": "none",
+      "set_in": "act4"
+    },
+    "indra_state": {
+      "type": "enum",
+      "values": [
+        "not_found",
+        "killed",
+        "saved",
+        "used"
+      ],
+      "default": "not_found",
+      "set_in": "act5"
+    },
+    "chenda_anger": {
+      "type": "int",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "set_in": "act5"
+    },
+    "chenda_confessed": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act5"
+    },
+    "camp_under_virendra": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act5"
+    },
+    "camp_size": {
+      "type": "enum",
+      "values": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "default": "small",
+      "set_in": "act5"
+    },
+    "exposure_score": {
+      "type": "int",
+      "min": -1,
+      "max": 12,
+      "default": 0,
+      "set_in": "act5"
+    },
+    "final_path": {
+      "type": "enum",
+      "values": [
+        "none",
+        "expose",
+        "fight",
+        "kill",
+        "leave",
+        "warn"
+      ],
+      "default": "none",
+      "set_in": "act5"
+    },
+    "ending": {
+      "type": "enum",
+      "values": [
+        "none",
+        "ashes",
+        "ember",
+        "dawn",
+        "two_rivers"
+      ],
+      "default": "none",
+      "set_in": "act5"
+    }
+  },
+  "retired": [
+    "thon_trust",
+    "wall_piece",
+    "trust_virendra",
+    "virendra_suspects_bopha"
+  ]
+}

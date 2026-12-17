@@ -1,0 +1,21 @@
+{
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "text": "My room. The mat is turned over, the cards from my board scattered on the floor.",
+      "next": "a2",
+      "inner": true
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "They didn't even try to hide it. That's a message, not a search.",
+      "next": "a3",
+      "inner": true
+    },
+    "a3": {
+      "speaker": "Rith",
+      "text": "Whatever I know, I keep in my head from now on. And whatever I write down, I don't keep here.",
+      "inner": true
+    }
+  }
+}
