@@ -1,0 +1,18 @@
+{
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "inner": true,
+      "text": "My sleeping mat. Ta Som says a tired engineer measures badly.",
+      "choices": [
+        {
+          "text": "Sleep until morning.",
+          "time": "sleep"
+        },
+        {
+          "text": "Not yet."
+        }
+      ]
+    }
+  }
+}

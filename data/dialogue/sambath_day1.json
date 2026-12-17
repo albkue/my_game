@@ -1,0 +1,92 @@
+{
+  "entries": [
+    {
+      "if": "trust_crew >= 2",
+      "node": "paid"
+    },
+    {
+      "if": "trust_crew >= 1",
+      "node": "argued"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "Sambath",
+      "text": "Engineer. We need to talk about rice.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "I'd love to talk about rice. Rice is my favourite subject.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "Sambath",
+      "text": "Our rations were cut by a third. The clerks' orders, they said. A third, engineer. We dig the same canals. We lift the same gates.",
+      "next": "a4"
+    },
+    "a4": {
+      "speaker": "Rith",
+      "text": "Rice for four men, from my own wages. Or an argument with the clerks. Or a promise I don't know how to keep.",
+      "inner": true,
+      "choices": [
+        {
+          "text": "I'll pay for extra rice from my own wages.",
+          "set": [
+            "trust_crew += 2"
+          ],
+          "next": "pay",
+          "time": 1
+        },
+        {
+          "text": "I'll go and argue with the clerks.",
+          "set": [
+            "trust_crew += 1",
+            "virendra_suspicion += 1"
+          ],
+          "next": "argue",
+          "time": 1
+        },
+        {
+          "text": "I didn't know. I'll ask.",
+          "next": "ask",
+          "time": 1
+        }
+      ]
+    },
+    "pay": {
+      "speaker": "Sambath",
+      "text": "From your own bowl, engineer? Then we'll dig your canals twice as deep."
+    },
+    "argue": {
+      "speaker": "Sambath",
+      "text": "Argue with the clerks. Good. Somebody should."
+    },
+    "ask": {
+      "speaker": "Sambath",
+      "text": "Ask who?",
+      "next": "ask2"
+    },
+    "ask2": {
+      "speaker": "Rith",
+      "text": "Someone.",
+      "next": "ask3"
+    },
+    "ask3": {
+      "speaker": "Rith",
+      "text": "I have no idea who.",
+      "inner": true
+    },
+    "paid": {
+      "speaker": "Sambath",
+      "text": "The men ate well last night, engineer. They won't forget it."
+    },
+    "argued": {
+      "speaker": "Sambath",
+      "text": "The clerks are still counting our rice with one eye closed. But thank you for trying."
+    }
+  }
+}

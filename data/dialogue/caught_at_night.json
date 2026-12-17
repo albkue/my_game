@@ -1,0 +1,17 @@
+{
+  "nodes": {
+    "start": {
+      "speaker": "Watchman",
+      "text": "You! Engineer? What are you doing out here at night? Go home before I make a report.",
+      "next": "a2",
+      "set": [
+        "virendra_suspicion += 1"
+      ]
+    },
+    "a2": {
+      "speaker": "Rith",
+      "inner": true,
+      "text": "He'll tell someone. They always tell someone. The night is over for me."
+    }
+  }
+}

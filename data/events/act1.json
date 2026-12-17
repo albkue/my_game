@@ -1,0 +1,71 @@
+{
+  "_note": "Act 1 fixed story events. Source: 09-Game/Storyline/Act 1 - Low Water.md (Day by day) and Act 1 Dialogue.md. Day 1 (Ta Som, crew) and day 5 (market) happen through people on the map instead.",
+  "events": [
+    {
+      "id": "transfer",
+      "day": 1,
+      "phase": "Morning",
+      "dialogue": "transfer",
+      "if": "virendra_suspicion >= 5",
+      "wait": true,
+      "ends_act": true
+    },
+    {
+      "id": "pheap_complaint",
+      "day": 2,
+      "phase": "Afternoon",
+      "dialogue": "pheap_day2",
+      "if": "trust_farmers == 0"
+    },
+    {
+      "id": "kosal_visit",
+      "day": 3,
+      "phase": "Afternoon",
+      "dialogue": "kosal_day3"
+    },
+    {
+      "id": "virendra_visit",
+      "day": 4,
+      "phase": "Afternoon",
+      "dialogue": "virendra_day4"
+    },
+    {
+      "id": "bopha_visit",
+      "day": 6,
+      "phase": "Evening",
+      "dialogue": "bopha_day6"
+    },
+    {
+      "id": "dara",
+      "day": 7,
+      "phase": "Afternoon",
+      "dialogue": "dara_day7"
+    },
+    {
+      "id": "promotion",
+      "day": 8,
+      "phase": "Afternoon",
+      "dialogue": "virendra_day8"
+    },
+    {
+      "id": "room_search",
+      "day": 9,
+      "phase": "Morning",
+      "dialogue": "room_search_day9",
+      "if": "virendra_suspicion >= 3"
+    },
+    {
+      "id": "old_channels",
+      "day": 9,
+      "phase": "Afternoon",
+      "dialogue": "ta_som_day9",
+      "if": "ta_som_bond >= 2"
+    },
+    {
+      "id": "ledger_choice",
+      "day": 10,
+      "phase": "Afternoon",
+      "dialogue": "ledger_day10"
+    }
+  ]
+}

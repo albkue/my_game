@@ -1,0 +1,116 @@
+{
+  "_note": "Act 1 clue cards and links. Source: 09-Game/Storyline/Act 1 - Low Water.md (Clues and the board). Linking is in pairs, so the three-way ledger link from the note runs through one extra insight (i4).",
+  "cards": {
+    "c1_dry_field": {
+      "kind": "clue",
+      "title": "Pheap's dry field",
+      "text": "The record says her canal was full yesterday. Her rice looks like old rope."
+    },
+    "c2_measured_less": {
+      "kind": "clue",
+      "title": "Measured less than recorded",
+      "text": "On three days I measured at two or more posts. Less water arrived than the record says left the gates."
+    },
+    "c3_night_carts": {
+      "kind": "clue",
+      "title": "Night carts",
+      "text": "Ox carts on the reservoir road after midnight, without lamps, loaded with sealed water jars."
+    },
+    "c4_side_gate": {
+      "kind": "clue",
+      "title": "The side gate is open",
+      "text": "A small gate behind the reeds, on no plan. Open. Water runs through it toward the estates."
+    },
+    "c5_orders_from_above": {
+      "kind": "clue",
+      "title": "\"Orders from above\"",
+      "text": "The night guard says the side gate stays open on orders from above. Above him. Above me."
+    },
+    "c6_sale_order": {
+      "kind": "clue",
+      "title": "Sale order with Virendra's seal",
+      "text": "Water from the reservoir, sold to three estates and a merchant house. Sealed by Lord Virendra."
+    },
+    "c7_green_gardens": {
+      "kind": "clue",
+      "title": "Green estate gardens",
+      "text": "Behind the estate wall: fountains running, fruit trees green. In the dry season."
+    },
+    "i1_lost_on_the_way": {
+      "kind": "insight",
+      "title": "Water is lost between the reservoir and the fields",
+      "text": "The gates release what the record says. The fields do not receive it."
+    },
+    "i2_taken_at_night": {
+      "kind": "insight",
+      "title": "Water is taken at night",
+      "text": "The side gate and the carts work when no engineer is watching."
+    },
+    "i3_someone_powerful": {
+      "kind": "insight",
+      "title": "Someone powerful is selling water",
+      "text": "Guards who obey 'above', gardens that stay green: whoever profits sits high."
+    },
+    "i4_stolen_on_purpose": {
+      "kind": "insight",
+      "title": "The water is stolen on purpose",
+      "text": "Not a leak and not my mistake. Someone takes it, and hides it."
+    },
+    "water_ledger": {
+      "kind": "truth",
+      "title": "The Water ledger",
+      "text": "Proof that the city's water is being stolen and sold, and the record falsified to hide it."
+    }
+  },
+  "links": [
+    {
+      "cards": [
+        "c1_dry_field",
+        "c2_measured_less"
+      ],
+      "makes": "i1_lost_on_the_way"
+    },
+    {
+      "cards": [
+        "c3_night_carts",
+        "c4_side_gate"
+      ],
+      "makes": "i2_taken_at_night"
+    },
+    {
+      "cards": [
+        "c5_orders_from_above",
+        "c7_green_gardens"
+      ],
+      "makes": "i3_someone_powerful"
+    },
+    {
+      "cards": [
+        "i1_lost_on_the_way",
+        "i2_taken_at_night"
+      ],
+      "makes": "i4_stolen_on_purpose"
+    },
+    {
+      "cards": [
+        "i4_stolen_on_purpose",
+        "c6_sale_order"
+      ],
+      "makes": "water_ledger",
+      "set": [
+        "ledger_strength = strong"
+      ]
+    },
+    {
+      "cards": [
+        "i4_stolen_on_purpose",
+        "i3_someone_powerful"
+      ],
+      "makes": "water_ledger",
+      "if": "ledger_strength == none",
+      "set": [
+        "ledger_strength = weak"
+      ]
+    }
+  ]
+}

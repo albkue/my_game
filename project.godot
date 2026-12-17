@@ -1,0 +1,24 @@
+; Engine configuration file.
+; Godot rewrites this file when the project is opened in the editor.
+
+config_version=5
+
+[application]
+
+config/name="Before the Fire"
+run/main_scene="res://scenes/ui/title.tscn"
+
+[autoload]
+
+Controls="*res://autoload/controls.gd"
+GameState="*res://autoload/game_state.gd"
+Water="*res://autoload/water.gd"
+Board="*res://autoload/board.gd"
+StoryDirector="*res://autoload/story_director.gd"
+Sfx="*res://autoload/sfx.gd"
+Journal="*res://autoload/journal.gd"
+SaveSystem="*res://autoload/save_system.gd"
+
+[gui]
+
+theme/custom="res://ui_theme.tres"

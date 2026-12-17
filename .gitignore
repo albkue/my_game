@@ -1,0 +1,14 @@
+# Godot 4 cache and imported data (rebuilt by the editor)
+.godot/
+
+# Exported builds
+builds/
+*.exe
+*.pck
+
+# Python
+__pycache__/
+
+# OS / editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,31 @@
+{
+  "nodes": {
+    "start": {
+      "speaker": "Ta Som",
+      "text": "You found it, didn't you. The hole the water falls through.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "Yes. I think so. I think it's Lord Virendra.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "Ta Som",
+      "text": "I think so too. I have thought so for two seasons. I was too old to be brave about it. Under the box by the door. An old leaf, very old.",
+      "next": "a4"
+    },
+    "a4": {
+      "speaker": "Ta Som",
+      "text": "The engineers before my teacher built channels under the city. Small ones. Forgotten ones. If ever the gates are turned against the city, these are the ways water and people can move unseen.",
+      "next": "a5",
+      "set": [
+        "knows_old_channels = true"
+      ]
+    },
+    "a5": {
+      "speaker": "Ta Som",
+      "text": "Because you measure twice and then once more. And because I am tired, and you are not yet."
+    }
+  }
+}

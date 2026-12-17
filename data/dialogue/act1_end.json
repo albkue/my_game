@@ -1,0 +1,44 @@
+{
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "text": "Dusk at the river landing embankment. I look down at the moat. It is lower than anyone remembers.",
+      "next": "missed",
+      "inner": true,
+      "branch": [
+        {
+          "if": "ledger_state == hidden",
+          "next": "hidden"
+        },
+        {
+          "if": "ledger_state == kept",
+          "next": "kept"
+        },
+        {
+          "if": "ledger_state == passed",
+          "next": "passed"
+        }
+      ]
+    },
+    "hidden": {
+      "speaker": "Rith",
+      "text": "I did what I was supposed to do. So why does it feel like I have done nothing?",
+      "inner": true
+    },
+    "kept": {
+      "speaker": "Rith",
+      "text": "Not yet. But soon.",
+      "inner": true
+    },
+    "passed": {
+      "speaker": "Rith",
+      "text": "Be careful, little sister.",
+      "inner": true
+    },
+    "missed": {
+      "speaker": "Rith",
+      "text": "Someone else will notice. Someone always does.",
+      "inner": true
+    }
+  }
+}

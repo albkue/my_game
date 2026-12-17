@@ -1,0 +1,72 @@
+{
+  "entries": [
+    {
+      "if": "card.c5_orders_from_above == true",
+      "node": "done"
+    },
+    {
+      "if": "phase != Night",
+      "node": "daytime"
+    },
+    {
+      "if": "day < 4",
+      "node": "early"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "Guard",
+      "text": "Engineer? What are you doing out here at night?",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "Couldn't sleep. There's a gate behind the reeds, and it's open. It should be closed.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "Guard",
+      "text": "Not my business. The order came from above.",
+      "choices": [
+        {
+          "text": "Above who?",
+          "next": "above",
+          "card": "c5_orders_from_above",
+          "time": 1
+        },
+        {
+          "text": "Whose seal was on the order?",
+          "next": "seal",
+          "card": "c5_orders_from_above",
+          "time": 1,
+          "set": [
+            "virendra_suspicion += 1"
+          ]
+        }
+      ]
+    },
+    "above": {
+      "speaker": "Guard",
+      "text": "Above me. Above you. Go home, engineer. Some things are above everyone."
+    },
+    "seal": {
+      "speaker": "Guard",
+      "text": "Go home."
+    },
+    "daytime": {
+      "speaker": "Guard",
+      "text": "Move along, engineer. Nothing to see here in the daytime."
+    },
+    "early": {
+      "speaker": "Guard",
+      "text": "Quiet night. Go home, engineer."
+    },
+    "done": {
+      "speaker": "Guard",
+      "text": "You again. Go home."
+    }
+  }
+}

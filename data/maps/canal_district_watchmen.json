@@ -1,0 +1,29 @@
+{
+  "_note": "Night watchmen: patrol points in tiles, walked in a loop. They guard the night clue spots (reservoir road, reeds).",
+  "watchmen": [
+    {
+      "path": [
+        [
+          10,
+          6
+        ],
+        [
+          20,
+          6
+        ]
+      ]
+    },
+    {
+      "path": [
+        [
+          26,
+          7
+        ],
+        [
+          36,
+          7
+        ]
+      ]
+    }
+  ]
+}

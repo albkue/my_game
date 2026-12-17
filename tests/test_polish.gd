@@ -1,0 +1,146 @@
+extends Node
+## Checks for the gameplay upgrades: feedback, the journal, the water visuals, and night stealth.
+## Run as a scene: Godot_console.exe --headless --path . res://tests/test_polish.tscn
+
+const Watchman := preload("res://scenes/world/watchman.gd")
+
+var _failed := false
+
+
+func _ready() -> void:
+	await get_tree().process_frame
+	_test_sounds()
+	_test_journal_logic()
+	_test_sight()
+	await _test_world()
+	await _test_caught_at_night()
+	get_tree().quit(1 if _failed else 0)
+
+
+func _fresh() -> void:
+	GameState.reset()
+	GameState.start_act(1)
+
+
+func _test_sounds() -> void:
+	for sound in ["blip", "choice", "clue", "goal", "day", "caught", "water"]:
+		Sfx.play(sound)
+	_check(true, "every sound effect can be played")
+
+
+func _test_journal_logic() -> void:
+	_fresh()
+	Journal.refresh(true)
+	_check(Journal.current_goal()["id"] == "ta_som", "first goal: learn the gates from Ta Som")
+	_check(Journal.tips().size() == 3, "three everyday tips")
+	var added: Array[String] = []
+	var done: Array[String] = []
+	var on_added := func(goal: Dictionary) -> void: added.append(goal["id"])
+	var on_done := func(goal: Dictionary) -> void: done.append(goal["id"])
+	Journal.goal_added.connect(on_added)
+	Journal.goal_done.connect(on_done)
+	GameState.apply("rod_quest = asked")
+	_check(done.has("ta_som") and added.has("rod") and added.has("rations"), "meeting Ta Som finishes a goal and opens two")
+	GameState.add_card("c1_dry_field")
+	_check(added.has("dry_field") and added.has("pheap_field"), "Pheap's complaint opens her two goals")
+	GameState.add_card("water_ledger")
+	_check(Journal.current_goal()["id"] == "ledger_decide", "with the ledger, deciding becomes the main goal")
+	Journal.goal_added.disconnect(on_added)
+	Journal.goal_done.disconnect(on_done)
+
+
+func _test_sight() -> void:
+	var watchman := Watchman.new()
+	add_child(watchman)
+	watchman.position = Vector3(3, 0, 3)  # in tiles
+	watchman.facing = Vector3.RIGHT
+	_check(watchman.can_see(Vector3(6, 0, 3.3)), "sees straight ahead")
+	_check(watchman.can_see(Vector3(6, 1.2, 3)), "height does not matter, only the ground plane")
+	_check(not watchman.can_see(Vector3(0.5, 0, 3)), "does not see behind")
+	_check(not watchman.can_see(Vector3(3, 0, 6)), "does not see to the side")
+	_check(not watchman.can_see(Vector3(9, 0, 3)), "does not see beyond the lantern's reach")
+	watchman.blocks_sight = func(p: Vector3) -> bool: return p.x > 4.4 and p.x < 5.0
+	_check(not watchman.can_see(Vector3(6, 0, 3)), "a wall in between blocks sight")
+	watchman.queue_free()
+
+
+func _test_world() -> void:
+	_fresh()
+	StoryDirector.skip_all()
+	var district := await _district()
+	var hud: CanvasLayer = district.get_node("DayHud")
+	_check(hud.goal_label.text.contains("Learn the gates from Ta Som"), "the current goal is on screen")
+
+	Water.set_gates([2, 0, 1])
+	_check(district.canal_water[0].get_shader_parameter("flow").y > district.canal_water[2].get_shader_parameter("flow").y,
+		"an open canal flows faster than a half-open one")
+	_check(district.canal_water[1].get_shader_parameter("flow") == Vector2.ZERO, "a closed canal is still")
+	_check(district.gate_boards[1].scale.y > district.gate_boards[0].scale.y, "a closed gate's board covers more than an open one")
+
+	var journal: CanvasLayer = district.get_node("JournalPanel")
+	_push_key_action("journal")
+	await _frames(2)
+	_check(journal.active and district.player.frozen and journal.text.text.contains("To do"), "J opens the journal")
+	_push_key_action("journal")
+	await _frames(2)
+	_check(not journal.active and not district.player.frozen, "J closes it again")
+
+	_check(not district.watchmen[0].visible, "no watchmen in the daytime")
+	district.queue_free()
+	await _frames(1)
+
+
+func _test_caught_at_night() -> void:
+	_fresh()
+	StoryDirector.skip_all()
+	GameState.day = 4
+	GameState.phase = 4
+	var district := await _district()
+	var player: CharacterBody3D = district.player
+	var watchman: Node3D = district.watchmen[0]
+	_check(watchman.visible, "watchmen are out at night")
+	watchman.path.assign([watchman.position])  # stand still for the test
+	watchman.facing = Vector3.RIGHT
+	player.position = watchman.position + Vector3(2.5, 0, 0)
+	var box: CanvasLayer = district.get_node("DialogueBox")
+	for i in 60:
+		await _frames(1)
+		if box.active:
+			break
+	_check(box.active and box._runner.speaker == "Watchman", "standing in the light gets Rith caught")
+	for i in 10:
+		if not box.active:
+			break
+		_push_key_action("interact")
+		await _frames(1)
+	await _frames(2)
+	_check(GameState.get_flag("virendra_suspicion") == 1, "being caught raises Virendra's suspicion")
+	_check(GameState.day == 5 and GameState.phase == 0, "the night is lost: Rith wakes on day 5")
+	_check(player.position.distance_to(district.tile_center(district.HOME_TILE)) < 0.05, "Rith is sent home")
+	_check(not watchman.visible and not player.frozen, "morning: the watchmen are gone and Rith can move")
+	district.queue_free()
+	await _frames(1)
+
+
+func _district() -> Node3D:
+	var district: Node3D = load("res://scenes/world/canal_district.tscn").instantiate()
+	get_tree().root.add_child(district)
+	await _frames(1)
+	return district
+
+
+func _push_key_action(action: String) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = true
+	get_tree().root.push_input(event)
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await get_tree().physics_frame
+
+
+func _check(ok: bool, message: String) -> void:
+	print(("PASS " if ok else "FAIL ") + message)
+	_failed = _failed or not ok

@@ -1,0 +1,59 @@
+{
+  "entries": [
+    {
+      "if": "card.c3_night_carts == true",
+      "node": "done"
+    },
+    {
+      "if": "day < 4",
+      "node": "quiet"
+    },
+    {
+      "if": "phase != Night",
+      "node": "daylight"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "text": "Past midnight. I wait behind a palm by the reservoir road.",
+      "next": "a2",
+      "inner": true
+    },
+    "a2": {
+      "speaker": "Carter",
+      "text": "Third trip this week.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "Second carter",
+      "text": "And they pay like it's the last. Don't complain.",
+      "next": "a4"
+    },
+    "a4": {
+      "speaker": "Rith",
+      "text": "Ox carts without lamps, loaded with sealed water jars. Going away from the fields, not toward them.",
+      "inner": true,
+      "card": "c3_night_carts",
+      "time": 1
+    },
+    "quiet": {
+      "speaker": "Rith",
+      "text": "The reservoir road. Nothing on it but frogs.",
+      "inner": true
+    },
+    "daylight": {
+      "speaker": "Rith",
+      "text": "Ox tracks in the dust. Fresh ones. Whoever uses this road uses it when I'm not here.",
+      "inner": true
+    },
+    "done": {
+      "speaker": "Rith",
+      "text": "I know what passes along this road at night now.",
+      "inner": true
+    }
+  }
+}

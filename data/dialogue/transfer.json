@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "if": "card.water_ledger == true",
+      "node": "start"
+    },
+    {
+      "node": "no_ledger"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "Steward Heng",
+      "text": "A transfer order, engineer, with Lord Virendra's compliments. The reservoir at the edge of the hills needs a careful man. You leave tonight.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "Two days' walk from the city. I take the ledger with me. It's all I can take.",
+      "inner": true,
+      "set": [
+        "ledger_state = kept",
+        "ledger_hidden_with = none"
+      ]
+    },
+    "no_ledger": {
+      "speaker": "Steward Heng",
+      "text": "A transfer order, engineer, with Lord Virendra's compliments. The reservoir at the edge of the hills needs a careful man. You leave tonight.",
+      "next": "n2"
+    },
+    "n2": {
+      "speaker": "Rith",
+      "text": "Two days' walk from the city. Whatever is happening to the water here, I won't be the one to see it.",
+      "inner": true,
+      "set": [
+        "ledger_state = missed"
+      ]
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "text": "Late at the record office. The clerk is still there, alone.",
+      "next": "a2",
+      "inner": true
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "Dara. You're Dara. You write the record.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "Dara",
+      "text": "I write a lot of things.",
+      "next": "a4"
+    },
+    "a4": {
+      "speaker": "Rith",
+      "text": "You write the water. The water you write doesn't reach the fields. I measure it. Every morning.",
+      "next": "a5"
+    },
+    "a5": {
+      "speaker": "Dara",
+      "text": "Then stop measuring.",
+      "next": "a6"
+    },
+    "a6": {
+      "speaker": "Dara",
+      "text": "You think I chose this? I write what I am told. Everyone in that office writes what they are told.",
+      "choices": [
+        {
+          "text": "Give me what's in that bundle, or I'll tell Lord Virendra you showed me the real numbers.",
+          "set": [
+            "dara_state = fled",
+            "virendra_suspicion += 2"
+          ],
+          "card": "c6_sale_order",
+          "next": "threat"
+        },
+        {
+          "text": "If you help me, you won't be alone. Sambath's crew will hide you.",
+          "if": "trust_crew >= 2",
+          "set": [
+            "dara_state = witness"
+          ],
+          "card": "c6_sale_order",
+          "next": "help"
+        },
+        {
+          "text": "Forget it. Forget I came.",
+          "set": [
+            "dara_state = silent"
+          ],
+          "next": "leave"
+        }
+      ]
+    },
+    "threat": {
+      "speaker": "Dara",
+      "text": "You wouldn't.",
+      "next": "threat2"
+    },
+    "threat2": {
+      "speaker": "Rith",
+      "text": "Try me.",
+      "next": "threat3"
+    },
+    "threat3": {
+      "speaker": "Rith",
+      "text": "He gives me a sealed order and runs. I've never threatened anyone in my life. It was easier than it should have been.",
+      "inner": true
+    },
+    "help": {
+      "speaker": "Dara",
+      "text": "A sale order. Water from the reservoir, to three estates and a merchant house. Sealed. His seal. I copied it. Maybe so someone would find it.",
+      "next": "help2"
+    },
+    "help2": {
+      "speaker": "Rith",
+      "text": "Will you say this to a minister, if it comes to that?",
+      "next": "help3"
+    },
+    "help3": {
+      "speaker": "Dara",
+      "text": "If I'm alive when it comes to that. Yes."
+    },
+    "leave": {
+      "speaker": "Dara",
+      "text": "I already have."
+    }
+  }
+}
