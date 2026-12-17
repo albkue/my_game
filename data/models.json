@@ -1,0 +1,114 @@
+{
+  "_note": "Drop-in realistic 3D model registry. Place any exported .glb/.gltf/.tscn at the path below (run Godot --headless --path . --import once) and the game automatically replaces the placeholder mesh with the realistic 3D asset, preserving collisions, highlights, and animations.",
+  "characters": {
+    "Rith": {
+      "path": "res://art/models/characters/rith.glb",
+      "height": 1.72,
+      "yaw": 0.0,
+      "idle": ["Idle", "idle", "Breathing Idle", "Armature|Idle"],
+      "walk": ["Walk", "walk", "Walking", "Armature|Walk"]
+    },
+    "Ta Som": {
+      "path": "res://art/models/characters/ta_som.glb",
+      "height": 1.60,
+      "yaw": 0.0,
+      "idle": ["Idle", "idle"],
+      "walk": ["Walk", "walk"]
+    },
+    "Sambath": {
+      "path": "res://art/models/characters/sambath.glb",
+      "height": 1.70,
+      "yaw": 0.0,
+      "idle": ["Idle", "idle"],
+      "walk": ["Walk", "walk"]
+    },
+    "Pheap": {
+      "path": "res://art/models/characters/pheap.glb",
+      "height": 1.60,
+      "yaw": 0.0,
+      "idle": ["Idle", "idle"],
+      "walk": ["Walk", "walk"]
+    },
+    "Mae Srey": {
+      "path": "res://art/models/characters/mae_srey.glb",
+      "height": 1.62,
+      "yaw": 0.0,
+      "idle": ["Idle", "idle"],
+      "walk": ["Walk", "walk"]
+    },
+    "Chenda": {
+      "path": "res://art/models/characters/chenda.glb",
+      "height": 1.52,
+      "yaw": 0.0,
+      "idle": ["Idle", "idle"],
+      "walk": ["Walk", "walk"]
+    },
+    "Bopha": {
+      "path": "res://art/models/characters/bopha.glb",
+      "height": 1.62,
+      "yaw": 0.0,
+      "idle": ["Idle", "idle"],
+      "walk": ["Walk", "walk"]
+    },
+    "Kosal": {
+      "path": "res://art/models/characters/kosal.glb",
+      "height": 1.70,
+      "yaw": 0.0,
+      "idle": ["Idle", "idle"],
+      "walk": ["Walk", "walk"]
+    },
+    "Lord Virendra": {
+      "path": "res://art/models/characters/virendra.glb",
+      "height": 1.74,
+      "yaw": 0.0,
+      "idle": ["Idle", "idle"],
+      "walk": ["Walk", "walk"]
+    },
+    "Steward Heng": {
+      "path": "res://art/models/characters/steward_heng.glb",
+      "height": 1.68,
+      "yaw": 0.0,
+      "idle": ["Idle", "idle"],
+      "walk": ["Walk", "walk"]
+    },
+    "Night guard": {
+      "path": "res://art/models/characters/guard.glb",
+      "height": 1.72,
+      "yaw": 0.0,
+      "idle": ["Idle", "idle"],
+      "walk": ["Walk", "walk"]
+    },
+    "Watchman": {
+      "path": "res://art/models/characters/watchman.glb",
+      "height": 1.72,
+      "yaw": 0.0,
+      "idle": ["Idle", "idle"],
+      "walk": ["Walk", "walk"]
+    },
+    "Trader": {
+      "path": "res://art/models/characters/trader.glb",
+      "height": 1.64,
+      "yaw": 0.0,
+      "idle": ["Idle", "idle"],
+      "walk": ["Walk", "walk"]
+    }
+  },
+  "buildings": {
+    "gate_house": {"path": "res://art/models/buildings/gate_house.glb", "yaw": 0.0},
+    "stilt_house": {"path": "res://art/models/buildings/stilt_house.glb", "yaw": 0.0},
+    "market": {"path": "res://art/models/buildings/market.glb", "yaw": 0.0},
+    "virendra_office": {"path": "res://art/models/buildings/virendra_office.glb", "yaw": 0.0},
+    "water_gate": {"path": "res://art/models/buildings/water_gate.glb", "yaw": 0.0},
+    "bridge": {"path": "res://art/models/buildings/bridge.glb", "yaw": 0.0}
+  },
+  "props": {
+    "canoe": {"path": "res://art/models/props/canoe.glb", "height": 0.55},
+    "sugar_palm": {"path": "res://art/models/props/sugar_palm.glb", "height": 6.2},
+    "banana": {"path": "res://art/models/props/banana.glb", "height": 2.2},
+    "gates": {"path": "res://art/models/props/gate_wheel.glb", "height": 1.1},
+    "measure": {"path": "res://art/models/props/measuring_post.glb", "height": 1.4},
+    "water_log": {"path": "res://art/models/props/water_desk.glb", "height": 0.85},
+    "board": {"path": "res://art/models/props/board_table.glb", "height": 0.8},
+    "boat": {"path": "res://art/models/props/mooring_post.glb", "height": 0.9}
+  }
+}

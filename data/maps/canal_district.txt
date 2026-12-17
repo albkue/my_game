@@ -1,5 +1,6 @@
 # Canal district (grey box, milestone M1; 3D since M9). One character per tile = 1 m.
 # Solid: # wall, ~ water, G water gate, S gate house, H Rith's house, M market, V Virendra's office
+# Fords (o): canal tiles that can be waded when the gate is half open (low water)
 # Walkable: . ground, = bridge, f field, P player start
 S=Gate house
 H=Rith's house
@@ -17,7 +18,7 @@ G=Water gate
 #......~~..............~~.............~~.VVVVV.#
 #......~~..............~~..fffffffff..~~.VVVVV.#
 #......~~..............~~..fffffffff..~~.......#
-#......~~..............~~..fffffffff..~~.......#
+#......oo..............oo..fffffffff..oo.......#
 #......~~..............~~..fffffffff..~~.......#
 #......==..............==..fffffffff..==.......#
 #......~~..............~~..fffffffff..~~.......#

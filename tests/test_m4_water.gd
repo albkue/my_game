@@ -11,6 +11,9 @@ func _ready() -> void:
 	_test_levels_and_gap()
 	_test_save_roundtrip()
 	await _test_world()
+	await _test_dry_canal()
+	await _test_ford()
+	await _test_boat()
 	get_tree().quit(1 if _failed else 0)
 
 
@@ -134,6 +137,114 @@ func _press_through(box: CanvasLayer) -> void:
 		event.pressed = true
 		get_tree().root.push_input(event)
 		await _frames(1)
+	await _frames(1)
+
+
+## A closed gate drains its canal: Rith can step down into the bed and cross; full water blocks him.
+func _test_dry_canal() -> void:
+	_fresh()
+	var district: Node3D = load("res://scenes/world/canal_district.tscn").instantiate()
+	get_tree().root.add_child(district)
+	await _frames(1)
+	var player: CharacterBody3D = district.get_node("Player")
+	var start := Vector3(5.5, 0, 9.5)  # west of the North canal (map columns 7-8), row 9
+
+	player.position = start
+	await _hold("ui_right", 60)
+	_check(player.position.x < 7.0, "with water in it, the North canal blocks Rith (x = %.2f)" % player.position.x)
+
+	_check(Water.set_gates([0, 2, 1]), "closing the North gate is allowed")
+	_check(district.canal_dry[0] and not district.canal_dry[1], "a closed gate drains its canal, an open one does not")
+	player.position = start
+	var lowest := 0.0
+	Input.action_press("ui_right")
+	for i in 60:
+		await get_tree().physics_frame
+		lowest = minf(lowest, player.position.y)
+	Input.action_release("ui_right")
+	await _frames(20)
+	_check(player.position.x > 9.0, "Rith crosses the dry canal bed (x = %.2f)" % player.position.x)
+	_check(lowest < -0.2, "he steps down into the bed on the way (lowest y = %.2f)" % lowest)
+	_check(absf(player.position.y) < 0.01, "and back up on the far bank (y = %.2f)" % player.position.y)
+
+	_check(Water.set_gates([1, 1, 1]), "opening the gate again is allowed")
+	player.position = start
+	await _hold("ui_right", 60)
+	_check(not district.canal_dry[0] and player.position.x < 7.0, "refilled, the canal blocks Rith again")
+	district.queue_free()
+	await _frames(1)
+
+
+## A half-open gate leaves low water: the ford (row 10) can be waded, slowly; the rest of the canal
+## and a full canal cannot.
+func _test_ford() -> void:
+	_fresh()
+	var district: Node3D = load("res://scenes/world/canal_district.tscn").instantiate()
+	get_tree().root.add_child(district)
+	await _frames(1)
+	var player: CharacterBody3D = district.get_node("Player")
+	_check(Water.gates()[0] == 1 and district.canal_low[0], "at the start the North gate is half open: low water")
+
+	player.position = Vector3(5.5, 0, 10.5)  # west of the ford
+	var deepest := 0.0
+	var slowest := INF
+	Input.action_press("ui_right")
+	for i in 120:
+		await get_tree().physics_frame
+		deepest = minf(deepest, player.position.y)
+		if player.position.x > 7.2 and player.position.x < 8.8:
+			slowest = minf(slowest, player.velocity.length())
+	Input.action_release("ui_right")
+	await _frames(20)
+	_check(player.position.x > 9.0, "Rith wades across the ford at low water (x = %.2f)" % player.position.x)
+	_check(deepest < -0.15 and deepest > -0.3, "he stands in the water while wading (lowest y = %.2f)" % deepest)
+	_check(slowest < player.SPEED * 0.6, "wading is slower than walking (speed %.2f)" % slowest)
+
+	player.position = Vector3(5.5, 0, 9.5)  # one row north: no ford
+	await _hold("ui_right", 60)
+	_check(player.position.x < 7.0, "away from the ford, low water still blocks him")
+
+	_check(Water.set_gates([2, 0, 1]), "opening the North gate fully is allowed")
+	player.position = Vector3(5.5, 0, 10.5)
+	await _hold("ui_right", 60)
+	_check(player.position.x < 7.0, "at full water the ford is closed too (x = %.2f)" % player.position.x)
+	district.queue_free()
+	await _frames(1)
+
+
+## Boats link the two river landings, but need water: a dry moat leaves them in the mud.
+func _test_boat() -> void:
+	_fresh()
+	StoryDirector.skip_all()
+	var district: Node3D = load("res://scenes/world/canal_district.tscn").instantiate()
+	get_tree().root.add_child(district)
+	await _frames(1)
+	var player: CharacterBody3D = district.get_node("Player")
+	var box: CanvasLayer = district.get_node("DialogueBox")
+	var day_before := GameState.day
+	var phase_before := GameState.phase
+
+	await _use(district, player, "Boat (west landing)")
+	for i in 60:
+		if not player.frozen:
+			break
+		await _frames(1)
+	_check(player.position.distance_to(district.tile_center(Vector2i(44, 20))) < 0.05, "the boat takes Rith to the east landing")
+	_check(GameState.day == day_before and GameState.phase == phase_before, "a boat trip takes no time")
+
+	Water.state()["levels"]["moat"] = Water.DRY_LEVEL
+	await _use(district, player, "Boat (east landing)")
+	_check(box.active and box._runner.text.contains("too low"), "with the moat dry, the boat cannot go")
+	await _press_through(box)
+	_check(player.position.distance_to(district.tile_center(Vector2i(44, 20))) < 1.5, "and Rith stays at the east landing")
+	district.queue_free()
+	await _frames(1)
+
+
+func _hold(action: String, frames: int) -> void:
+	Input.action_press(action)
+	await _frames(frames)
+	Input.action_release(action)
 	await _frames(1)
 
 

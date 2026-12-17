@@ -17,7 +17,7 @@ DATA = ROOT / "data"
 FLAGS = json.loads((DATA / "flags.json").read_text(encoding="utf-8"))["flags"]
 WALKABLE = set(".=fP")
 MAX_CHOICES = 3
-ACTIONS = ("gates", "measure", "water_log", "board")
+ACTIONS = ("gates", "measure", "water_log", "board", "boat")
 PHASES = ("Morning", "Midday", "Afternoon", "Evening", "Night")  # must match GameState.PHASE_NAMES
 CARDS = {}
 for _clue_file in sorted((DATA / "clues").glob("*.json")):
@@ -224,6 +224,12 @@ def check_people(path: Path, problems: list[str]) -> None:
             problems.append(f"{where}: unknown action '{person['action']}' (known: {', '.join(ACTIONS)})")
         elif person.get("action") == "measure" and person.get("point") not in WATER_POINTS:
             problems.append(f"{where}: measure needs a 'point' in {WATER_POINTS}")
+        elif person.get("action") == "boat":
+            tx, ty = person.get("to", (-1, -1))
+            if person.get("point") not in WATER_POINTS:
+                problems.append(f"{where}: boat needs a 'point' in {WATER_POINTS} (the water it needs)")
+            if not (0 <= ty < len(rows) and 0 <= tx < len(rows[ty])) or rows[ty][tx] not in WALKABLE:
+                problems.append(f"{where}: boat destination 'to' {tx},{ty} is not walkable ground")
         if person["kind"] not in ("person", "object"):
             problems.append(f"{where}: kind must be 'person' or 'object'")
 

@@ -48,6 +48,17 @@ func _ready() -> void:
 	time_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	time_label.add_theme_constant_override("outline_size", 6)
 	add_child(time_label)
+
+	# Controls, always on screen for the play-test (first-time players).
+	var controls := Label.new()
+	controls.text = tr("WASD walk  ·  Q/R or right-drag turn  ·  wheel zoom  ·  E talk/use  ·  J journal")
+	controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	controls.position += Vector2(14, -34)
+	controls.modulate.a = 0.75
+	controls.add_theme_font_size_override("font_size", 14)
+	controls.add_theme_color_override("font_outline_color", Color.BLACK)
+	controls.add_theme_constant_override("outline_size", 5)
+	add_child(controls)
 	goal_label = Label.new()
 	goal_label.position = Vector2(14, 36)
 	goal_label.add_theme_color_override("font_color", Color(1.0, 0.88, 0.6))
@@ -131,6 +142,16 @@ func _on_time_changed(day: int, _phase: int) -> void:
 		tween.tween_property(fade, "modulate:a", 0.0, 0.6)
 
 
+## Fades the screen to black and back, without a label (boat trips and other jumps).
+func fade_out() -> void:
+	_fade_label.text = ""
+	await create_tween().tween_property(fade, "modulate:a", 1.0, 0.3).finished
+
+
+func fade_in() -> void:
+	await create_tween().tween_property(fade, "modulate:a", 0.0, 0.4).finished
+
+
 func _on_story_changed(_a: Variant = null, _b: Variant = null) -> void:
 	refresh()
 
@@ -141,9 +162,20 @@ func refresh() -> void:
 	if GameState.is_act_over():
 		time_label.text = "Act %d: %s · the days are over" % [GameState.act, tr(GameState.act_name())]
 		return
-	time_label.text = "Act %d: %s · Day %d of %d · %s" % [
+	time_label.text = "Act %d: %s · Day %d of %d · %s · %s" % [
 		GameState.act, tr(GameState.act_name()), GameState.day, GameState.days_in_act(),
-		tr(GameState.phase_name())]
+		tr(GameState.phase_name()), _moon_label(GameState.day, GameState.days_in_act())]
+
+
+func _moon_label(day: int, total: int) -> String:
+	var frac := float(day) / maxf(float(total), 1.0)
+	if day >= total:
+		return tr("New moon eve")
+	if frac >= 0.7:
+		return tr("Waning crescent")
+	if frac >= 0.4:
+		return tr("Waning moon")
+	return tr("Dry season")
 
 
 func show_act_end() -> void:
@@ -172,6 +204,11 @@ func show_act_end() -> void:
 	end_backdrop.show()
 	end_panel.show()
 	back_button.grab_focus()
+
+
+## Adds a line under the end-of-act summary (for example where the play-test log was saved).
+func add_end_note(text: String) -> void:
+	_end_label.text += "\n\n" + text
 
 
 ## Short notice at the top of the screen, e.g. "New clue: Night carts". Notices queue up, so two at
