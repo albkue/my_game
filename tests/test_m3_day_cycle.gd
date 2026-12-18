@@ -59,6 +59,17 @@ func _test_dialogue_time() -> void:
 	r.start(_load("rith_mat"))
 	r.choose(1)
 	_check(not r.sleeps and r.time_spent == 0, "'Not yet' costs nothing")
+	# From Midday the mat also offers to rest until nightfall, so Night can be reached (night clues).
+	for left in [[1, 3], [2, 2], [3, 1]]:
+		GameState.phase = left[0]
+		r.start(_load("rith_mat"))
+		r.choose(1)
+		_check(r.time_spent == left[1] and not r.sleeps, "phase %d: 'Rest until nightfall' uses %d phase(s)" % [left[0], left[1]])
+		GameState.spend_phases(r.time_spent)
+		_check(GameState.phase_name() == "Night" and GameState.day == 1, "phase %d: rest ends at night, same day" % left[0])
+	GameState.phase = 0
+	r.start(_load("rith_mat"))
+	_check(r.choices.size() == 2, "in the morning there is no rest option (the gates come first)")
 
 
 func _test_world() -> void:
