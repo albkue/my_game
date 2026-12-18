@@ -1,17 +1,49 @@
 {
+  "_note": "Rith's mat. No other way to pass time exists, so from Midday he can rest until nightfall: the night clues (reservoir road, reeds, night guard) need Night.",
+  "entries": [
+    {"if": "phase == Midday", "node": "midday"},
+    {"if": "phase == Afternoon", "node": "afternoon"},
+    {"if": "phase == Evening", "node": "evening"},
+    {"node": "start"}
+  ],
   "nodes": {
     "start": {
       "speaker": "Rith",
       "inner": true,
       "text": "My sleeping mat. Ta Som says a tired engineer measures badly.",
       "choices": [
-        {
-          "text": "Sleep until morning.",
-          "time": "sleep"
-        },
-        {
-          "text": "Not yet."
-        }
+        {"text": "Sleep until morning.", "time": "sleep"},
+        {"text": "Not yet."}
+      ]
+    },
+    "midday": {
+      "speaker": "Rith",
+      "inner": true,
+      "text": "My sleeping mat. Ta Som says a tired engineer measures badly.",
+      "choices": [
+        {"text": "Sleep until morning.", "time": "sleep"},
+        {"text": "Rest until nightfall.", "time": 3},
+        {"text": "Not yet."}
+      ]
+    },
+    "afternoon": {
+      "speaker": "Rith",
+      "inner": true,
+      "text": "My sleeping mat. Ta Som says a tired engineer measures badly.",
+      "choices": [
+        {"text": "Sleep until morning.", "time": "sleep"},
+        {"text": "Rest until nightfall.", "time": 2},
+        {"text": "Not yet."}
+      ]
+    },
+    "evening": {
+      "speaker": "Rith",
+      "inner": true,
+      "text": "My sleeping mat. Ta Som says a tired engineer measures badly.",
+      "choices": [
+        {"text": "Sleep until morning.", "time": "sleep"},
+        {"text": "Rest until nightfall.", "time": 1},
+        {"text": "Not yet."}
       ]
     }
   }

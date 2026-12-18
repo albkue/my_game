@@ -37,7 +37,7 @@
     {
       "id": "night",
       "text": "Watch the reservoir at night",
-      "hint": "Only at night: the reservoir road, the reeds, the night guard. Watchmen patrol there; stay out of their light.",
+      "hint": "Only at night: the reservoir road, the reeds, the night guard. Rest on your mat until nightfall, then go. Watchmen patrol there; stay out of their light.",
       "show_if": "day >= 4",
       "done_if": "card.i2_taken_at_night == true"
     },
@@ -96,7 +96,7 @@
     {
       "id": "tip_sleep",
       "text": "Sleep on your mat to end the day",
-      "hint": "Your mat is next to your house, in the south-west. Day 10 is the last day of the season."
+      "hint": "Your mat is next to your house, in the south-west. You can also rest there until nightfall. Day 10 is the last day of the season."
     },
     {
       "id": "tip_keys",
