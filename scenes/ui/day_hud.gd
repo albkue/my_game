@@ -29,6 +29,7 @@ const HIDDEN_TEXT := {
 
 var time_label: Label
 var goal_label: Label
+var hint_label: Label
 var _toasts: Array[String] = []
 var _toasting := false
 var back_button: Button
@@ -65,6 +66,15 @@ func _ready() -> void:
 	goal_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	goal_label.add_theme_constant_override("outline_size", 6)
 	add_child(goal_label)
+	hint_label = Label.new()  # how to do the goal, so first-time players are never lost
+	hint_label.position = Vector2(14, 62)
+	hint_label.size = Vector2(620, 0)
+	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint_label.add_theme_font_size_override("font_size", 14)
+	hint_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	hint_label.add_theme_constant_override("outline_size", 5)
+	hint_label.modulate.a = 0.85
+	add_child(hint_label)
 
 	end_backdrop = TextureRect.new()  # the moat at dusk, behind the end-of-act summary
 	end_backdrop.texture = load(END_BACKDROP)
@@ -159,6 +169,7 @@ func _on_story_changed(_a: Variant = null, _b: Variant = null) -> void:
 func refresh() -> void:
 	var goal := Journal.current_goal()
 	goal_label.text = "" if goal.is_empty() or GameState.is_act_over() else tr("Goal: %s   (J: journal)") % tr(goal["text"])
+	hint_label.text = "" if goal_label.text == "" else tr(goal["hint"])
 	if GameState.is_act_over():
 		time_label.text = "Act %d: %s · the days are over" % [GameState.act, tr(GameState.act_name())]
 		return
