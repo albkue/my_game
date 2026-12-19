@@ -1,5 +1,5 @@
 {
-  "_note": "Act 2 day 1 evening, only if ledger_state == passed (event condition). The prompt line '...' is a placeholder: the script has no question text. The search for the ledger is code (mat at watched >= 2, shrine and costume at >= 3). DRAFT 2026-12-20: written to fill the placeholder opening line from the sentence quoted in the vault note 'Act 2/Drafted Lines'; for the author's review.",
+  "_note": "Act 2 day 1 evening, only if ledger_state == passed (event condition). The prompt line '...' is a placeholder: the script has no question text. The search for the ledger is code (mat at watched >= 2, shrine and costume at >= 3). Accepted 2026-12-20 (vault: Act 2/Drafted Lines).",
   "nodes": {
     "start": {
       "speaker": "",

@@ -1,5 +1,5 @@
 {
-  "_note": "DRAFT 2026-12-20: written to fill a gap in the script from the sentence quoted in the vault note 'Act 2/Drafted Lines'; for the author's review. 'The Broken Anklet': a young dancer's ankle bells are broken before the banquet; Bopha gives her own or finds a repair at the temple workshop. The two lines after giving the bells are the script's.",
+  "_note": "Accepted 2026-12-20 (vault: Act 2/Drafted Lines). 'The Broken Anklet': a young dancer's ankle bells are broken before the banquet; Bopha gives her own or finds a repair at the temple workshop. The two lines after giving the bells are the script's.",
   "entries": [
     {
       "if": "anklet_state == asked",
