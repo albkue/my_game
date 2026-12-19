@@ -87,6 +87,11 @@ func select(card_id: String, on: bool) -> void:
 	_refresh(card_id)
 
 
+## `toggled` passes `on` first; bind appends the card id after it.
+func _on_card_toggled(on: bool, card_id: String) -> void:
+	select(card_id, on)
+
+
 ## Link the two selected cards. Returns the new card id, or "" if they do not fit.
 func link_selected() -> String:
 	if _selected.size() != 2:
@@ -145,7 +150,7 @@ func _refresh(focus_id := "") -> void:
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.custom_minimum_size = Vector2(230, 56)
 		button.modulate = KIND_COLOR[card["kind"]]
-		button.toggled.connect(select.bind(card_id))
+		button.toggled.connect(_on_card_toggled.bind(card_id))
 		_grid.add_child(button)
 		_buttons[card_id] = button
 	if focus_id != "":
