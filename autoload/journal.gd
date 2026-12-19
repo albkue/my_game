@@ -8,6 +8,11 @@ signal goal_done(goal: Dictionary)
 
 const JOURNAL_FILES := {1: "res://data/journal/act1.json"}
 
+## Guidance switch: the gold goal markers and the on-screen hint line. Off, because they tell the
+## player where to go and spell out the board links, which the play-tests must not do (vault:
+## Project Review, question E1). Turn on only for a later round if testers get lost.
+var guidance := false
+
 var _goals := {}  # act -> Array of goals
 var _state := {}  # goal id -> "hidden" / "open" / "done", as last seen
 
