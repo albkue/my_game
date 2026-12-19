@@ -7,7 +7,7 @@
     },
     "a2": {
       "speaker": "Rith",
-      "text": "Good morning, teacher. The record says North canal, full release. East canal, half. River canal, closed.",
+      "text": "Good morning, teacher. The record says North canal, full release. East canal, half. Moat canal, closed.",
       "next": "a3"
     },
     "a3": {
@@ -43,7 +43,7 @@
     },
     "moat": {
       "speaker": "Ta Som",
-      "text": "The North canal feeds the town. The East feeds the fields. The River canal feeds the moat. Nobody thanks you for the moat. It is the city's wall of water, and a wall is only noticed when it is missing.",
+      "text": "The North canal feeds the town. The East feeds the fields. The Moat canal feeds the moat. Nobody thanks you for the moat. It is the city's wall of water, and a wall is only noticed when it is missing.",
       "next": "rod"
     },
     "rod": {

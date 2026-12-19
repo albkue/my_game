@@ -1,15 +1,15 @@
 extends Node
 ## Act 1 water puzzle. Each morning Rith sets three gates. Each gate's canal ends at a measuring
-## point: North -> town, East -> Pheap's field, River -> the moat. The official record lists what
+## point: North -> town, East -> Pheap's field, Moat -> the moat. The official record lists what
 ## left the gates; Rith's own measurements show what arrived. Someone takes water on the way:
-## through the hidden side gate on the East canal (every day) and with night carts on the River
+## through the hidden side gate on the East canal (every day) and with night carts on the Moat
 ## canal (from day 4, when the carts appear). So the field, and later the moat, get less than the
 ## record says, and with only 6 units a day, something always runs short.
 ## State lives in GameState.systems["water"] so it is saved with the game.
 
 signal changed
 
-const GATES: Array[String] = ["North", "East", "River"]
+const GATES: Array[String] = ["North", "East", "Moat"]
 const POINTS: Array[String] = ["town", "field", "moat"]  # where each gate's canal ends
 const SETTINGS: Array[String] = ["closed", "half", "open"]
 const FLOW: Array[int] = [0, 2, 4]  # units released per day for closed, half, open

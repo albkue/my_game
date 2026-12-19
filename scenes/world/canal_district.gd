@@ -22,7 +22,7 @@ const BoardPanel := preload("res://scenes/ui/board_panel.gd")
 const JournalPanel := preload("res://scenes/ui/journal_panel.gd")
 const FIELD_DRY := Color(0.68, 0.57, 0.40)  # cracked dry pale clay
 const WATER_SHADER := preload("res://scenes/world/water.gdshader")
-# Map column where each gate's canal starts -> gate index (North, East, River).
+# Map column where each gate's canal starts -> gate index (North, East, Moat).
 const GATE_COLUMNS := {7: 0, 23: 1, 38: 2}
 const CANAL_SPEED: Array[float] = [0.0, 0.7, 1.5]  # current for closed, half, open (tiles/s)
 # Rich Cambodian canal/river olive-teal water (stands out clearly against warm dry earth).

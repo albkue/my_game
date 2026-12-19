@@ -49,12 +49,12 @@ func _test_moat_state() -> void:
 	_check(GameState.get_flag("moat_state") == "normal", "moat_state starts normal")
 	GameState.end_act_now()  # gates stay half: 2 units a day, the carts take 1 from day 4
 	_check(Water.level("moat") == 0 and GameState.get_flag("moat_state") == "low",
-		"River gate at half all act: the moat ends dry and moat_state is low")
+		"Moat gate at half all act: the moat ends dry and moat_state is low")
 	_fresh()
 	Water.set_gates([0, 1, 2])
 	GameState.end_act_now()
 	_check(Water.level("moat") == 10 and GameState.get_flag("moat_state") == "high",
-		"River gate open all act: the moat ends full and moat_state is high")
+		"Moat gate open all act: the moat ends full and moat_state is high")
 
 
 func _test_levels_and_gap() -> void:
