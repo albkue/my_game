@@ -1,6 +1,8 @@
 # Before the Fire (Godot game)
 
-A top-down story RPG in stylized low-poly 3D (turnable three-quarter camera) set in the Khmer capital in 1177, the last weeks before the Cham attack. Solo developer (code and technical art) with a commissioned artist. Target length about 40 hours.
+A story RPG in 3D set in the Khmer capital in 1177, the last weeks before the Cham attack. Solo developer (code and technical art) with a commissioned artist. Target length 20–25 hours for one full run (decided 2026-12-19; earlier 40, then 15–20).
+
+**Camera (decided 2026-12-19): first person and third person, switchable**, replacing the current turnable three-quarter camera. Not built yet: the code below still describes the three-quarter camera in `player.gd`. Before changing the camera, read the vault notes `09-Game\Open World\Camera Plan.md` (section 6 lists the work: stealth cues at eye level, readable water levels, look-at interaction, comfort options, tests in both modes) and `09-Game\Open World\Decisions Needed.md`. The first place the new cameras are built is the open-world vertical slice in the canal district, after M8 and the Act 2 refactor (`09-Game\Open World\Scope and Risk.md`, section 7).
 
 ## Where the design lives
 
@@ -10,6 +12,7 @@ The design is the source of truth and lives in the Obsidian vault, not in this r
 - Story, acts, dialogue scripts, history check: `C:\Documents\Obsidian\Sothy Knowledge\09-Game\Storyline\`
 - Tech stack, architecture, deployment, costs: `C:\Documents\Obsidian\Sothy Knowledge\09-Game\Technical\`
 - First build plan: `C:\Documents\Obsidian\Sothy Knowledge\09-Game\Grey-box Prototype Plan.md`
+- Open-world plan (cameras, larger districts up to 150 × 150 m, gifts, side quests, daily-life detail): `C:\Documents\Obsidian\Sothy Knowledge\09-Game\Open World\`
 
 Read the relevant act note and dialogue note before implementing story content. If the code and the notes disagree, ask which one is right; do not silently change the design.
 
