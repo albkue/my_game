@@ -9,6 +9,7 @@
     "c2_measured_less": {
       "kind": "clue",
       "title": "Measured less than recorded",
+      "award_if": "water.gap_days >= 3",
       "text": "On three days I measured at two or more posts. Less water arrived than the record says left the gates."
     },
     "c3_night_carts": {

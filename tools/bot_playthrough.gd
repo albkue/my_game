@@ -85,7 +85,7 @@ func _run(seed_no: int, diligence: float) -> void:
 			await _act(things["Rith's mat"], 0)
 			if GameState.day == before and not GameState.is_act_over() and _stuck == "":
 				GameState.sleep()  # the mat did not put him to bed (e.g. refused): do not loop forever
-				await _district._run_story()
+				await _story()
 			continue
 		used_today.append(pick)
 		if pick == "Water record":
@@ -159,7 +159,7 @@ func _gates() -> void:
 	GameState.systems.get_or_add("playtest", {"actions": []})["actions"].append(
 		{"day": GameState.day, "phase": GameState.phase_name(), "used": "Gate wheel"})
 	GameState.spend_phases(1)  # setting the gates uses the morning
-	await _district._run_story()
+	await _story()
 
 
 ## Try every pair of held cards in random order, as a player poking at the board would.
@@ -187,9 +187,7 @@ func _act(thing: Node3D, choice: int) -> void:
 	if thing.action == "water_log":
 		GameState.systems.get_or_add("playtest", {"actions": []})["actions"].append(
 			{"day": GameState.day, "phase": GameState.phase_name(), "used": thing.display_name})
-		if Water.gap_days() >= 3:
-			GameState.add_card("c2_measured_less")
-		await _district._run_story()
+		await _story()
 		return
 	_district._on_activated(thing)  # a coroutine; not awaited, the bot presses the keys
 	await _pump(choice)
@@ -199,7 +197,13 @@ func _act(thing: Node3D, choice: int) -> void:
 func _act_data(thing: Node3D) -> void:
 	GameState.systems.get_or_add("playtest", {"actions": []})["actions"].append(
 		{"day": GameState.day, "phase": GameState.phase_name(), "used": thing.display_name})
-	await _district._run_story()
+	await _story()
+
+
+## Run due events and the evening nudge; the nudge is a dialogue, so the bot presses the keys.
+func _story() -> void:
+	_district._run_story()  # a coroutine; not awaited
+	await _pump(-1)
 
 
 func _pump(choice: int) -> void:

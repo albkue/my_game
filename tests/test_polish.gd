@@ -92,6 +92,14 @@ func _test_world() -> void:
 	_check(gate_wheel != null and gate_wheel.prompt_badge().contains("Uses morning"), "Gate wheel prompt shows morning time-cost icon")
 	_check(mat_obj != null and mat_obj.prompt_badge().contains("Sleep"), "Rith's mat prompt shows sleep badge")
 	_check(town_post != null and town_post.prompt_badge() == "", "free measuring post has no time-cost badge")
+	# The badges come from the people file, not from code: change the data and the prompt follows.
+	var swapped: Dictionary = gate_wheel.badge
+	gate_wheel.badge = {"kind": "risk"}
+	_check(gate_wheel.prompt_badge().contains("Risk") and not gate_wheel.prompt_badge().contains("morning"),
+		"the prompt badge is read from the thing's data")
+	gate_wheel.badge = {"kind": "morning", "if": "day >= 99"}
+	_check(gate_wheel.prompt_badge() == "", "a badge with a false condition shows nothing")
+	gate_wheel.badge = swapped
 
 	# Dry-canal secret: hidden culvert is revealed when East gate is closed and grants C4 in daylight.
 	var culvert: Node = district._dry_east_hint

@@ -41,7 +41,7 @@ def check_expr(expr: str, is_action: bool, where: str, problems: list[str]) -> N
     if flag == "day" or flag.startswith("water."):
         if not re.fullmatch(r"-?\d+", raw):
             problems.append(f"{where}: {flag} must be compared with a number ('{expr}')")
-        if flag.startswith("water.") and flag[6:] not in WATER_POINTS:
+        if flag.startswith("water.") and flag[6:] not in (*WATER_POINTS, "gap_days"):
             problems.append(f"{where}: unknown water point '{flag[6:]}' ({WATER_POINTS})")
         return
     if flag == "phase" or flag.startswith("card."):
@@ -138,6 +138,8 @@ def check_clues(path: Path, problems: list[str]) -> None:
     for card_id, card in data["cards"].items():
         if card.get("kind") not in ("clue", "insight", "truth") or not card.get("title") or not card.get("text"):
             problems.append(f"{path.name}:{card_id}: needs kind (clue/insight/truth), title and text")
+        if "award_if" in card:
+            check_expr(card["award_if"], False, f"{path.name}:{card_id} award_if", problems)
     made = set()
     for i, rule in enumerate(data["links"], 1):
         where = f"{path.name} link {i}"
@@ -232,6 +234,12 @@ def check_people(path: Path, problems: list[str]) -> None:
                 problems.append(f"{where}: boat destination 'to' {tx},{ty} is not walkable ground")
         if person["kind"] not in ("person", "object"):
             problems.append(f"{where}: kind must be 'person' or 'object'")
+        if "badge" in person:
+            badge = person["badge"]
+            if badge.get("kind") not in ("sleep", "morning", "phase", "risk"):
+                problems.append(f"{where}: badge kind must be sleep, morning, phase or risk, got {badge.get('kind')!r}")
+            if "if" in badge:
+                check_expr(badge["if"], False, f"{where} badge if", problems)
 
 
 def main() -> int:
