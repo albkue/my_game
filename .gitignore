@@ -12,3 +12,6 @@ __pycache__/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Generated knowledge graph output
+graphify-out/
