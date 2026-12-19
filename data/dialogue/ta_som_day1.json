@@ -39,6 +39,11 @@
       "speaker": "Rith",
       "text": "He says things like that as if they are obvious. They are only obvious after he says them.",
       "inner": true,
+      "next": "moat"
+    },
+    "moat": {
+      "speaker": "Ta Som",
+      "text": "The North canal feeds the town. The East feeds the fields. The River canal feeds the moat. Nobody thanks you for the moat. It is the city's wall of water, and a wall is only noticed when it is missing.",
       "next": "rod"
     },
     "rod": {

@@ -10,6 +10,7 @@ func _ready() -> void:
 	_test_rules()
 	_test_levels_and_gap()
 	_test_save_roundtrip()
+	_test_moat_state()
 	await _test_world()
 	await _test_dry_canal()
 	await _test_ford()
@@ -38,6 +39,22 @@ func _test_rules() -> void:
 	_check(Water.daily_supply() == 4, "on Day 7 deep drought drops reservoir supply to 4 units")
 	_check(not Water.set_gates([2, 1, 0]), "6 units is refused on Day 7 drought")
 	_check(Water.set_gates([2, 0, 0]), "4 units is allowed on Day 7 drought")
+
+
+## The moat level when Act 1 ends becomes moat_state (low <= 2, normal 3-6, high >= 7) for Act 4.
+func _test_moat_state() -> void:
+	_check(Water.moat_state_for(2) == "low" and Water.moat_state_for(3) == "normal"
+		and Water.moat_state_for(6) == "normal" and Water.moat_state_for(7) == "high", "moat thresholds: low <= 2, high >= 7")
+	_fresh()
+	_check(GameState.get_flag("moat_state") == "normal", "moat_state starts normal")
+	GameState.end_act_now()  # gates stay half: 2 units a day, the carts take 1 from day 4
+	_check(Water.level("moat") == 0 and GameState.get_flag("moat_state") == "low",
+		"River gate at half all act: the moat ends dry and moat_state is low")
+	_fresh()
+	Water.set_gates([0, 1, 2])
+	GameState.end_act_now()
+	_check(Water.level("moat") == 10 and GameState.get_flag("moat_state") == "high",
+		"River gate open all act: the moat ends full and moat_state is high")
 
 
 func _test_levels_and_gap() -> void:
