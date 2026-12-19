@@ -1,5 +1,5 @@
 {
-  "_note": "DRAFT 2026-12-20: written to fill a gap in the script from the sentence quoted in the vault note 'Act 2/Drafted Lines'; for the author's review. 'Kitchen Paths': befriend Neary by helping her (a broken jar, blame for a missing dish); her line after the blame is the script's.",
+  "_note": "Accepted 2026-12-20 (vault: Act 2/Drafted Lines). 'Kitchen Paths': befriend Neary by helping her (a broken jar, blame for a missing dish); her line after the blame is the script's.",
   "entries": [
     {
       "if": "neary_ally == true",
