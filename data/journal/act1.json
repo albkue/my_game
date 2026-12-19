@@ -1,11 +1,14 @@
 {
-  "_note": "Act 1 journal: goals appear when show_if is true and count as done when done_if is true. Entries without done_if are everyday tips. Order = priority: the first open goal is shown on screen.",
+  "_note": "Act 1 journal: goals appear when show_if is true and count as done when done_if is true. Entries without done_if are everyday tips. Order = priority: the first open goal is shown on screen. target: names of people or objects that get a gold marker while the goal is the current one.",
   "goals": [
     {
       "id": "ta_som",
       "text": "Learn the gates from Ta Som",
       "hint": "Ta Som waits by the gate house, in the north-west. Walk up to him and press E.",
-      "done_if": "rod_quest != none"
+      "done_if": "rod_quest != none",
+      "target": [
+        "Ta Som"
+      ]
     },
     {
       "id": "ledger_decide",
@@ -19,69 +22,106 @@
       "text": "Put the Water ledger together on the board",
       "hint": "On the board by your house: water lost on the way + water taken at night = stolen on purpose. Then add proof of who is behind it.",
       "show_if": "card.i1_lost_on_the_way == true",
-      "done_if": "card.water_ledger == true"
+      "done_if": "card.water_ledger == true",
+      "target": [
+        "Board"
+      ]
     },
     {
       "id": "measure",
       "text": "Measure the water and compare it with the record",
       "hint": "Measuring posts stand at the town, the field and the moat; measuring is free. Measure at two or more posts on three days: the missing water shows in your own measurements.",
-      "done_if": "card.c2_measured_less == true"
+      "done_if": "card.c2_measured_less == true",
+      "target": [
+        "Post: town",
+        "Post: field",
+        "Post: moat",
+        "Water record"
+      ]
     },
     {
       "id": "dry_field",
       "text": "Find out why Pheap's field is dry",
       "hint": "Link 'Pheap's dry field' with what your measurements show, on the board by your house.",
       "show_if": "card.c1_dry_field == true",
-      "done_if": "card.i1_lost_on_the_way == true"
+      "done_if": "card.i1_lost_on_the_way == true",
+      "target": [
+        "Board"
+      ]
     },
     {
       "id": "night",
       "text": "Watch the reservoir at night",
       "hint": "Only at night: the reservoir road, the reeds, the night guard. Rest on your mat until nightfall, then go. Watchmen patrol there; stay out of their light.",
       "show_if": "day >= 4",
-      "done_if": "card.i2_taken_at_night == true"
+      "done_if": "card.i2_taken_at_night == true",
+      "target": [
+        "Reservoir road",
+        "Reeds",
+        "Night guard"
+      ]
     },
     {
       "id": "who",
       "text": "Find out who is behind it",
       "hint": "Link 'Orders from above' with what the estate gardens show. Dara, the clerk, may also know something.",
       "show_if": "card.c5_orders_from_above == true",
-      "done_if": "card.i3_someone_powerful == true"
+      "done_if": "card.i3_someone_powerful == true",
+      "target": [
+        "Board",
+        "Estate wall"
+      ]
     },
     {
       "id": "market",
       "text": "Visit Chenda at the market",
       "hint": "Chenda sells fish next to Mae Srey, south of the first canal.",
       "show_if": "day >= 5",
-      "done_if": "wall_invited == true"
+      "done_if": "wall_invited == true",
+      "target": [
+        "Chenda"
+      ]
     },
     {
       "id": "wall",
       "text": "Look over the estate wall with Chenda",
       "hint": "The estate wall is in the far east, past the third canal. Go in daylight.",
       "show_if": "wall_invited == true",
-      "done_if": "card.c7_green_gardens == true"
+      "done_if": "card.c7_green_gardens == true",
+      "target": [
+        "Estate wall"
+      ]
     },
     {
       "id": "pheap_field",
       "text": "Get water to Pheap's field",
       "hint": "Her field needs a water level of 8. Give the East gate more water and check the field post.",
       "show_if": "card.c1_dry_field == true",
-      "done_if": "pheap_field_done == true"
+      "done_if": "pheap_field_done == true",
+      "target": [
+        "Gate wheel",
+        "Post: field"
+      ]
     },
     {
       "id": "rod",
       "text": "Find Ta Som's measuring rod",
       "hint": "Ta Som trusts those who help him, and what he knows may matter later. Old tools change hands at the market; look for the trader.",
       "show_if": "rod_quest != none",
-      "done_if": "rod_quest == returned"
+      "done_if": "rod_quest == returned",
+      "target": [
+        "Trader"
+      ]
     },
     {
       "id": "rations",
       "text": "Sort out the crew's rations",
       "hint": "Sambath, by the gate house, leads the crew.",
       "show_if": "rod_quest != none",
-      "done_if": "trust_crew >= 1"
+      "done_if": "trust_crew >= 1",
+      "target": [
+        "Sambath"
+      ]
     },
     {
       "id": "tip_gates",

@@ -71,6 +71,10 @@ func _test_world() -> void:
 	var district := await _district()
 	var hud: CanvasLayer = district.get_node("DayHud")
 	_check(hud.goal_label.text.contains("Learn the gates from Ta Som"), "the current goal is on screen")
+	_check(hud.hint_label.text.contains("Ta Som waits"), "the goal's hint is on screen")
+	var ta_som: Node3D = district.get_children().filter(func(c: Node) -> bool: return c.get("display_name") == "Ta Som")[0]
+	_check(district.goal_markers.size() == 1 and district.goal_markers[0].position.x == ta_som.position.x,
+		"a marker floats over Ta Som, the first goal's target")
 
 	Water.set_gates([2, 0, 1])
 	_check(district.canal_water[0].get_shader_parameter("flow").y > district.canal_water[2].get_shader_parameter("flow").y,

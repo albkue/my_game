@@ -89,6 +89,7 @@ var environment: Environment
 var _sky_material: ProceduralSkyMaterial
 var water_panel: CanvasLayer
 var board_panel: CanvasLayer
+var goal_markers: Array[MeshInstance3D] = []
 var journal_panel: CanvasLayer
 var ambience: Node  # background sound per time of day
 var field_material: StandardMaterial3D  # shared by every field block; turns cracked clay when dry
@@ -276,6 +277,7 @@ func _ready() -> void:
 	Journal.goal_added.connect(_on_goal_added)
 	Journal.goal_done.connect(_on_goal_done)
 	hud.refresh()
+	_update_goal_markers()
 
 	# Added last so it receives input before the player (input runs in reverse tree order).
 	dialogue_box = DialogueBox.new()
@@ -579,10 +581,43 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_goal_added(goal: Dictionary) -> void:
 	Sfx.play("goal")
 	hud.toast(tr("New goal: %s") % tr(goal["text"]))
+	_update_goal_markers()
 
 
 func _on_goal_done(goal: Dictionary) -> void:
 	hud.toast(tr("Done: %s") % tr(goal["text"]))
+	_update_goal_markers()
+
+
+## A bobbing gold cone, seen through walls, over every person or object the current goal names
+## in its "target" list (data/journal), so players always know where to go next.
+func _update_goal_markers() -> void:
+	for marker in goal_markers:
+		marker.queue_free()
+	goal_markers.clear()
+	var targets: Array = Journal.current_goal().get("target", [])
+	for child in get_children():
+		if not targets.has(child.get("display_name")):
+			continue
+		var cone := CylinderMesh.new()  # point down
+		cone.top_radius = 0.32
+		cone.bottom_radius = 0.0
+		cone.height = 0.6
+		var glow := StandardMaterial3D.new()
+		glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		glow.albedo_color = Color(1.0, 0.8, 0.25)
+		glow.no_depth_test = true
+		glow.render_priority = 1
+		var marker := MeshInstance3D.new()
+		marker.mesh = cone
+		marker.material_override = glow
+		marker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		marker.position = child.position + Vector3(0, 3.3, 0)
+		add_child(marker)
+		var bob := marker.create_tween().set_loops()
+		bob.tween_property(marker, "position:y", 3.6, 0.6).set_trans(Tween.TRANS_SINE)
+		bob.tween_property(marker, "position:y", 3.3, 0.6).set_trans(Tween.TRANS_SINE)
+		goal_markers.append(marker)
 
 
 func _on_card_added(card_id: String) -> void:
