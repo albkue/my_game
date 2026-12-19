@@ -16,6 +16,7 @@ func _ready() -> void:
 	_test_pheap_field()
 	_test_measuring_rod()
 	_test_over_the_wall()
+	_test_old_channels_crew()
 	await _test_transfer()
 	await _test_suspicion_cues()
 	get_tree().quit(1 if _failed else 0)
@@ -102,6 +103,35 @@ func _test_measuring_rod() -> void:
 	_check(not event.is_empty() and event["id"] == "old_channels", "with bond 2 Ta Som shows the old channels on day 9")
 	_finish(_start("ta_som_day9"))
 	_check(GameState.get_flag("knows_old_channels"), "Rith now knows the old channels")
+
+
+## Second way to learn the old channels: Sambath, if the crew trusts Rith (trust_crew >= 3) and Ta Som did not.
+func _test_old_channels_crew() -> void:
+	_fresh()
+	StoryDirector.skip_all(["old_channels", "old_channels_crew"])
+	GameState.apply("trust_crew = 2")
+	GameState.day = 9
+	GameState.phase = 2
+	_check(StoryDirector.take_next_due().is_empty(), "crew trust 2 and no bond with Ta Som: nobody shows the channels")
+	_fresh()
+	StoryDirector.skip_all(["old_channels", "old_channels_crew"])
+	GameState.apply("trust_crew = 3")
+	GameState.day = 9
+	GameState.phase = 2
+	var event := StoryDirector.take_next_due()
+	_check(not event.is_empty() and event["id"] == "old_channels_crew", "crew trust 3: Sambath shows Rith the channels")
+	_finish(_start(event["dialogue"]))
+	_check(GameState.get_flag("knows_old_channels"), "Rith knows the old channels through the crew")
+	_fresh()
+	StoryDirector.skip_all(["old_channels", "old_channels_crew"])
+	GameState.apply("trust_crew = 3")
+	GameState.apply("ta_som_bond = 2")
+	GameState.day = 9
+	GameState.phase = 2
+	event = StoryDirector.take_next_due()
+	_check(event["id"] == "old_channels", "with both, Ta Som shows him first")
+	_finish(_start(event["dialogue"]))
+	_check(StoryDirector.take_next_due().is_empty(), "and Sambath has nothing left to show")
 
 
 func _test_over_the_wall() -> void:

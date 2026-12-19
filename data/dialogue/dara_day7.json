@@ -40,8 +40,8 @@
           "next": "threat"
         },
         {
-          "text": "If you help me, you won't be alone. Sambath's crew will hide you.",
-          "if": "trust_crew >= 2",
+          "text": "If you help me, you won't be alone. There's a place you can hide, with people who'll protect you.",
+          "if": "trust_crew >= 2 or ta_som_bond >= 2",
           "set": [
             "dara_state = witness"
           ],

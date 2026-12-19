@@ -127,11 +127,23 @@ func _time_moved() -> void:
 		act_ended.emit(act)
 
 
-## Condition such as "watched >= 3", "ledger_state == kept" or "bopha_said_no == true".
+## Condition such as "watched >= 3", "ledger_state == kept" or "bopha_said_no == true". Several can be
+## joined with " and " (all must hold) or " or " (one is enough; "or" binds weaker than "and"):
+## "knows_old_channels == false and trust_crew >= 3", "trust_crew >= 2 or ta_som_bond >= 2".
 ## Besides flags it can read "day" (a number), "phase" (Morning ... Night), "card.<id>" (true/false)
 ## "water.<point>" (the water level at town, field or moat) and "water.gap_days" (days Rith measured less
 ## water than the record says).
 func check(condition: String) -> bool:
+	if " or " in condition:
+		for part in condition.split(" or "):
+			if check(part):
+				return true
+		return false
+	if " and " in condition:
+		for part in condition.split(" and "):
+			if not check(part):
+				return false
+		return true
 	var parts := condition.split(" ", false)
 	assert(parts.size() == 3, "Bad condition: %s" % condition)
 	var have: Variant

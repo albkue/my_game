@@ -65,6 +65,13 @@
       "if": "ta_som_bond >= 2"
     },
     {
+      "id": "old_channels_crew",
+      "day": 9,
+      "phase": "Afternoon",
+      "dialogue": "sambath_day9",
+      "if": "knows_old_channels == false and trust_crew >= 3"
+    },
+    {
       "id": "ledger_choice",
       "day": 10,
       "phase": "Afternoon",

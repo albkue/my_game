@@ -33,6 +33,13 @@ func _test_flags() -> void:
 	_check(GameState.check("ledger_state == kept") and GameState.check("ledger_state != missed"), "enum = and ==")
 	GameState.apply("bopha_said_no = true")
 	_check(GameState.check("bopha_said_no == true"), "bool = and ==")
+	GameState.apply("watched = 2")
+	_check(GameState.check("watched >= 2 and bopha_said_no == true"), "conditions can be joined with 'and'")
+	_check(not GameState.check("watched >= 2 and bopha_said_no == false") and not GameState.check("watched >= 3 and bopha_said_no == true"),
+		"'and' needs every part to hold")
+	_check(GameState.check("watched >= 3 or bopha_said_no == true") and not GameState.check("watched >= 3 or bopha_said_no == false"),
+		"'or' needs one part to hold")
+	_check(GameState.check("watched >= 3 or watched >= 2 and bopha_said_no == true"), "'and' binds stronger than 'or'")
 
 
 func _test_runner() -> void:

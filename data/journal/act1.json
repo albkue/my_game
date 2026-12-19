@@ -72,7 +72,7 @@
     {
       "id": "rod",
       "text": "Find Ta Som's measuring rod",
-      "hint": "Old tools change hands at the market. Look for the trader.",
+      "hint": "Ta Som trusts those who help him, and what he knows may matter later. Old tools change hands at the market; look for the trader.",
       "show_if": "rod_quest != none",
       "done_if": "rod_quest == returned"
     },
