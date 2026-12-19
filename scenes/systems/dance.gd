@@ -77,10 +77,13 @@ func begin() -> void:
 	layer = 20
 	if GameState.get_flag("anklet_state") == "given":  # she gave Sreypov her bells: slightly out of rhythm
 		rules.catch_seconds = Rules.OUT_OF_RHYTHM
+	var holder := CenterContainer.new()  # centres the panel across the top of the screen
+	holder.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	holder.offset_top = 90
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(holder)
 	var panel := PanelContainer.new()
-	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	panel.offset_top = 90
-	add_child(panel)
+	holder.add_child(panel)
 	var column := VBoxContainer.new()
 	panel.add_child(column)
 	var title := Label.new()
@@ -89,6 +92,7 @@ func begin() -> void:
 	column.add_child(title)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 40)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_child(row)
 	for gaze: String in ["left", "down", "right"]:
 		var mark := Label.new()
@@ -103,7 +107,8 @@ func begin() -> void:
 	_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(_status_label)
 	var help := Label.new()
-	help.text = tr("Look: %s left, %s beside you, %s right") % [Controls.glyph("ui_left"), Controls.glyph("ui_down"), Controls.glyph("ui_right")]
+	help.text = tr("Look with A / S / D or the arrow keys: left, beside you, right")
+	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	help.add_theme_color_override("font_color", Color(0.7, 0.7, 0.7))
 	column.add_child(help)
 	_refresh()
@@ -140,7 +145,7 @@ func _refresh() -> void:
 	# What is happening is shown while it lasts, never what it means.
 	_gaze_label.text = ""
 	if rules.window_open():
-		_gaze_label.text = tr("The minister sits apart on the right. Leakena dances close beside you.")
+		_gaze_label.text = tr("The minister sits apart on the right.\nLeakena dances close beside you.")
 	elif rules.t >= Rules.GLANCE_AT and rules.t < Rules.GLANCE_AT + 1.2:
 		_gaze_label.text = tr("A cup is raised across the hall.")
 	_status_label.text = tr("Composure: %s") % ("●" if rules.composure > 0 else "○")
