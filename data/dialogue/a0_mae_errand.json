@@ -1,0 +1,35 @@
+{
+ "_note": "Source: vault 09-Game/Storyline/Prologue Dialogue.md (prologue script) and 09-Game/Act 0/Act 0 Beats.md.",
+ "nodes": {
+  "e_2": {
+   "speaker": "Chenda",
+   "text": "I never swim.",
+   "next": "e_3"
+  },
+  "e_3": {
+   "speaker": "Mae Srey",
+   "text": "You always swim."
+  },
+  "start": {
+   "speaker": "Mae Srey",
+   "text": "Take this to Captain Khim at the river gate. He paid last week. Go straight there and straight back. No swimming.",
+   "set": [
+    "has.bundle = true"
+   ],
+   "next": "e_2"
+  },
+  "chat": {
+   "speaker": "Mae Srey",
+   "text": "Eat. You are as thin as your sister."
+  }
+ },
+ "entries": [
+  {
+   "if": "beat != b7a_bundle",
+   "node": "chat"
+  },
+  {
+   "node": "start"
+  }
+ ]
+}

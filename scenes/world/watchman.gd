@@ -12,7 +12,16 @@ const VIEW_HALF_ANGLE := 0.61  # radians: a cone about 70 degrees wide
 const CATCH_SECONDS := 0.6
 const SPEED := 1.4
 const PAUSE_SECONDS := 1.0
+## How long it waits at each corner; a district may lengthen it to help a player who keeps being caught.
+var pause_seconds := PAUSE_SECONDS
 const LANTERN_HEIGHT := 1.25
+
+## How far and how wide this watchman sees. A district may widen them (Act 2's day guards).
+var view_distance := VIEW_DISTANCE
+var view_half_angle := VIEW_HALF_ANGLE
+## Callable() -> bool: when set, the watchman only counts the target as seen while it returns true
+## (Act 2's day guards care about a dancer who runs, not one who walks).
+var watch_when: Callable = Callable()
 
 ## Patrol points in world positions (y = 0), walked in a loop.
 var path: Array[Vector3] = []
@@ -38,8 +47,8 @@ func _ready() -> void:
 	var lantern := SpotLight3D.new()
 	lantern.light_color = Color(1.0, 0.76, 0.38)
 	lantern.light_energy = 4.2
-	lantern.spot_range = VIEW_DISTANCE + 1.4
-	lantern.spot_angle = rad_to_deg(VIEW_HALF_ANGLE)
+	lantern.spot_range = view_distance + 1.4
+	lantern.spot_angle = rad_to_deg(view_half_angle)
 	lantern.position = Vector3(0.32, LANTERN_HEIGHT, 0)
 	# A SpotLight3D shines along its -Z axis; tilt it down a little and turn it to face +X.
 	lantern.rotation = Vector3(-0.28, -PI / 2, 0)
@@ -84,11 +93,11 @@ func _ready() -> void:
 func _cone_mesh() -> MeshInstance3D:
 	var points := PackedVector3Array()
 	for i in 12:
-		var a := lerpf(-VIEW_HALF_ANGLE, VIEW_HALF_ANGLE, i / 12.0)
-		var b := lerpf(-VIEW_HALF_ANGLE, VIEW_HALF_ANGLE, (i + 1) / 12.0)
+		var a := lerpf(-view_half_angle, view_half_angle, i / 12.0)
+		var b := lerpf(-view_half_angle, view_half_angle, (i + 1) / 12.0)
 		points.append(Vector3.ZERO)
-		points.append(Vector3(cos(b), 0, sin(b)) * VIEW_DISTANCE)
-		points.append(Vector3(cos(a), 0, sin(a)) * VIEW_DISTANCE)
+		points.append(Vector3(cos(b), 0, sin(b)) * view_distance)
+		points.append(Vector3(cos(a), 0, sin(a)) * view_distance)
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = points
@@ -119,7 +128,7 @@ func _physics_process(delta: float) -> void:
 		_walk_time = 0.0
 	if _body and _body.has_method("set_walk_cycle"):
 		_body.set_walk_cycle(_walk_time, moved)
-	if target and can_see(target.global_position):
+	if target and can_see(target.global_position) and (watch_when.is_null() or watch_when.call()):
 		alert += delta / CATCH_SECONDS
 	else:
 		alert = maxf(alert - delta, 0.0)
@@ -133,7 +142,7 @@ func _physics_process(delta: float) -> void:
 func can_see(point: Vector3) -> bool:
 	var to := point - global_position
 	to.y = 0.0
-	if to.length() > VIEW_DISTANCE or facing.angle_to(to) > VIEW_HALF_ANGLE:
+	if to.length() > view_distance or facing.angle_to(to) > view_half_angle:
 		return false
 	var steps := maxi(int(to.length() / 0.25), 1)
 	for i in range(1, steps):
@@ -152,7 +161,7 @@ func _walk(delta: float) -> bool:
 	if to.length() < 0.03:
 		_index = (_index + 1) % path.size()
 		facing = (path[_index] - position).normalized()
-		_pause = PAUSE_SECONDS
+		_pause = pause_seconds
 		return false
 	facing = to.normalized()
 	position += facing * minf(SPEED * delta, to.length())

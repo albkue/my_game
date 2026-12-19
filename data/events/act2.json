@@ -1,0 +1,147 @@
+{
+  "_note": "Act 2 fixed story events (vault 09-Game/Storyline/Act 2 - The Dance for the Envoy.md, Day by day; mechanics in Act 2/Court Etiquette and Face Reading.md). Ids start with a2_ because fired events are saved together for the whole game. 'steps' play in order: a dialogue, a scene of the district (dance, to_garden, belief, audience, end_search) and actions, each only if its 'if' holds. The tutorials, the lead-ins and the gossip are drafts (vault: Act 2/Drafted Lines).",
+  "events": [
+    {
+      "id": "a2_opening",
+      "day": 1,
+      "phase": "Morning",
+      "dialogue": "a2_opening",
+      "if": "ledger_state != missed or bopha_knows_water == true"
+    },
+    {
+      "id": "a2_rehearsal",
+      "day": 1,
+      "phase": "Morning",
+      "steps": [
+        {
+          "dialogue": "a2_rehearsal"
+        },
+        {
+          "dialogue": "a2_tutorial_ankle"
+        },
+        {
+          "dialogue": "a2_tutorial_late"
+        },
+        {
+          "dialogue": "a2_rehearsal_end"
+        }
+      ]
+    },
+    {
+      "id": "a2_leakena",
+      "day": 1,
+      "phase": "Midday",
+      "dialogue": "a2_leakena_day1"
+    },
+    {
+      "id": "a2_hide_ledger",
+      "day": 1,
+      "phase": "Evening",
+      "dialogue": "a2_hide_ledger",
+      "if": "ledger_state == passed"
+    },
+    {
+      "id": "a2_ouk",
+      "day": 2,
+      "phase": "Afternoon",
+      "dialogue": "a2_ouk_day2"
+    },
+    {
+      "id": "a2_procession",
+      "day": 3,
+      "phase": "Midday",
+      "dialogue": "a2_procession"
+    },
+    {
+      "id": "a2_banquet",
+      "day": 4,
+      "phase": "Evening",
+      "steps": [
+        {
+          "dialogue": "a2_backstage"
+        },
+        {
+          "scene": "dance"
+        },
+        {
+          "dialogue": "a2_after_dance"
+        },
+        {
+          "if": "bopha_voice >= 2",
+          "dialogue": "a2_public_route",
+          "set": [
+            "public_route = true"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_lantern",
+      "day": 5,
+      "phase": "Night",
+      "steps": [
+        {
+          "dialogue": "a2_garden_lantern"
+        },
+        {
+          "if": "garden_state == open",
+          "scene": "to_garden"
+        }
+      ]
+    },
+    {
+      "id": "a2_offer",
+      "day": 6,
+      "phase": "Afternoon",
+      "dialogue": "a2_virendra_offer"
+    },
+    {
+      "id": "a2_kanha",
+      "day": 7,
+      "phase": "Evening",
+      "steps": [
+        {
+          "if": "watched >= 3",
+          "scene": "to_far_shrine"
+        },
+        {
+          "dialogue": "a2_kanha_secret"
+        },
+        {
+          "if": "leakena_ally == true",
+          "dialogue": "a2_leakena_warning"
+        }
+      ]
+    },
+    {
+      "id": "a2_day8",
+      "day": 8,
+      "phase": "Afternoon",
+      "ends_act": true,
+      "steps": [
+        {
+          "dialogue": "a2_day8"
+        },
+        {
+          "if": "told_sankara == true",
+          "scene": "belief"
+        },
+        {
+          "if": "told_sankara == true",
+          "scene": "audience"
+        },
+        {
+          "if": "told_sankara == true",
+          "dialogue": "a2_audience_lead"
+        },
+        {
+          "if": "told_sankara == true",
+          "dialogue": "a2_sankara_audience"
+        },
+        {
+          "scene": "end_search"
+        }
+      ]
+    }
+  ]
+}

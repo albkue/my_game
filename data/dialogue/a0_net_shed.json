@@ -1,0 +1,161 @@
+{
+ "_note": "Source: vault 09-Game/Storyline/Prologue Dialogue.md (prologue script) and 09-Game/Act 0/Act 0 Beats.md.",
+ "nodes": {
+  "p_2": {
+   "speaker": "Indra",
+   "text": "You are good at this.",
+   "next": "p_3"
+  },
+  "p_3": {
+   "speaker": "Chenda",
+   "text": "My mother cuts herself on fish bones every day. I've had practice.",
+   "set": [
+    "has.cloth = false",
+    "has.rice = false",
+    "has.water = false"
+   ],
+   "next": "p_4"
+  },
+  "p_4": {
+   "speaker": "Indra",
+   "text": "What is your name?",
+   "next": "name"
+  },
+  "start": {
+   "speaker": "",
+   "text": "Night. She binds his arm with the strip of cloth. He winces but does not cry out.",
+   "next": "p_2"
+  },
+  "name": {
+   "speaker": "Chenda",
+   "text": "Should I tell him?",
+   "inner": true,
+   "choices": [
+    {
+     "text": "Chenda.",
+     "next": "n1"
+    },
+    {
+     "text": "You first.",
+     "next": "n2"
+    }
+   ]
+  },
+  "n1": {
+   "speaker": "Indra",
+   "text": "Chenda. He repeats it carefully, as if storing it.",
+   "next": "q_1"
+  },
+  "n2": {
+   "speaker": "Indra",
+   "text": "Indra. He hesitates. Now you. She tells him.",
+   "next": "q_1"
+  },
+  "q_1": {
+   "speaker": "Indra",
+   "text": "The river here is so low. Is it always like this in the dry season?",
+   "next": "q_2"
+  },
+  "q_2": {
+   "speaker": "Indra",
+   "text": "And the gate upstream, the big one. Do they close it at night? A fisherman needs to know where he can go.",
+   "next": "q_3"
+  },
+  "q_3": {
+   "speaker": "Indra",
+   "text": "How many boats do the guards have? In case I need help getting home.",
+   "next": "ans"
+  },
+  "ans": {
+   "speaker": "Chenda",
+   "text": "He is eating slowly. He asks it lightly, as if passing time.",
+   "inner": true,
+   "choices": [
+    {
+     "text": "The water's lowest just before the rains. The gate's supposed to be closed at night, but it's only Captain Khim and a few men, and they have two boats. One leaks.",
+     "tag": "Full",
+     "set": [
+      "told_indra_gate = full"
+     ],
+     "next": "a1"
+    },
+    {
+     "text": "Low. Sometimes closed. Some boats. I don't know, I sell fish.",
+     "tag": "Vague",
+     "set": [
+      "told_indra_gate = vague"
+     ],
+     "next": "a2"
+    },
+    {
+     "text": "Why does a fisherman need to know about the guards' boats?",
+     "tag": "Ask why",
+     "set": [
+      "told_indra_gate = none"
+     ],
+     "next": "a3"
+    }
+   ]
+  },
+  "a1": {
+   "speaker": "Indra",
+   "text": "Thank you. You know your river.",
+   "next": "bird"
+  },
+  "a2": {
+   "speaker": "Indra",
+   "text": "He smiles. Fair.",
+   "next": "bird"
+  },
+  "a3": {
+   "speaker": "Indra",
+   "text": "Fishermen must know where they may go, and who will chase them. He looks away. Forget it.",
+   "next": "a4"
+  },
+  "a4": {
+   "speaker": "Chenda",
+   "text": "That was not a fisherman's question. But he is hurt, and he is my age, and he says thank you like he means it.",
+   "inner": true,
+   "next": "bird"
+  },
+  "g_2": {
+   "speaker": "Indra",
+   "text": "Here. Where I come from, we give a bird to someone who helped us cross the water.",
+   "next": "g_3"
+  },
+  "g_3": {
+   "speaker": "Chenda",
+   "text": "You haven't crossed any water. You fell in it.",
+   "next": "g_4"
+  },
+  "g_4": {
+   "speaker": "Indra",
+   "text": "Laughing quietly for the first time. Then keep it until I do.",
+   "set": [
+    "chenda_has_token = true",
+    "has.bird = true"
+   ],
+   "next": "g_5"
+  },
+  "g_5": {
+   "speaker": "Chenda",
+   "text": "I'll come back in the morning with more food.",
+   "next": "g_6"
+  },
+  "g_6": {
+   "speaker": "Indra",
+   "text": "Yes. In the morning.",
+   "next": "g_7"
+  },
+  "g_7": {
+   "speaker": "Chenda",
+   "text": "He said it the way Bopha says yes.",
+   "inner": true
+  },
+  "bird": {
+   "speaker": "",
+   "text": "Chenda prepares to leave. Indra takes something from a pouch at his belt: a small carved wooden bird.",
+   "next": "g_2"
+  }
+ }
+}

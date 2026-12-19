@@ -6,8 +6,6 @@ extends Node
 signal goal_added(goal: Dictionary)
 signal goal_done(goal: Dictionary)
 
-const JOURNAL_FILES := {1: "res://data/journal/act1.json"}
-
 ## Guidance switch: the gold goal markers and the on-screen hint line. Off, because they tell the
 ## player where to go and spell out the board links, which the play-tests must not do (vault:
 ## Project Review, question E1). Turn on only for a later round if testers get lost.
@@ -18,8 +16,9 @@ var _state := {}  # goal id -> "hidden" / "open" / "done", as last seen
 
 
 func _ready() -> void:
-	for act in JOURNAL_FILES:
-		_goals[act] = JSON.parse_string(FileAccess.get_file_as_string(JOURNAL_FILES[act]))["goals"]
+	var files := GameState.act_data_files("journal")  # data/journal/act<N>.json
+	for act in files:
+		_goals[act] = JSON.parse_string(FileAccess.get_file_as_string(files[act]))["goals"]
 	GameState.flag_changed.connect(_on_state_changed)
 	GameState.card_added.connect(_on_state_changed)
 	GameState.time_changed.connect(_on_state_changed)
@@ -35,7 +34,7 @@ func done_goals() -> Array:
 
 
 func tips() -> Array:
-	return _goals_for().filter(func(goal: Dictionary) -> bool: return not is_goal(goal))
+	return _goals_for().filter(func(goal: Dictionary) -> bool: return not is_goal(goal) and (not goal.has("show_if") or GameState.check(goal["show_if"])))
 
 
 func current_goal() -> Dictionary:

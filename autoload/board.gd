@@ -3,16 +3,20 @@ extends Node
 ## Which cards Rith holds lives in GameState (cards, add_card), so it is saved with the game.
 ## Linking two held cards that match a rule makes a new card; wrong links do nothing.
 
-const CLUE_FILES: Array[String] = ["res://data/clues/act1.json"]
-
 var _cards: Dictionary = {}
 var _links: Array = []
+var _card_act: Dictionary = {}  # card id -> the act whose clue file defines it
 
 
+## Every act's clue file (data/clues/act<N>.json) is loaded, because a card from an earlier act can
+## still be on the board later (the prologue's cards in Act 1).
 func _ready() -> void:
-	for path in CLUE_FILES:
-		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var files := GameState.act_data_files("clues")
+	for act in files:
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(files[act]))
 		_cards.merge(data["cards"])
+		for card_id in data["cards"]:
+			_card_act[card_id] = act
 		_links.append_array(data["links"])
 
 
@@ -44,6 +48,7 @@ func link(a: String, b: String) -> String:
 		for action in rule.get("set", []):
 			GameState.apply(action)
 		GameState.add_card(made)
+		Tutorial.report("board_linked", made)
 		return made
 	return ""
 
@@ -67,9 +72,9 @@ func link_available() -> bool:
 
 
 ## Evening nudge: once a day, from the evening on, if two held cards fit and Rith has not opened
-## the board today. It never says which clues or where; see canal_district._run_story.
+## the board today. It never says which clues or where; see ActRunner.run_story.
 func nudge_due() -> bool:
-	if GameState.phase < 3 or GameState.is_act_over() or not link_available():
+	if not GameState.act_info().get("board_nudge", true) or GameState.phase < 3 or GameState.is_act_over() or not link_available():
 		return false
 	var state := _state()
 	return int(state.get("nudged_day", 0)) != GameState.day and int(state.get("opened_day", 0)) != GameState.day
@@ -96,11 +101,12 @@ func _already_true(actions: Array) -> bool:
 	return true
 
 
-## How many plain clues (not insights) Rith found, out of how many exist: Vector2i(found, total).
+## How many plain clues (not insights) the hero found in this act, out of how many the act has:
+## Vector2i(found, total). Clues of other acts are not counted.
 func clue_count() -> Vector2i:
 	var count := Vector2i.ZERO
 	for card_id in _cards:
-		if _cards[card_id]["kind"] == "clue":
+		if _cards[card_id]["kind"] == "clue" and _card_act[card_id] == GameState.act:
 			count.y += 1
 			if GameState.has_card(card_id):
 				count.x += 1

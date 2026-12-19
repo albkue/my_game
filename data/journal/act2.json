@@ -1,0 +1,67 @@
+{
+  "_note": "Act 2 journal (Bopha). Goals appear when show_if is true and are done when done_if is true. Hints say where to start, never which cards link.",
+  "goals": [
+    {
+      "id": "hide_ledger",
+      "text": "Hide the ledger Rith gave you",
+      "hint": "Somewhere in the dancers' quarters. Nobody should find it, even if they look.",
+      "show_if": "ledger_state == passed",
+      "done_if": "ledger_hidden_with != none"
+    },
+    {
+      "id": "find_way",
+      "text": "Find a way to Minister Sankara",
+      "hint": "Dancers do not request audiences. Steward Ouk keeps the door. There may be other ways in.",
+      "show_if": "day >= 2",
+      "done_if": "name_state != missed"
+    },
+    {
+      "id": "kitchen",
+      "text": "Get to know the kitchen servants",
+      "hint": "The servants know paths through the palace that dancers do not.",
+      "show_if": "day >= 1",
+      "done_if": "neary_ally == true"
+    },
+    {
+      "id": "tip_keys",
+      "text": "Keys",
+      "hint": "WASD or arrows: walk. Q / R or right-mouse drag: turn the camera. Mouse wheel: zoom. E: talk or use. J: this journal. A conversation that matters, an errand or a night out uses up part of the day."
+    },
+    {
+      "id": "watched_1",
+      "text": "At court",
+      "hint": "Someone is looking at you.",
+      "show_if": "watched == 1"
+    },
+    {
+      "id": "watched_2",
+      "text": "At court",
+      "hint": "People are paying attention to where you go.",
+      "show_if": "watched == 2"
+    },
+    {
+      "id": "watched_3",
+      "text": "At court",
+      "hint": "You are being followed.",
+      "show_if": "watched == 3"
+    },
+    {
+      "id": "watched_4",
+      "text": "At court",
+      "hint": "Lord Virendra's greeting has turned cold.",
+      "show_if": "watched == 4"
+    },
+    {
+      "id": "watched_5",
+      "text": "At court",
+      "hint": "Lord Virendra's men are waiting for you.",
+      "show_if": "watched == 5"
+    },
+    {
+      "id": "tip_court",
+      "text": "Manners",
+      "hint": "At court a dancer walks. Hold Shift to run, and a guard who sees it will remember. Press F in a conversation to read a face, once.",
+      "show_if": "day >= 1"
+    }
+  ]
+}

@@ -118,6 +118,8 @@ func gap_days() -> int:
 
 
 func _on_time_changed(day: int, _phase: int) -> void:
+	if not GameState.act_has_system("water"):
+		return  # only the acts that list "water" in data/acts.json settle it
 	var s := state()
 	# Settle every day that has ended, once each, with the gates as they were.
 	while int(s["last_day"]) < day:

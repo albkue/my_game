@@ -8,6 +8,7 @@ const KIND_COLOR := {
 	"clue": Color(0.98, 0.94, 0.84),  # warm palm-leaf parchment
 	"insight": Color(0.76, 0.86, 1.0),  # faded indigo deduction
 	"truth": Color(1.0, 0.84, 0.42),  # gold truth piece
+	"memory": Color(0.90, 0.86, 0.76),  # something Chenda saw in the prologue (not counted as a clue)
 }
 
 var active := false
@@ -110,6 +111,8 @@ func link_selected() -> String:
 
 ## Gives Rith a short detective thought on a mismatch so players reason rather than click blindly.
 func _wrong_link_thought(a: String, b: String) -> String:
+	if GameState.act_info().has("wrong_link"):  # the act's own voice (Act 0: Chenda)
+		return tr(GameState.act_info()["wrong_link"])
 	var ka: String = Board.card(a)["kind"]
 	var kb: String = Board.card(b)["kind"]
 	var hint := tr("Look for two clues that answer the same question: how water is lost, when it is taken, or who is behind it.")

@@ -1,0 +1,51 @@
+{
+  "_note": "Act 2 ending, Bopha's inner line by name_state (Act 2 Dialogue, 'Act ending'). Caption 'Act 3: The Crack' belongs to the act code.",
+  "entries": [
+    {
+      "if": "name_state == delivered",
+      "node": "delivered"
+    },
+    {
+      "if": "name_state == wasted",
+      "node": "wasted"
+    },
+    {
+      "if": "name_state == kept",
+      "node": "kept"
+    },
+    {
+      "if": "name_state == carried_home",
+      "node": "carried_home"
+    },
+    {
+      "node": "missed"
+    }
+  ],
+  "nodes": {
+    "delivered": {
+      "speaker": "Bopha",
+      "text": "He believed me. I hope that's enough.",
+      "inner": true
+    },
+    "wasted": {
+      "speaker": "Bopha",
+      "text": "I spoke, and the wrong people listened.",
+      "inner": true
+    },
+    "kept": {
+      "speaker": "Bopha",
+      "text": "Not yet. I'm still afraid. Not yet.",
+      "inner": true
+    },
+    "carried_home": {
+      "speaker": "Bopha",
+      "text": "Ma. Chenda. Ma.",
+      "inner": true
+    },
+    "missed": {
+      "speaker": "Bopha",
+      "text": "Why are my hands shaking?",
+      "inner": true
+    }
+  }
+}

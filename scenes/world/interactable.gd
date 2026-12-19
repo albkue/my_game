@@ -19,6 +19,8 @@ var action := ""
 var point := ""
 var destination := Vector2i(-1, -1)  # boats: the landing tile they go to
 var badge := {}  # prompt badge from the people file: {"kind": sleep / morning / phase / risk, "if": condition}
+var id := ""  # what the tutorial and the story call it; the name unless the people file gives one
+var carry_ok := false  # can be used while the player carries something in both hands
 var show_if := ""  # a condition (data/maps/*_people.json); the thing is there only while it holds
 var name_label: Label3D
 var _material: StandardMaterial3D
@@ -28,6 +30,7 @@ var _zone: Area3D
 
 func setup(p_name: String, p_dialogue: String, is_person: bool, p_action := "") -> void:
 	display_name = p_name
+	id = p_name
 	dialogue_id = p_dialogue
 	action = p_action
 	var size := PERSON_SIZE if is_person else OBJECT_SIZE
@@ -86,9 +89,10 @@ func set_enabled(on: bool) -> void:
 func prompt_badge() -> String:
 	if badge.is_empty() or (badge.has("if") and not GameState.check(badge["if"])):
 		return ""
+	var words := Tutorial.badge_words(badge["kind"])  # the first sightings in Act 0 show words, then the icon
 	match badge["kind"]:
 		"sleep":
-			return "  ·  [🌙 " + tr("Sleep until dawn") + "]"
+			return "  ·  [🌙" + (" " + tr("Sleep until dawn") if words else "") + "]"
 		"morning":
 			return "  ·  [⏳ " + tr("Uses morning") + "]"
 		"phase":

@@ -1,0 +1,10 @@
+{
+  "_note": "Act 0 journal: no goals, one tip with what Chenda knows (vault: Act 0 Beats, Beat 10). Tips are always shown.",
+  "goals": [
+    {
+      "id": "tip_known",
+      "text": "What Chenda knows",
+      "hint": "The river is lower than when Ma was young. The estate pays without counting. Something was in the reeds at dusk."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "_note": "Act 2 day 5 night, the overheard talk at the pond pavilion (heard, not spoken to). B3 is given on the last node.",
+  "nodes": {
+    "start": {
+      "speaker": "Jayasena",
+      "text": "Your king does not trust us.",
+      "next": "v1"
+    },
+    "v1": {
+      "speaker": "Lord Virendra",
+      "text": "My king does not trust his own shadow. He took his throne from a better man and expects someone to take it from him.",
+      "next": "j2"
+    },
+    "j2": {
+      "speaker": "Jayasena",
+      "text": "And will someone?",
+      "next": "v2"
+    },
+    "v2": {
+      "speaker": "Lord Virendra",
+      "text": "That depends on the water.",
+      "next": "j3"
+    },
+    "j3": {
+      "speaker": "Jayasena",
+      "text": "On the new moon, then. The gate will be open?",
+      "next": "v3"
+    },
+    "v3": {
+      "speaker": "Lord Virendra",
+      "text": "The water will be low and the gate will be open. And afterwards, you will remember who opened it.",
+      "next": "j4"
+    },
+    "j4": {
+      "speaker": "Jayasena",
+      "text": "A governor who remembers his friends. Yes. We will remember.",
+      "next": "end"
+    },
+    "end": {
+      "speaker": "Bopha",
+      "text": "The new moon. That's eight days. No. Less.",
+      "inner": true,
+      "card": "b3_gate_moon_governor"
+    }
+  }
+}

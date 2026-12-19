@@ -1,0 +1,14 @@
+{
+  "_note": "Things the player can carry (autoload Carry). 'hands': carried in both hands, one at a time, and it slows the walk by 'speed'. Everything else goes in the bag. 'received': shown as 'Received: <name>' the first time a person hands it over. The same schema is meant for the later Gift System (vault 09-Game/Open World/Gift System).",
+  "items": {
+    "basket": {"name": "fish basket", "hands": true, "speed": 0.8},
+    "bundle": {"name": "bundle of dried fish", "hands": true, "speed": 0.8},
+    "fish_loose": {"name": "fish on the walkway"},
+    "salt": {"name": "rice-salt", "received": true},
+    "rice": {"name": "rice", "received": true},
+    "ornament": {"name": "hair ornament", "received": true},
+    "cloth": {"name": "bolt of cloth", "received": true},
+    "water": {"name": "water jar"},
+    "bird": {"name": "carved bird", "received": true}
+  }
+}

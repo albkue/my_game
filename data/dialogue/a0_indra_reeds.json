@@ -1,0 +1,139 @@
+{
+ "_note": "Source: vault 09-Game/Storyline/Prologue Dialogue.md (prologue script) and 09-Game/Act 0/Act 0 Beats.md.",
+ "nodes": {
+  "i_2": {
+   "speaker": "Indra",
+   "text": "Please. Please, don't shout.",
+   "next": "i_3"
+  },
+  "i_3": {
+   "speaker": "Chenda",
+   "text": "Who are you?",
+   "next": "i_4"
+  },
+  "i_4": {
+   "speaker": "Indra",
+   "text": "A fisherman. From downstream. From the lake villages. My boat turned over. I hit the rocks.",
+   "next": "i_5"
+  },
+  "i_5": {
+   "speaker": "Chenda",
+   "text": "He doesn't talk like the lake people. The lake people talk fast and laugh at everything.",
+   "inner": true,
+   "next": "i_6"
+  },
+  "i_6": {
+   "speaker": "Chenda",
+   "text": "You don't sound like you're from the lake.",
+   "next": "i_7"
+  },
+  "i_7": {
+   "speaker": "Indra",
+   "text": "My mother was from further away. I talk like her. Please. My arm.",
+   "next": "choose"
+  },
+  "start": {
+   "speaker": "",
+   "text": "A boy about her age lies half in the water, holding his arm. Blood in the water. He sees her and freezes.",
+   "next": "i_2"
+  },
+  "choose": {
+   "speaker": "Chenda",
+   "text": "He is hurt, and he is afraid of me. What do I do?",
+   "inner": true,
+   "choices": [
+    {
+     "text": "Help him.",
+     "set": [
+      "prologue_helped_indra = true"
+     ],
+     "next": "h_1"
+    },
+    {
+     "text": "Report him.",
+     "set": [
+      "prologue_reported_indra = true"
+     ],
+     "next": "r_1"
+    },
+    {
+     "text": "Walk away.",
+     "next": "w_1"
+    }
+   ]
+  },
+  "h_1": {
+   "speaker": "Chenda",
+   "text": "Come. There is an old net shed. Can you walk?",
+   "next": "h_2"
+  },
+  "h_2": {
+   "speaker": "Indra",
+   "text": "Yes. Yes, I can.",
+   "next": "h_3"
+  },
+  "h_3": {
+   "speaker": "",
+   "text": "She helps him to an old net shed at the edge of the reeds, half fallen in. Then she goes home for rice, water and a cloth."
+  },
+  "r_1": {
+   "speaker": "Chenda",
+   "text": "Stay here. I'll get help.",
+   "next": "r_2"
+  },
+  "r_2": {
+   "speaker": "Indra",
+   "text": "Something changes in his face. Help. Yes. Of course.",
+   "next": "r_3"
+  },
+  "r_3": {
+   "speaker": "",
+   "text": "Chenda runs back to the guard post. Khim and two guards follow her with torches. The reeds are empty. Only blood on the mud, and a trail into the water.",
+   "next": "r_4"
+  },
+  "r_4": {
+   "speaker": "Khim",
+   "text": "A fisherman who runs from guards is not a fisherman.",
+   "next": "r_5"
+  },
+  "r_5": {
+   "speaker": "Chenda",
+   "text": "He said his boat turned over.",
+   "next": "r_6"
+  },
+  "r_6": {
+   "speaker": "Khim",
+   "text": "Then he is a fisherman with something to hide. Go home, child. To a guard: Write down the family. Mae Srey, the fish seller.",
+   "next": "r_7"
+  },
+  "r_7": {
+   "speaker": "Chenda",
+   "text": "Why write us down? I'm the one who told you.",
+   "next": "r_8"
+  },
+  "r_8": {
+   "speaker": "Khim",
+   "text": "Because now you have seen him, and he has seen you."
+  },
+  "w_1": {
+   "speaker": "Chenda",
+   "text": "I can't help you. I'm sorry.",
+   "next": "w_2"
+  },
+  "w_2": {
+   "speaker": "Indra",
+   "text": "Quietly. No. Of course not.",
+   "next": "w_3"
+  },
+  "w_3": {
+   "speaker": "",
+   "text": "Chenda walks away. She looks back once. He has pulled himself deeper into the reeds.",
+   "next": "w_4"
+  },
+  "w_4": {
+   "speaker": "Chenda",
+   "text": "Ma would have helped him. Ma helps everyone. That's why we never have anything.",
+   "inner": true
+  }
+ }
+}

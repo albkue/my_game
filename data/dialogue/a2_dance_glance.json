@@ -1,0 +1,10 @@
+{
+  "_note": "Act 2 dance, moment A: Virendra lifts his cup to Jayasena.",
+  "nodes": {
+    "start": {
+      "speaker": "Bopha",
+      "text": "They know each other. They are pretending they don't.",
+      "inner": true
+    }
+  }
+}

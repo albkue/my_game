@@ -1,0 +1,386 @@
+{
+  "_note": "Palace and temple grounds (Act 2: Bopha). Servant, guard, Leakena and the crimson guards show `watched` (decision O1). People stand here only where their scripted lines can be repeated without effect or hide when used (Neary, Leakena of 'The Rival', the trader, the guard with the bird token); the rest of the cast plays through story events. 'triggers' fire a dialogue (and actions) once when the player enters a zone while their 'if' holds. Zones are named places for events and tests; the manner of the ground (court, temple, servant) comes from the map character, see palace_district.gd. 'sealed' lists the servants' doors (map X) and the condition that opens each.",
+  "people": [
+    {
+      "name": "Board",
+      "tile": [
+        8,
+        38
+      ],
+      "kind": "object",
+      "action": "board"
+    },
+    {
+      "name": "Bopha's mat",
+      "tile": [
+        5,
+        42
+      ],
+      "kind": "object",
+      "dialogue": "a2_mat",
+      "badge": {
+        "kind": "sleep"
+      }
+    },
+    {
+      "name": "Neary",
+      "tile": [
+        44,
+        41
+      ],
+      "kind": "person",
+      "dialogue": "a2_sq_kitchen_paths"
+    },
+    {
+      "name": "Trader",
+      "tile": [
+        3,
+        21
+      ],
+      "kind": "person",
+      "dialogue": "a2_sq_letters"
+    },
+    {
+      "name": "Leakena",
+      "tile": [
+        10,
+        40
+      ],
+      "kind": "person",
+      "dialogue": "a2_sq_rival",
+      "show_if": "day >= 2 and day <= 7 and leakena_ally == false"
+    },
+    {
+      "name": "Cham guard",
+      "tile": [
+        50,
+        19
+      ],
+      "kind": "person",
+      "dialogue": "a2_bird_token",
+      "show_if": "day == 3 and phase == Midday or day == 4 and phase == Evening"
+    },
+    {
+      "name": "Embassy cook",
+      "tile": [
+        48,
+        41
+      ],
+      "kind": "person",
+      "dialogue": "a2_gossip_b2",
+      "show_if": "day >= 3"
+    },
+    {
+      "name": "Sreypov",
+      "tile": [
+        8,
+        42
+      ],
+      "kind": "person",
+      "dialogue": "a2_sq_anklet",
+      "show_if": "anklet_state == none and day <= 4 or anklet_state == asked and day <= 4"
+    },
+    {
+      "name": "Temple workshop",
+      "tile": [
+        20,
+        30
+      ],
+      "kind": "object",
+      "dialogue": "a2_workshop",
+      "show_if": "anklet_state == asked and day <= 4",
+      "badge": {
+        "kind": "phase"
+      }
+    },
+    {
+      "name": "Servant",
+      "tile": [
+        11,
+        35
+      ],
+      "kind": "person",
+      "dialogue": "a2_watcher_servant",
+      "show_if": "watched >= 1"
+    },
+    {
+      "name": "Guard",
+      "tile": [
+        20,
+        34
+      ],
+      "kind": "person",
+      "dialogue": "a2_watcher_guard",
+      "show_if": "watched >= 2"
+    },
+    {
+      "name": "Leakena",
+      "tile": [
+        14,
+        31
+      ],
+      "kind": "person",
+      "dialogue": "a2_watcher_leakena",
+      "show_if": "watched >= 3 and leakena_ally == false"
+    },
+    {
+      "name": "Crimson guard",
+      "tile": [
+        27,
+        21
+      ],
+      "kind": "person",
+      "dialogue": "a2_watcher_crimson",
+      "show_if": "watched >= 5"
+    },
+    {
+      "name": "Crimson guard",
+      "tile": [
+        27,
+        23
+      ],
+      "kind": "person",
+      "dialogue": "a2_watcher_crimson",
+      "show_if": "watched >= 5"
+    }
+  ],
+  "sealed": [
+    {
+      "id": "corridor_door",
+      "tile": [
+        45,
+        36
+      ],
+      "open_if": "neary_ally == true"
+    },
+    {
+      "id": "guest_house_door",
+      "tile": [
+        57,
+        44
+      ],
+      "open_if": "neary_ally == true and guest_house_shut == false"
+    },
+    {
+      "id": "ouk_door",
+      "tile": [
+        38,
+        22
+      ],
+      "open_if": "told_sankara == true"
+    },
+    {
+      "id": "east_gate_0",
+      "tile": [
+        28,
+        21
+      ],
+      "open_if": "watched <= 4"
+    },
+    {
+      "id": "east_gate_1",
+      "tile": [
+        28,
+        22
+      ],
+      "open_if": "watched <= 4"
+    },
+    {
+      "id": "east_gate_2",
+      "tile": [
+        28,
+        23
+      ],
+      "open_if": "watched <= 4"
+    }
+  ],
+  "zones": {
+    "mat": {
+      "pos": [
+        5.5,
+        42.5
+      ],
+      "radius": 1.5
+    },
+    "quarters": {
+      "pos": [
+        12.5,
+        40.5
+      ],
+      "radius": 6
+    },
+    "rehearsal_floor": {
+      "pos": [
+        17.5,
+        40.5
+      ],
+      "radius": 3.5
+    },
+    "quarters_door": {
+      "pos": [
+        12.5,
+        35.5
+      ],
+      "radius": 1.5
+    },
+    "courtyard": {
+      "pos": [
+        14.5,
+        27.0
+      ],
+      "radius": 7
+    },
+    "shrine": {
+      "pos": [
+        14.5,
+        22.0
+      ],
+      "radius": 2.5
+    },
+    "town_gate": {
+      "pos": [
+        2.5,
+        22.5
+      ],
+      "radius": 1.5
+    },
+    "temple_east_gate": {
+      "pos": [
+        27.5,
+        22.5
+      ],
+      "radius": 1.5
+    },
+    "far_shrine": {
+      "pos": [
+        7.5,
+        46.0
+      ],
+      "radius": 2.5
+    },
+    "royal_road": {
+      "pos": [
+        45.5,
+        19.5
+      ],
+      "radius": 14
+    },
+    "ouk_gate": {
+      "pos": [
+        38.5,
+        21.5
+      ],
+      "radius": 1.5
+    },
+    "sankara_hall": {
+      "pos": [
+        38.5,
+        27.5
+      ],
+      "radius": 4.5
+    },
+    "banquet_floor": {
+      "pos": [
+        57.5,
+        28.5
+      ],
+      "radius": 5
+    },
+    "banquet_door": {
+      "pos": [
+        47.5,
+        28.5
+      ],
+      "radius": 1.5
+    },
+    "dais": {
+      "pos": [
+        65.5,
+        28.5
+      ],
+      "radius": 2
+    },
+    "garden_gate": {
+      "pos": [
+        57.5,
+        16.5
+      ],
+      "radius": 1.5
+    },
+    "pond_shore": {
+      "pos": [
+        58.5,
+        12.5
+      ],
+      "radius": 2
+    },
+    "pond_pavilion": {
+      "pos": [
+        58.5,
+        8.0
+      ],
+      "radius": 2.5
+    },
+    "kitchen_yard": {
+      "pos": [
+        45.5,
+        42.5
+      ],
+      "radius": 6
+    },
+    "kitchen_door": {
+      "pos": [
+        34.5,
+        41.5
+      ],
+      "radius": 1.5
+    },
+    "corridor": {
+      "pos": [
+        45.5,
+        28.5
+      ],
+      "radius": 6
+    },
+    "guest_house_door": {
+      "pos": [
+        56.5,
+        44.5
+      ],
+      "radius": 1.5
+    },
+    "store_room": {
+      "pos": [
+        63.5,
+        43.5
+      ],
+      "radius": 2.5
+    }
+  },
+  "hazards": [],
+  "triggers": [
+    {
+      "id": "garden_overhear",
+      "zone": "pond_pavilion",
+      "if": "garden_state == open",
+      "dialogue": "a2_garden",
+      "set": [
+        "garden_state = heard"
+      ]
+    },
+    {
+      "id": "garden_leave",
+      "zone": "garden_gate",
+      "if": "garden_state == heard",
+      "set": [
+        "garden_state = done"
+      ]
+    },
+    {
+      "id": "guest_house_box",
+      "zone": "store_room",
+      "if": "neary_ally == true and card.b4_virendra_seal == false and phase == Night",
+      "dialogue": "a2_guest_house"
+    }
+  ]
+}

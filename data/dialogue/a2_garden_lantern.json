@@ -1,0 +1,26 @@
+{
+  "_note": "Day 5, night: the stage direction of the garden scene as a choice (decided O9: the player may follow the lantern or stay). Staying means the conversation in the garden is never heard (B3 missed).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "A lantern moves between the trees beyond the temple wall, toward the palace garden.",
+      "choices": [
+        {
+          "text": "Follow the lantern.",
+          "set": [
+            "garden_state = open"
+          ],
+          "next": "follow"
+        },
+        {
+          "text": "Stay in the quarters."
+        }
+      ]
+    },
+    "follow": {
+      "speaker": "Bopha",
+      "inner": true,
+      "text": "Quietly. Stay in the shadows."
+    }
+  }
+}

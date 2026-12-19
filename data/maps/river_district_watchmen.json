@@ -1,0 +1,25 @@
+{
+ "_note": "Night guard of the river district (Act 0, Beat 9): one lantern patrol along the walkway. After two catches the pauses grow (assist).",
+ "watchmen": [
+  {
+   "path": [
+    [
+     14,
+     8
+    ],
+    [
+     36,
+     8
+    ],
+    [
+     40,
+     10
+    ],
+    [
+     40,
+     13
+    ]
+   ]
+  }
+ ]
+}

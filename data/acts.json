@@ -1,29 +1,234 @@
 {
-  "_note": "Days per act, from the act notes in the vault (09-Game/Storyline).",
-  "acts": {
-    "0": {
-      "name": "Prologue",
-      "days": 1
+ "_note": "Per act (vault 09-Game/Storyline): name, days, who plays it (hero), the systems that run in it, the scene that plays it, its risk meter, tutorial (Act 0 only: the director and the prompt policy), hud (which lines are drawn, default all), choice_lock (seconds after a choice list appears when no choice can be picked), board_nudge (default true), on_end (a title card, then the next act), next_act (the end screen offers to continue into it), tone_tags (court replies show an icon and colour for Pleasing, Honest and Careful), end_dialogue (played before the end screen), on_start (carry-over from earlier acts: rules with an optional 'if' and 'set' actions, applied when the act begins), moon_nights (nights left to the new moon of the attack on day 1; the dial is one for the whole story) and the end-of-act summary. Summary lines: an optional 'if' (a GameState condition), 'append' joins the line to the one before it, and {flag}, {max:flag}, {clues_found}, {clues_total}, {water:point} are filled in.",
+ "acts": {
+  "0": {
+   "name": "Prologue",
+   "days": 2,
+   "hero": "Chenda",
+   "systems": [],
+   "scene": "res://scenes/world/river_district.tscn",
+   "tutorial": true,
+   "hud": {
+    "controls": false,
+    "time": false,
+    "goal": false,
+    "risk": false
+   },
+   "choice_lock": 0.5,
+   "board_nudge": false,
+   "wrong_link": "That doesn't go with this.",
+   "on_end": {
+    "card": "BEFORE THE FIRE",
+    "caption": "Several weeks later. The canal district.",
+    "next_act": 1
+   }
+  },
+  "1": {
+   "name": "Low Water",
+   "days": 10,
+   "hero": "Rith",
+   "moon_nights": 29,
+   "systems": [
+    "water"
+   ],
+   "scene": "res://scenes/world/canal_district.tscn",
+   "risk_meter": {
+    "flag": "virendra_suspicion",
+    "label": "Lord Virendra's suspicion",
+    "show": false
+   },
+   "summary": [
+    {
+     "text": "You gave the ledger to Lord Virendra.",
+     "if": "ledger_state == hidden"
     },
-    "1": {
-      "name": "Low Water",
-      "days": 10
+    {
+     "text": "You kept the ledger hidden.",
+     "if": "ledger_state == kept"
     },
-    "2": {
-      "name": "The Dance for the Envoy",
-      "days": 8
+    {
+     "text": "You gave the ledger to Bopha, for Minister Sankara.",
+     "if": "ledger_state == passed"
     },
-    "3": {
-      "name": "The Crack",
-      "days": 8
+    {
+     "text": "You never put the ledger together.",
+     "if": "ledger_state == missed"
     },
-    "4": {
-      "name": "The Night of Fire",
-      "days": 1
+    {
+     "text": "({ledger_strength})",
+     "append": true,
+     "if": "ledger_strength != none"
     },
-    "5": {
-      "name": "Ashes",
-      "days": 10
+    {
+     "text": "You carried it away with you.",
+     "append": true,
+     "if": "ledger_state == kept and ledger_hidden_with == none"
+    },
+    {
+     "text": "It is with Ta Som.",
+     "append": true,
+     "if": "ledger_state == kept and ledger_hidden_with == ta_som"
+    },
+    {
+     "text": "It is with Mae Srey.",
+     "append": true,
+     "if": "ledger_state == kept and ledger_hidden_with == mae_srey"
+    },
+    {
+     "text": "It is under your floor board.",
+     "append": true,
+     "if": "ledger_state == kept and ledger_hidden_with == room"
+    },
+    {
+     "text": "Someone found it under your floor board and took it.",
+     "append": true,
+     "if": "ledger_state == kept and ledger_hidden_with == lost"
+    },
+    {
+     "text": "Dara kept writing the false numbers.",
+     "if": "dara_state == silent"
+    },
+    {
+     "text": "Dara ran to Lord Virendra.",
+     "if": "dara_state == fled"
+    },
+    {
+     "text": "Dara is hiding with the gate crew, ready to speak.",
+     "if": "dara_state == witness"
+    },
+    {
+     "text": "Dara has disappeared.",
+     "if": "dara_state == missing"
+    },
+    {
+     "text": "Lord Virendra had you sent away from the city.",
+     "if": "virendra_suspicion >= 5"
+    },
+    {
+     "text": "You signed Lord Virendra's record.",
+     "if": "rith_signed == true"
+    },
+    {
+     "text": "You did not sign the record.",
+     "if": "rith_signed == false"
+    },
+    {
+     "text": "Lord Virendra's suspicion: {virendra_suspicion} of {max:virendra_suspicion}"
+    },
+    {
+     "text": "Clues found: {clues_found} of {clues_total}"
+    },
+    {
+     "text": "Water at the end: town {water:town}, field {water:field}, moat {water:moat}"
     }
+   ],
+   "next_act": 2
+  },
+  "2": {
+   "name": "The Dance for the Envoy",
+   "days": 8,
+   "hero": "Bopha",
+   "moon_nights": 8,
+   "systems": [],
+   "scene": "res://scenes/world/palace_district.tscn",
+   "risk_meter": {
+    "flag": "watched",
+    "label": "Watched at court",
+    "show": false
+   },
+   "summary": [
+    {
+     "text": "You told Minister Sankara, and he believed you.",
+     "if": "name_state == delivered"
+    },
+    {
+     "text": "You told Minister Sankara, and the wrong people listened.",
+     "if": "name_state == wasted"
+    },
+    {
+     "text": "You kept what you knew to yourself.",
+     "if": "name_state == kept"
+    },
+    {
+     "text": "You ran home to warn your family.",
+     "if": "name_state == carried_home"
+    },
+    {
+     "text": "You never heard what was planned.",
+     "if": "name_state == missed"
+    },
+    {
+     "text": "The name you carried was {name_strength}.",
+     "if": "name_strength != none"
+    },
+    {
+     "text": "The ledger is with Minister Sankara.",
+     "if": "ledger_hidden_with == sankara"
+    },
+    {
+     "text": "Lord Virendra's men found the ledger.",
+     "if": "ledger_state == passed and ledger_hidden_with == lost"
+    },
+    {
+     "text": "You said no to Lord Virendra.",
+     "if": "bopha_said_no == true"
+    },
+    {
+     "text": "You agreed to watch Minister Sankara for Lord Virendra.",
+     "if": "bopha_informant == true"
+    },
+    {
+     "text": "Lady Kanha will stand with you.",
+     "if": "kanha_ally == true"
+    },
+    {
+     "text": "Watched at court: {watched} of {max:watched}"
+    },
+    {
+     "text": "Clues found: {clues_found} of {clues_total}"
+    },
+    {
+     "text": ""
+    },
+    {
+     "text": "The prototype ends here. Act 3 is not built yet."
+    }
+   ],
+   "on_start": [
+    {
+     "if": "ledger_state == hidden or virendra_suspicion >= 3",
+     "set": [
+      "watched = 1"
+     ]
+    },
+    {
+     "if": "prologue_reported_indra == true",
+     "set": [
+      "sankara_trust -= 1"
+     ]
+    }
+   ],
+   "tone_tags": true,
+   "end_dialogue": "a2_act_end"
+  },
+  "3": {
+   "name": "The Crack",
+   "days": 8,
+   "hero": "Kosal",
+   "moon_nights": 8,
+   "systems": []
+  },
+  "4": {
+   "name": "The Night of Fire",
+   "days": 1,
+   "moon_nights": 0,
+   "systems": []
+  },
+  "5": {
+   "name": "Ashes",
+   "days": 10,
+   "hero": "Chenda",
+   "systems": []
   }
+ }
 }

@@ -453,7 +453,7 @@
       "min": 0,
       "max": 6,
       "default": 0,
-      "set_in": "act5"
+      "set_in": "prologue, act5"
     },
     "chenda_confessed": {
       "type": "bool",
@@ -505,6 +505,69 @@
       ],
       "default": "none",
       "set_in": "act5"
+    },
+    "sankara_believes": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act2"
+    },
+    "told_sankara": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act2"
+    },
+    "public_route": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act2"
+    },
+    "virendra_knows_face": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act2"
+    },
+    "saw_leakena_watch": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act2"
+    },
+    "ledger_arrived": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act2"
+    },
+    "guest_house_shut": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act2"
+    },
+    "garden_state": {
+      "type": "enum",
+      "values": [
+        "none",
+        "open",
+        "heard",
+        "done",
+        "missed"
+      ],
+      "default": "none",
+      "set_in": "act2"
+    },
+    "anklet_state": {
+      "type": "enum",
+      "values": [
+        "none",
+        "asked",
+        "given",
+        "repaired"
+      ],
+      "default": "none",
+      "set_in": "act2"
+    },
+    "letter_home_sent": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act2"
     }
   },
   "retired": [

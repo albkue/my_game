@@ -1,0 +1,86 @@
+{
+  "_note": "Act 2 day 3 midday, Jayasena at the procession. B1 comes from the read button on the gate question (read.card). The bird token (B5) is a separate file, a2_bird_token.",
+  "nodes": {
+    "start": {
+      "speaker": "Bopha",
+      "text": "A peace embassy. With this many soldiers.",
+      "inner": true,
+      "next": "j1"
+    },
+    "j1": {
+      "speaker": "Jayasena",
+      "text": "In my country we have heard that the dancers of this city are the most beautiful in the world. I see now we were told the truth for once.",
+      "next": "b1"
+    },
+    "b1": {
+      "speaker": "Bopha",
+      "text": "You are kind, my lord.",
+      "next": "j2"
+    },
+    "j2": {
+      "speaker": "Jayasena",
+      "text": "Not kind. Curious. Tell me, is it true that your river runs backwards in the rains?",
+      "next": "b2"
+    },
+    "b2": {
+      "speaker": "Bopha",
+      "text": "Yes, my lord. In the rains the great river pushes the water back toward the lake.",
+      "next": "j3"
+    },
+    "j3": {
+      "speaker": "Jayasena",
+      "text": "Remarkable. When does it begin? Before the rains, or after?",
+      "next": "b3"
+    },
+    "b3": {
+      "speaker": "Bopha",
+      "text": "Around the beginning of the rains, my lord. Why?",
+      "next": "j4"
+    },
+    "j4": {
+      "speaker": "Jayasena",
+      "text": "A traveller likes to know which way the water runs. And the great gate on your river, by the landing. Is it always so well guarded? It looked very old.",
+      "read": {
+        "inner": "Behind the smile: calculation. He is not curious. He is counting.",
+        "card": "b1_river_gate"
+      },
+      "choices": [
+        {
+          "text": "I'm sure it is very well guarded, my lord.",
+          "tag": "Pleasing",
+          "next": "r1"
+        },
+        {
+          "text": "I'm only a dancer, my lord. I know nothing about gates.",
+          "tag": "Careful",
+          "next": "r2"
+        }
+      ]
+    },
+    "r1": {
+      "speaker": "Jayasena",
+      "text": "I'm sure.",
+      "branch": [
+        {
+          "if": "card.b1_river_gate == true",
+          "next": "b1line"
+        }
+      ]
+    },
+    "r2": {
+      "speaker": "Jayasena",
+      "text": "Wise girl.",
+      "branch": [
+        {
+          "if": "card.b1_river_gate == true",
+          "next": "b1line"
+        }
+      ]
+    },
+    "b1line": {
+      "speaker": "Bopha",
+      "text": "He asked about the river like a farmer asks about rain. Not because it's pretty. Because he needs it.",
+      "inner": true
+    }
+  }
+}

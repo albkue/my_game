@@ -1,0 +1,19 @@
+{
+  "_note": "Act 2 day 1 morning, Lady Kanha (Act 2 Dialogue, 'Morning: Lady Kanha'). First part only. The two reading tutorials (Sreypov's ankle, the late dancer) have no script lines; they play between this file and a2_rehearsal_end.",
+  "nodes": {
+    "start": {
+      "speaker": "Lady Kanha",
+      "text": "Again. From the turn. Sreypov, your wrist is a dead fish. Bopha, your smile is beautiful. Too beautiful. You are dancing for a god, not selling him a mango.",
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Bopha",
+      "text": "Yes, Lady Kanha.",
+      "next": "k2"
+    },
+    "k2": {
+      "speaker": "Lady Kanha",
+      "text": "\"Yes, Lady Kanha.\" Always yes. One day I will tell you to jump into the moat and you will say \"yes, Lady Kanha\" on the way down."
+    }
+  }
+}

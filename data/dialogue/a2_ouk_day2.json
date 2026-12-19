@@ -1,0 +1,66 @@
+{
+  "_note": "Act 2 day 2 afternoon, Steward Ouk. 'Ouk remembers her' after the Honest reply has no flag in the script.",
+  "nodes": {
+    "start": {
+      "speaker": "Steward Ouk",
+      "text": "You are a temple dancer.",
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Bopha",
+      "text": "Yes, sir. I wish to speak with Minister Sankara. It is a matter of —",
+      "next": "c"
+    },
+    "c": {
+      "speaker": "Steward Ouk",
+      "text": "Dancers do not request audiences. Dancers are requested.",
+      "choices": [
+        {
+          "text": "Of course. Forgive me. I only hoped, if the minister had a moment, someday —",
+          "tag": "Pleasing",
+          "next": "p"
+        },
+        {
+          "text": "It concerns the city's water. Someone is stealing it. The minister should know.",
+          "tag": "Honest",
+          "set": [
+            "bopha_voice += 1",
+            "watched += 1"
+          ],
+          "next": "h"
+        },
+        {
+          "text": "I understand. Thank you, sir.",
+          "tag": "Careful",
+          "next": "k"
+        }
+      ]
+    },
+    "p": {
+      "speaker": "Steward Ouk",
+      "text": "He does not.",
+      "next": "end"
+    },
+    "h": {
+      "speaker": "Steward Ouk",
+      "text": "The minister knows a great many things. Go back to the temple.",
+      "next": "h2"
+    },
+    "h2": {
+      "speaker": "",
+      "text": "He writes something on a leaf.",
+      "next": "end"
+    },
+    "k": {
+      "speaker": "Bopha",
+      "text": "There's always a back door. There's always a kitchen.",
+      "inner": true,
+      "next": "end"
+    },
+    "end": {
+      "speaker": "Bopha",
+      "text": "Three ways to a minister. The front door, which is closed. The kitchen, which is hot. And the dance, where everyone is watching.",
+      "inner": true
+    }
+  }
+}
