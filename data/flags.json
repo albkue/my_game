@@ -137,6 +137,16 @@
       "default": "none",
       "set_in": "act1"
     },
+    "moat_state": {
+      "type": "enum",
+      "values": [
+        "low",
+        "normal",
+        "high"
+      ],
+      "default": "normal",
+      "set_in": "act1"
+    },
     "pheap_field_done": {
       "type": "bool",
       "default": false,
@@ -386,6 +396,16 @@
       "min": 0,
       "max": 4,
       "default": 0,
+      "set_in": "act4"
+    },
+    "moat_night": {
+      "type": "enum",
+      "values": [
+        "low",
+        "normal",
+        "high"
+      ],
+      "default": "normal",
       "set_in": "act4"
     },
     "workers_saved": {

@@ -22,10 +22,14 @@ const MAX_LEVEL := 10
 const DRY_LEVEL := 2  # at or below this, the place counts as dry
 const STOLEN := {"field": 1, "moat": 1}  # units taken on the way, per day
 const MOAT_THEFT_FROM_DAY := 4
+# The moat level when Act 1 ends sets moat_state, which Act 4 reads (vault note "Act 1 - Low Water").
+const MOAT_LOW_AT := DRY_LEVEL  # at or below: low
+const MOAT_HIGH_FROM := 7  # at or above: high; first guess, tune with the play-test logs
 
 
 func _ready() -> void:
-	GameState.time_changed.connect(_on_time_changed)
+	GameState.time_changed.connect(_on_time_changed)  # connected first, so the last days settle before act_ended
+	GameState.act_ended.connect(_on_act_ended)
 
 
 func state() -> Dictionary:
@@ -119,6 +123,20 @@ func _on_time_changed(day: int, _phase: int) -> void:
 		_settle(int(s["last_day"]))
 		s["last_day"] = int(s["last_day"]) + 1
 	changed.emit()
+
+
+## low / normal / high for a moat level (Act 1 -> Act 4).
+func moat_state_for(moat_level: int) -> String:
+	if moat_level <= MOAT_LOW_AT:
+		return "low"
+	if moat_level >= MOAT_HIGH_FROM:
+		return "high"
+	return "normal"
+
+
+func _on_act_ended(ended_act: int) -> void:
+	if ended_act == 1:
+		GameState.set_flag("moat_state", moat_state_for(level("moat")))
 
 
 func _settle(day: int) -> void:
