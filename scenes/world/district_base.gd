@@ -428,7 +428,7 @@ func _add_water(rect: Rect2, material: Material) -> Array:
 	return [surface, _add_collider(rect, 1.2)]
 
 
-func _add_label(text: String, at: Vector3) -> void:
+func _add_label(text: String, at: Vector3) -> Label3D:
 	var label := Label3D.new()
 	label.text = text
 	label.position = at
@@ -438,3 +438,4 @@ func _add_label(text: String, at: Vector3) -> void:
 	label.outline_size = 7
 	label.modulate = Color(0.98, 0.93, 0.80, 0.86)
 	add_child(label)
+	return label
