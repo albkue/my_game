@@ -1,5 +1,5 @@
-// Angkor canal & river water: earthy olive-teal water with organic layered ripples,
-// soft current streaks, sun/lantern specular glints, and Fresnel sky reflection.
+// Angkor canal & river water: stylized teal water, 
+// moving ripple crests, current streaks, sun/lantern glints and sky reflection.
 // `flow` is the current in tiles (metres) per second on the ground plane (x = east, y = south).
 shader_type spatial;
 render_mode specular_schlick_ggx;
@@ -51,33 +51,32 @@ void fragment() {
 
 	float n1 = fbm(uv1);
 	float n2 = fbm(uv2);
-	float ripple = (n1 * 0.65 + n2 * 0.35);
+	float ripple = n1 * 0.65 + n2 * 0.35;
 
-	// Soft current streaks along flow direction (no harsh zigzags).
+	// Current streaks along the flow; none on still water.
 	vec2 dir = speed > 0.01 ? normalize(flow) : vec2(0.0, 1.0);
 	vec2 across = vec2(-dir.y, dir.x);
 	float streak_coord = dot(world_pos - drift * 1.15, dir) * 1.1;
 	float cross_coord = dot(world_pos, across) * 4.2 + n1 * 1.8;
-	float streak = smoothstep(0.62, 0.92, value_noise(vec2(cross_coord, streak_coord))) * clamp(speed * 0.55, 0.0, 0.85);
+	float streak = smoothstep(0.6, 0.9, value_noise(vec2(cross_coord, streak_coord))) * clamp(speed * 0.6, 0.0, 0.9);
 
-	// Subtle bank edge warmth (uses mesh UV edges across 2-tile canals and river banks).
-	float edge = min(min(UV.x, 1.0 - UV.x), min(UV.y, 1.0 - UV.y));
-	float bank_mix = 1.0 - smoothstep(0.0, 0.18, edge);
-
-	// Perturb normal slightly for organic sunlight & night lantern glints.
+	// Wavier normals for sun and lantern glints.
 	float nx = (fbm(uv2 + vec2(0.08, 0.0)) - n2) * 2.4;
 	float nz = (fbm(uv2 + vec2(0.0, 0.08)) - n2) * 2.4;
-	NORMAL = normalize(NORMAL + vec3(nx, 0.0, nz) * 0.35);
+	NORMAL = normalize(NORMAL + vec3(nx, 0.0, nz) * 0.6);
+	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 
-	// Subtle Fresnel sky reflection (kept restrained so canals read clearly against warm tan earth).
-	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.2);
+	// Ripple crests: soft light bands that move with the water (stylized, reads from the high camera).
+	float crest = smoothstep(0.58, 0.72, ripple) * 0.5 + smoothstep(0.78, 0.86, n2) * 0.6;
 
-	vec3 base_col = mix(water_color.rgb, shallow_color.rgb, bank_mix * 0.45 + (ripple - 0.5) * 0.18);
-	base_col = mix(base_col, sky_tint.rgb, fresnel * 0.24);
-	base_col += vec3(0.16, 0.18, 0.14) * streak * 0.62;
+	// No bank shading: water meshes are split per tile, so UV edges are not banks.
+	vec3 col = mix(water_color.rgb, shallow_color.rgb, (ripple - 0.5) * 0.4);
+	col = mix(col, sky_tint.rgb, fresnel * 0.22);
+	col += vec3(0.16, 0.22, 0.2) * crest * 0.4;
+	col += vec3(0.2, 0.24, 0.22) * streak * 0.5;
 
-	ALBEDO = base_col;
-	ROUGHNESS = mix(0.12, 0.28, bank_mix * 0.5 + streak * 0.4);
-	SPECULAR = 0.72;
-	METALLIC = 0.06;
+	ALBEDO = col;
+	ROUGHNESS = 0.06;
+	SPECULAR = 0.8;
+	METALLIC = 0.0;
 }

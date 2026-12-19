@@ -26,7 +26,7 @@ const WATER_SHADER := preload("res://scenes/world/water.gdshader")
 const GATE_COLUMNS := {7: 0, 23: 1, 38: 2}
 const CANAL_SPEED: Array[float] = [0.0, 0.7, 1.5]  # current for closed, half, open (tiles/s)
 # Rich Cambodian canal/river olive-teal water (stands out clearly against warm dry earth).
-const WATER_FULL := Color(0.11, 0.27, 0.26)
+const WATER_FULL := Color(0.07, 0.29, 0.31)
 const WATER_LOW := Color(0.15, 0.22, 0.18)
 const BOARD_COLOR := Color(0.34, 0.22, 0.12)
 const BOARD_HEIGHT: Array[float] = [1.0, 0.5, 0.12]  # share of the gate the board covers
