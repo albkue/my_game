@@ -1,0 +1,27 @@
+{
+  "nodes": {
+    "start": {
+      "speaker": "Sambath",
+      "text": "Engineer. A word, away from the clerks. You stood by the crew when it counted, and you never made us say thank you. We do not forget that.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "Sambath",
+      "text": "The old diggers had ways under the city, narrow and wet. The crews have passed the way down from father to son. We never showed it to an engineer.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "Sambath",
+      "text": "If ever the gates are turned against the city, these are the ways water and people can move unseen. Follow me. I will show you the first stone.",
+      "next": "a4",
+      "set": [
+        "knows_old_channels = true"
+      ]
+    },
+    "a4": {
+      "speaker": "Rith",
+      "text": "A whole city under the city, and it was the crew who kept it.",
+      "inner": true
+    }
+  }
+}

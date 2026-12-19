@@ -26,6 +26,10 @@ WATER_POINTS = ("town", "field", "moat")  # must match Water.POINTS
 
 
 def check_expr(expr: str, is_action: bool, where: str, problems: list[str]) -> None:
+    if not is_action and (" and " in expr or " or " in expr):  # conditions can be joined with " and " / " or "
+        for part in expr.replace(" or ", " and ").split(" and "):
+            check_expr(part, False, where, problems)
+        return
     parts = expr.split()
     if len(parts) != 3:
         problems.append(f"{where}: '{expr}' must be 'flag op value'")

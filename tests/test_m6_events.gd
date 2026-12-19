@@ -63,6 +63,21 @@ func _test_event_dialogues() -> void:
 	r.choose(1)
 	_check(GameState.get_flag("dara_state") == "witness", "reassuring Dara makes him a witness")
 
+	# Ta Som can offer the hiding place too (design: trust_crew >= 2 or ta_som_bond >= 2).
+	_fresh()
+	GameState.apply("ta_som_bond = 2")
+	r = _start("dara_day7")
+	_until_choices(r)
+	_check(r.choices.size() == 3, "Dara: Ta Som's trust also lets Rith offer a hiding place")
+	r.choose(1)
+	_check(GameState.get_flag("dara_state") == "witness", "reassuring Dara with Ta Som's help makes him a witness")
+	_fresh()
+	GameState.apply("ta_som_bond = 1")
+	GameState.apply("trust_crew = 1")
+	r = _start("dara_day7")
+	_until_choices(r)
+	_check(r.choices.size() == 2, "Dara: with too little trust from both, there is no hiding place to offer")
+
 	_fresh()
 	r = _start("virendra_day8")
 	_until_choices(r)
