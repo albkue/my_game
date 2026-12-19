@@ -129,7 +129,8 @@ func _time_moved() -> void:
 
 ## Condition such as "watched >= 3", "ledger_state == kept" or "bopha_said_no == true".
 ## Besides flags it can read "day" (a number), "phase" (Morning ... Night), "card.<id>" (true/false)
-## and "water.<point>" (the water level at town, field or moat).
+## "water.<point>" (the water level at town, field or moat) and "water.gap_days" (days Rith measured less
+## water than the record says).
 func check(condition: String) -> bool:
 	var parts := condition.split(" ", false)
 	assert(parts.size() == 3, "Bad condition: %s" % condition)
@@ -140,6 +141,8 @@ func check(condition: String) -> bool:
 		have = phase_name()
 	elif parts[0].begins_with("card."):
 		have = has_card(parts[0].substr(5))
+	elif parts[0] == "water.gap_days":
+		have = Water.gap_days()
 	elif parts[0].begins_with("water."):
 		have = Water.level(parts[0].substr(6))
 	else:

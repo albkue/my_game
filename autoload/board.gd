@@ -21,6 +21,15 @@ func card(card_id: String) -> Dictionary:
 	return _cards[card_id]
 
 
+## Gives every card whose "award_if" condition (data/clues) now holds and that Rith does not hold yet:
+## clues that arrive by themselves, such as C2 after three days of measuring less than the record says.
+func award_cards() -> void:
+	for card_id in _cards:
+		var rule: String = _cards[card_id].get("award_if", "")
+		if rule != "" and not GameState.has_card(card_id) and GameState.check(rule):
+			GameState.add_card(card_id)
+
+
 ## Link two held cards. Returns the card id the link made (or improved), or "" if nothing happened.
 func link(a: String, b: String) -> String:
 	if a == b or not GameState.has_card(a) or not GameState.has_card(b):
@@ -29,18 +38,53 @@ func link(a: String, b: String) -> String:
 		var pair: Array = rule["cards"]
 		if not (pair.has(a) and pair.has(b)):
 			continue
-		if rule.has("if") and not GameState.check(rule["if"]):
+		if not _would_change(rule):
 			continue
 		var made: String = rule["makes"]
-		var is_new := not GameState.has_card(made)
-		var improves: bool = rule.has("set") and not _already_true(rule["set"])
-		if not is_new and not improves:
-			continue
 		for action in rule.get("set", []):
 			GameState.apply(action)
 		GameState.add_card(made)
 		return made
 	return ""
+
+
+## True if applying the rule now would add its card or improve a flag (and its "if" holds).
+func _would_change(rule: Dictionary) -> bool:
+	if rule.has("if") and not GameState.check(rule["if"]):
+		return false
+	var is_new := not GameState.has_card(rule["makes"])
+	var improves: bool = rule.has("set") and not _already_true(rule["set"])
+	return is_new or improves
+
+
+## True if two cards Rith holds can be linked into something new.
+func link_available() -> bool:
+	for rule in _links:
+		var pair: Array = rule["cards"]
+		if GameState.has_card(pair[0]) and GameState.has_card(pair[1]) and _would_change(rule):
+			return true
+	return false
+
+
+## Evening nudge: once a day, from the evening on, if two held cards fit and Rith has not opened
+## the board today. It never says which clues or where; see canal_district._run_story.
+func nudge_due() -> bool:
+	if GameState.phase < 3 or GameState.is_act_over() or not link_available():
+		return false
+	var state := _state()
+	return int(state.get("nudged_day", 0)) != GameState.day and int(state.get("opened_day", 0)) != GameState.day
+
+
+func mark_nudged() -> void:
+	_state()["nudged_day"] = GameState.day
+
+
+func mark_opened() -> void:
+	_state()["opened_day"] = GameState.day
+
+
+func _state() -> Dictionary:
+	return GameState.systems.get_or_add("board", {"cards": []})  # saved with the game
 
 
 ## True if every "flag = value" action in the list is already the case.

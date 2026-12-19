@@ -52,7 +52,10 @@
         17
       ],
       "kind": "object",
-      "dialogue": "rith_mat"
+      "dialogue": "rith_mat",
+      "badge": {
+        "kind": "sleep"
+      }
     },
     {
       "name": "Gate wheel",
@@ -61,7 +64,11 @@
         4
       ],
       "kind": "object",
-      "action": "gates"
+      "action": "gates",
+      "badge": {
+        "kind": "morning",
+        "if": "phase == Morning"
+      }
     },
     {
       "name": "Post: town",
@@ -109,7 +116,11 @@
         4
       ],
       "kind": "object",
-      "dialogue": "night_carts"
+      "dialogue": "night_carts",
+      "badge": {
+        "kind": "risk",
+        "if": "phase == Night and day >= 4"
+      }
     },
     {
       "name": "Reeds",
@@ -118,7 +129,11 @@
         4
       ],
       "kind": "object",
-      "dialogue": "side_gate"
+      "dialogue": "side_gate",
+      "badge": {
+        "kind": "risk",
+        "if": "phase == Night and day >= 4"
+      }
     },
     {
       "name": "Night guard",
@@ -127,7 +142,11 @@
         5
       ],
       "kind": "person",
-      "dialogue": "night_guard"
+      "dialogue": "night_guard",
+      "badge": {
+        "kind": "risk",
+        "if": "phase == Night and day >= 4"
+      }
     },
     {
       "name": "Estate wall",
@@ -136,7 +155,11 @@
         10
       ],
       "kind": "object",
-      "dialogue": "estate_wall"
+      "dialogue": "estate_wall",
+      "badge": {
+        "kind": "phase",
+        "if": "wall_invited == true"
+      }
     },
     {
       "name": "Chenda",

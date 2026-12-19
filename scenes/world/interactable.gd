@@ -18,6 +18,7 @@ var dialogue_id := ""
 var action := ""
 var point := ""
 var destination := Vector2i(-1, -1)  # boats: the landing tile they go to
+var badge := {}  # prompt badge from the people file: {"kind": sleep / morning / phase / risk, "if": condition}
 var name_label: Label3D
 var _material: StandardMaterial3D
 var _figure: Node3D
@@ -78,23 +79,19 @@ func set_enabled(on: bool) -> void:
 
 ## Clear action-cost / risk badge shown in Rith's [E] prompt so players know before clicking
 ## whether an interaction is free, advances time, or carries suspicion risk.
+## Which things carry a badge, and when, is data (the "badge" of a person or object in data/maps/*_people.json).
 func prompt_badge() -> String:
-	match action:
-		"gates":
-			return "  ·  [⏳ " + tr("Uses morning") + "]" if Water.can_set_gates() else ""
-		"measure", "water_log", "board", "boat":
-			return ""
-	match dialogue_id:
-		"rith_mat":
+	if badge.is_empty() or (badge.has("if") and not GameState.check(badge["if"])):
+		return ""
+	match badge["kind"]:
+		"sleep":
 			return "  ·  [🌙 " + tr("Sleep until dawn") + "]"
-		"night_carts", "side_gate", "night_guard":
-			if GameState.phase_name() == "Night" and GameState.day >= 4:
-				return "  ·  [👁 " + tr("Uses night · Risk") + "]"
-			return ""
-		"estate_wall":
-			if GameState.get_flag("wall_invited"):
-				return "  ·  [⏳ " + tr("Uses phase") + "]"
-			return ""
+		"morning":
+			return "  ·  [⏳ " + tr("Uses morning") + "]"
+		"phase":
+			return "  ·  [⏳ " + tr("Uses phase") + "]"
+		"risk":
+			return "  ·  [👁 " + tr("Uses night · Risk") + "]"
 	return ""
 
 

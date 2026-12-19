@@ -388,6 +388,7 @@ func _spawn_people() -> void:
 		var act: String = spec.get("action", "")
 		thing.setup(spec["name"], spec.get("dialogue", ""), spec["kind"] == "person", act)
 		thing.point = spec.get("point", "")
+		thing.badge = spec.get("badge", {})
 		thing.position = tile_center(Vector2i(spec["tile"][0], spec["tile"][1]))
 		if spec.has("to"):
 			thing.destination = Vector2i(spec["to"][0], spec["to"][1])
@@ -476,10 +477,8 @@ func _on_activated(thing: Node) -> void:
 			await _think(msg)
 		"water_log":
 			await water_panel.show_log()
-			# Comparing the log after three days of measuring turns the gap into a clue (C2).
-			if Water.gap_days() >= 3:
-				GameState.add_card("c2_measured_less")
 		"board":
+			Board.mark_opened()
 			await board_panel.show_board()
 		"boat":
 			# A boat needs water: when the moat runs dry the landing is too shallow to row from.
@@ -517,6 +516,9 @@ func _run_story() -> void:
 		if SaveSystem.autosave_enabled:  # a real game, not a test or a tool
 			hud.add_end_note(tr("Play-test log saved to: %s") % ProjectSettings.globalize_path(_write_playtest_log()))
 	else:
+		if Board.nudge_due():
+			Board.mark_nudged()
+			await _think(tr("Some of what I have found might fit together. The board is where I work that out."))
 		player.frozen = false
 	_autosave()
 

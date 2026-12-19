@@ -24,7 +24,7 @@
     {
       "id": "measure",
       "text": "Measure the water and compare it with the record",
-      "hint": "Measuring posts stand at the town, the field and the moat; measuring is free. After three days of measuring at two or more posts, read the water record by the gate house.",
+      "hint": "Measuring posts stand at the town, the field and the moat; measuring is free. Measure at two or more posts on three days: the missing water shows in your own measurements.",
       "done_if": "card.c2_measured_less == true"
     },
     {

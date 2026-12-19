@@ -92,6 +92,7 @@ func arrivals() -> Dictionary:
 func measure(point: String) -> int:
 	var amount: int = arrivals()[point]
 	_entry(GameState.day)["measured"][point] = amount
+	Board.award_cards()  # clues that arrive by themselves, e.g. C2 (data/clues: "award_if")
 	changed.emit()
 	return amount
 
@@ -101,7 +102,7 @@ func log_entries() -> Array:
 
 
 ## Days on which Rith measured at two or more points and at least one got less than the record.
-## Three such days are what the investigation board needs for the "measured less" clue (C2).
+## Three such days give the "measured less" clue (C2); the rule is "award_if" in data/clues/act1.json.
 func gap_days() -> int:
 	var count := 0
 	for entry in state()["log"]:
