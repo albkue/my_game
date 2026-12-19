@@ -595,6 +595,8 @@ func _update_goal_markers() -> void:
 	for marker in goal_markers:
 		marker.queue_free()
 	goal_markers.clear()
+	if not Journal.guidance:
+		return
 	var targets: Array = Journal.current_goal().get("target", [])
 	for child in get_children():
 		if not targets.has(child.get("display_name")):

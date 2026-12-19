@@ -169,7 +169,7 @@ func _on_story_changed(_a: Variant = null, _b: Variant = null) -> void:
 func refresh() -> void:
 	var goal := Journal.current_goal()
 	goal_label.text = "" if goal.is_empty() or GameState.is_act_over() else tr("Goal: %s   (J: journal)") % tr(goal["text"])
-	hint_label.text = "" if goal_label.text == "" else tr(goal["hint"])
+	hint_label.text = "" if goal_label.text == "" or not Journal.guidance else tr(goal["hint"])
 	if GameState.is_act_over():
 		time_label.text = "Act %d: %s · the days are over" % [GameState.act, tr(GameState.act_name())]
 		return
