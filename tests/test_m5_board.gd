@@ -105,9 +105,10 @@ func _test_world() -> void:
 	GameState.add_card("c1_dry_field")
 	await _use(district, player, "Board")
 	_check(board.active and board._grid.get_child_count() == 3, "the board shows Rith's 3 cards")
-	board.select("c1_dry_field", true)
-	board.select("c2_measured_less", true)
-	_check(not board._link.disabled, "Link is enabled with two cards picked")
+	# Press the real buttons, so the toggled signal wiring is covered too.
+	board._buttons["c1_dry_field"].button_pressed = true
+	board._buttons["c2_measured_less"].button_pressed = true
+	_check(not board._link.disabled, "Link is enabled with two cards picked by pressing their buttons")
 	_check(board.link_selected() == "i1_lost_on_the_way", "linking on the board makes the insight")
 	await _frames(1)
 	_check(board._grid.get_child_count() == 4 and board._message.text.contains("lost"), "the new card appears with a message")
