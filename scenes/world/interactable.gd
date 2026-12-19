@@ -19,6 +19,7 @@ var action := ""
 var point := ""
 var destination := Vector2i(-1, -1)  # boats: the landing tile they go to
 var badge := {}  # prompt badge from the people file: {"kind": sleep / morning / phase / risk, "if": condition}
+var show_if := ""  # a condition (data/maps/*_people.json); the thing is there only while it holds
 var name_label: Label3D
 var _material: StandardMaterial3D
 var _figure: Node3D
@@ -70,9 +71,11 @@ func setup(p_name: String, p_dialogue: String, is_person: bool, p_action := "") 
 	add_child(_zone)
 
 
-## Toggles whether this interactable can be targeted (e.g., hidden dry-canal culvert).
+## Toggles whether this interactable can be targeted (e.g., hidden dry-canal culvert, a person who
+## is only there at some suspicion level). A hidden thing is not solid either.
 func set_enabled(on: bool) -> void:
 	visible = on
+	collision_layer = 1 if on else 0
 	if _zone:
 		_zone.monitoring = on
 

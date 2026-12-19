@@ -206,6 +206,26 @@
         20
       ],
       "point": "moat"
+    },
+    {
+      "name": "Steward Heng",
+      "tile": [
+        4,
+        11
+      ],
+      "kind": "person",
+      "dialogue": "heng_watching",
+      "show_if": "virendra_suspicion >= 2"
+    },
+    {
+      "name": "Clerk",
+      "tile": [
+        2,
+        14
+      ],
+      "kind": "person",
+      "dialogue": "clerk_watching",
+      "show_if": "virendra_suspicion >= 3"
     }
   ]
 }

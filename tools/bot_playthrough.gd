@@ -124,8 +124,8 @@ func _pick(things: Dictionary, used: Array, diligence: float) -> String:
 		return ""
 	var options: Array = []
 	for n: String in things:
-		if SKIP.has(n) or used.has(n) or n.begins_with("Boat"):
-			continue
+		if SKIP.has(n) or used.has(n) or n.begins_with("Boat") or not things[n].visible:
+			continue  # a hidden thing (a person who shows up at some suspicion) is not there yet
 		if NIGHT_ONLY.has(n) and (GameState.phase < 4 or GameState.day < 4):
 			continue
 		options.append(n)

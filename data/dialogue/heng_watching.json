@@ -1,0 +1,47 @@
+{
+  "entries": [
+    {
+      "if": "virendra_suspicion >= 4",
+      "node": "cold"
+    },
+    {
+      "if": "virendra_suspicion >= 3",
+      "node": "watching"
+    },
+    {
+      "node": "polite"
+    }
+  ],
+  "nodes": {
+    "polite": {
+      "speaker": "Steward Heng",
+      "text": "Good day, engineer. Lord Virendra likes to know that the district is in good hands. I am only passing by.",
+      "next": "polite2"
+    },
+    "polite2": {
+      "speaker": "Rith",
+      "text": "Heng does not pass by. Heng is sent.",
+      "inner": true
+    },
+    "watching": {
+      "speaker": "Steward Heng",
+      "text": "A clerk will check the record again this week. Do not take it personally.",
+      "next": "watching2"
+    },
+    "watching2": {
+      "speaker": "Rith",
+      "text": "When someone says that, it is personal.",
+      "inner": true
+    },
+    "cold": {
+      "speaker": "Steward Heng",
+      "text": "Lord Virendra no longer asks after you, engineer. I would not go to him with questions.",
+      "next": "cold2"
+    },
+    "cold2": {
+      "speaker": "Rith",
+      "text": "A kind man who stops asking after you has stopped being kind.",
+      "inner": true
+    }
+  }
+}

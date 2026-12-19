@@ -1,0 +1,14 @@
+{
+  "nodes": {
+    "start": {
+      "speaker": "Clerk",
+      "text": "I am counting baskets, engineer. Do not mind me.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "Rith",
+      "text": "He has counted the same baskets since morning. The baskets have not changed.",
+      "inner": true
+    }
+  }
+}
