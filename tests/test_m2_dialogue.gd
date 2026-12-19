@@ -40,6 +40,20 @@ func _test_flags() -> void:
 	_check(GameState.check("watched >= 3 or bopha_said_no == true") and not GameState.check("watched >= 3 or bopha_said_no == false"),
 		"'or' needs one part to hold")
 	_check(GameState.check("watched >= 3 or watched >= 2 and bopha_said_no == true"), "'and' binds stronger than 'or'")
+	# Two Rivers (Act 5): warning Jayasena is a side action (a flag), not a path, so it can be combined
+	# with the Expose or Fight path and the bird token. Dawn conditions are read as separate flags.
+	GameState.reset()
+	_check(GameState.get_flag("warned_jayasena") == false, "warned_jayasena starts false")
+	GameState.apply("final_path = expose")
+	GameState.apply("warned_jayasena = true")
+	GameState.apply("chenda_has_token = true")
+	_check(GameState.check("final_path == expose") and GameState.check("warned_jayasena == true")
+		and GameState.check("chenda_has_token == true"), "Expose path, warned and the token can all be true at once")
+	_check(not GameState._registry["final_path"]["values"].has("warn"), "'warn' is no longer a final path")
+	# A passed ledger has a place after Act 2: Bopha's hiding places, with Sankara, or lost.
+	for place in ["bopha_mat", "kanha_shrine", "costume", "sankara", "lost"]:
+		GameState.apply("ledger_hidden_with = %s" % place)
+		_check(GameState.check("ledger_hidden_with == %s" % place), "a passed ledger can be at: %s" % place)
 
 
 func _test_runner() -> void:
