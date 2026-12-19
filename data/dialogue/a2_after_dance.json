@@ -1,0 +1,60 @@
+{
+  "_note": "Act 2 day 4 after the dance, Jayasena. If B1 is not yet found (card.b1_river_gate == false) the start node carries the read button that gives B1. The reading text is reused from the procession: the script gives none here.",
+  "entries": [
+    {
+      "if": "card.b1_river_gate == false",
+      "node": "start_read"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "Jayasena",
+      "text": "The one who knows about rivers. You dance as if you're listening to something no one else hears.",
+      "choices": [
+        {
+          "text": "Only the music, my lord.",
+          "tag": "Pleasing"
+        },
+        {
+          "text": "I listen to everyone, my lord. Dancers hear a great deal.",
+          "tag": "Honest",
+          "set": [
+            "bopha_voice += 1",
+            "watched += 1"
+          ],
+          "next": "h"
+        }
+      ]
+    },
+    "h": {
+      "speaker": "Jayasena",
+      "text": "Then I must be careful what I say near dancers."
+    },
+    "start_read": {
+      "speaker": "Jayasena",
+      "text": "The one who knows about rivers. You dance as if you're listening to something no one else hears.",
+      "choices": [
+        {
+          "text": "Only the music, my lord.",
+          "tag": "Pleasing"
+        },
+        {
+          "text": "I listen to everyone, my lord. Dancers hear a great deal.",
+          "tag": "Honest",
+          "set": [
+            "bopha_voice += 1",
+            "watched += 1"
+          ],
+          "next": "h"
+        }
+      ],
+      "read": {
+        "inner": "Behind the smile: calculation. He is not curious. He is counting.",
+        "card": "b1_river_gate"
+      }
+    }
+  }
+}

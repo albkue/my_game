@@ -1,0 +1,65 @@
+{
+  "_note": "Act 2 day 4, the public route to Sankara. The gate bopha_voice >= 2 belongs to the event. 'Opens Kanha's route early' (second reply) has no flag in the script.",
+  "nodes": {
+    "start": {
+      "speaker": "Minister Sankara",
+      "text": "A dancer.",
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Bopha",
+      "text": "Forgive me, Minister. One sentence.",
+      "next": "c"
+    },
+    "c": {
+      "speaker": "Minister Sankara",
+      "text": "One.",
+      "choices": [
+        {
+          "text": "The Cham envoy and Lord Virendra know each other, and they are hiding it.",
+          "tag": "Honest",
+          "set": [
+            "sankara_trust += 1"
+          ],
+          "next": "h1"
+        },
+        {
+          "text": "Someone is stealing the city's water, and I have proof.",
+          "tag": "Honest",
+          "if": "ledger_state == passed",
+          "set": [
+            "sankara_trust += 1"
+          ],
+          "next": "h2"
+        },
+        {
+          "text": "Your presence honoured our dance, Minister.",
+          "tag": "Pleasing",
+          "next": "p"
+        }
+      ]
+    },
+    "h1": {
+      "speaker": "Minister Sankara",
+      "text": "...Go back to the temple.",
+      "next": "h1b"
+    },
+    "h1b": {
+      "speaker": "",
+      "text": "But he looks at Virendra as he leaves."
+    },
+    "h2": {
+      "speaker": "Minister Sankara",
+      "text": "Proof. From a dancer.",
+      "next": "h2b"
+    },
+    "h2b": {
+      "speaker": "Minister Sankara",
+      "text": "Send it to me through Lady Kanha. No one else."
+    },
+    "p": {
+      "speaker": "Minister Sankara",
+      "text": "Hm."
+    }
+  }
+}

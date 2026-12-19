@@ -1,39 +1,32 @@
 extends CanvasLayer
-## Top-left time display ("Act 1: Low Water · Day 3 of 10 · Afternoon") and the end-of-act screen
-## with a summary of what Rith did (useful for play-testing).
+## Top-left time display ("Act 1: Low Water · Day 3 of 10 · Afternoon · Waxing crescent · 26 nights"), the act's
+## risk meter (top right, only when data/acts.json says "show") and the end-of-act screen with a summary of what
+## the player did (useful for play-testing). What the act is called, how its meter reads and what the summary
+## says all come from data/acts.json.
 
 signal back_to_title
+signal continue_pressed  # the end screen's button into the next act (acts.json "next_act")
 
 const END_BACKDROP := "res://art/ai/end_moat.png"
-
-const LEDGER_TEXT := {
-	"hidden": "You gave the ledger to Lord Virendra.",
-	"kept": "You kept the ledger hidden.",
-	"passed": "You gave the ledger to Bopha, for Minister Sankara.",
-	"missed": "You never put the ledger together.",
-}
-const DARA_TEXT := {
-	"silent": "Dara kept writing the false numbers.",
-	"fled": "Dara ran to Lord Virendra.",
-	"witness": "Dara is hiding with the gate crew, ready to speak.",
-	"missing": "Dara has disappeared.",
-}
-
-const HIDDEN_TEXT := {
-	"none": "You carried it away with you.",
-	"ta_som": "It is with Ta Som.",
-	"mae_srey": "It is with Mae Srey.",
-	"room": "It is under your floor board.",
-	"lost": "Someone found it under your floor board and took it.",
-}
+const MOON_CYCLE := 29  # nights from one new moon to the next, as the dial counts them
 
 var time_label: Label
+var risk_label: Label
+var controls_label: Label  # the always-on controls line (acts.json "hud": {"controls": false} hides it)
+var caption_label: Label  # a short line of someone's voice that never blocks input
+var glyph_box: PanelContainer  # the one button picture a tutorial may show at a time
+var saved_mark_label: Label
+var _card: ColorRect  # the title card at the end of Act 0
+var _card_label: Label
+var _card_caption: Label
+var _glyph_verb := ""
 var goal_label: Label
 var hint_label: Label
 var _toasts: Array[String] = []
 var _toasting := false
 var back_button: Button
 var end_panel: PanelContainer
+var continue_button: Button
 var end_backdrop: TextureRect
 var _end_label: Label
 var toast_label: Label
@@ -49,10 +42,18 @@ func _ready() -> void:
 	time_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	time_label.add_theme_constant_override("outline_size", 6)
 	add_child(time_label)
+	risk_label = Label.new()  # the act's risk meter, off unless acts.json shows it
+	risk_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	risk_label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	risk_label.position += Vector2(-14, 10)
+	risk_label.add_theme_color_override("font_color", Color(1.0, 0.6, 0.5))
+	risk_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	risk_label.add_theme_constant_override("outline_size", 6)
+	add_child(risk_label)
 
-	# Controls, always on screen for the play-test (first-time players).
+	# Controls, always on screen for the play-test (first-time players); not in Act 0.
 	var controls := Label.new()
-	controls.text = tr("WASD walk  ·  Q/R or right-drag turn  ·  wheel zoom  ·  E talk/use  ·  J journal")
+	controls_label = controls
 	controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	controls.position += Vector2(14, -34)
 	controls.modulate.a = 0.75
@@ -100,6 +101,10 @@ func _ready() -> void:
 	_end_label = Label.new()
 	_end_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(_end_label)
+	continue_button = Button.new()
+	continue_button.pressed.connect(continue_pressed.emit)
+	continue_button.hide()
+	column.add_child(continue_button)
 	back_button = Button.new()
 	back_button.text = tr("Back to title")
 	back_button.pressed.connect(back_to_title.emit)
@@ -132,6 +137,54 @@ func _ready() -> void:
 	fade.add_child(_fade_label)
 	add_child(fade)
 	move_child(fade, 0)
+
+	caption_label = Label.new()
+	caption_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	caption_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	caption_label.position.y = 84
+	caption_label.add_theme_color_override("font_color", Color(0.98, 0.93, 0.8))
+	caption_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	caption_label.add_theme_constant_override("outline_size", 6)
+	caption_label.modulate.a = 0.0
+	add_child(caption_label)
+	saved_mark_label = Label.new()  # a small quill, no words (Prompt Policy, 17)
+	saved_mark_label.text = "✒"
+	saved_mark_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	saved_mark_label.position += Vector2(-44, -44)
+	saved_mark_label.modulate.a = 0.0
+	add_child(saved_mark_label)
+	glyph_box = PanelContainer.new()
+	glyph_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	glyph_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	glyph_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	glyph_box.offset_bottom = -150
+	glyph_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	glyph_box.hide()
+	add_child(glyph_box)
+	_card = ColorRect.new()
+	_card.color = Color.BLACK
+	_card.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_card.modulate.a = 0.0
+	var card_column := VBoxContainer.new()
+	card_column.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	card_column.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	card_column.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_card_label = Label.new()
+	_card_label.add_theme_font_size_override("font_size", 56)
+	_card_label.add_theme_color_override("font_color", Color(1.0, 0.86, 0.5))
+	_card_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	card_column.add_child(_card_label)
+	_card_caption = Label.new()
+	_card_caption.add_theme_font_size_override("font_size", 22)
+	_card_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	card_column.add_child(_card_caption)
+	_card.add_child(card_column)
+	add_child(_card)
+	Controls.device_changed.connect(_on_device_changed)
+	Tutorial.glyph_changed.connect(set_glyph)
+	Tutorial.goal_changed.connect(refresh)
+	Tutorial.beat_changed.connect(_on_story_changed)
 
 	_shown_day = GameState.day
 	GameState.time_changed.connect(_on_time_changed)
@@ -166,55 +219,166 @@ func _on_story_changed(_a: Variant = null, _b: Variant = null) -> void:
 	refresh()
 
 
+## Which lines the act draws (data/acts.json "hud"; all by default).
+func _hud_on(part: String) -> bool:
+	return GameState.act_info().get("hud", {}).get(part, true)
+
+
+func _on_device_changed(_device: String) -> void:
+	refresh()
+	set_glyph(_glyph_verb)
+
+
 func refresh() -> void:
+	controls_label.visible = _hud_on("controls")
+	controls_label.text = tr("%s walk  ·  Q/R or right-drag turn  ·  wheel zoom  ·  %s talk/use  ·  %s journal") % [
+		"WASD" if Controls.last_device == "keyboard" else tr("Left stick"), Controls.glyph("interact"), Controls.glyph("journal")]
 	var goal := Journal.current_goal()
-	goal_label.text = "" if goal.is_empty() or GameState.is_act_over() else tr("Goal: %s   (J: journal)") % tr(goal["text"])
+	if Tutorial.is_active():
+		goal = Tutorial.beat().get("goal", {})  # Act 0 shows a goal only where a beat's ladder says so
+	var goal_on := _hud_on("goal") or (Tutorial.is_active() and Tutorial.has_goal_line())
+	goal_label.text = "" if not goal_on or goal.is_empty() or GameState.is_act_over() else tr("Goal: %s   (%s: journal)") % [tr(goal["text"]), Controls.glyph("journal")]
 	hint_label.text = "" if goal_label.text == "" or not Journal.guidance else tr(goal["hint"])
+	var meter: Dictionary = GameState.act_info().get("risk_meter", {})
+	risk_label.text = ""
+	if meter.get("show", false) and _hud_on("risk") and not GameState.is_act_over():
+		risk_label.text = "%s: %d / %d" % [tr(meter["label"]), GameState.get_flag(meter["flag"]), GameState.flag_max(meter["flag"])]
+	time_label.visible = _hud_on("time")
 	if GameState.is_act_over():
 		time_label.text = "Act %d: %s · the days are over" % [GameState.act, tr(GameState.act_name())]
 		return
-	time_label.text = "Act %d: %s · Day %d of %d · %s · %s" % [
-		GameState.act, tr(GameState.act_name()), GameState.day, GameState.days_in_act(),
-		tr(GameState.phase_name()), _moon_label(GameState.day, GameState.days_in_act())]
+	time_label.text = "Act %d: %s · Day %d of %d · %s" % [
+		GameState.act, tr(GameState.act_name()), GameState.day, GameState.days_in_act(), tr(GameState.phase_name())]
+	var moon := _moon_label()
+	if moon != "":
+		time_label.text += " · " + moon
 
 
-func _moon_label(day: int, total: int) -> String:
-	var frac := float(day) / maxf(float(total), 1.0)
-	if day >= total:
-		return tr("New moon eve")
-	if frac >= 0.7:
-		return tr("Waning crescent")
-	if frac >= 0.4:
-		return tr("Waning moon")
-	return tr("Dry season")
+## The moon dial (vault: Gameplay Improvements): one dial for the whole story, counting nights to the
+## new moon of the attack. data/acts.json "moon_nights" is the number of nights left on day 1 of the act.
+func _moon_label() -> String:
+	var info := GameState.act_info()
+	if not info.has("moon_nights"):
+		return ""
+	var left: int = int(info["moon_nights"]) - (GameState.day - 1)
+	if left <= 0:
+		return tr("New moon")
+	var age: int = MOON_CYCLE - left  # nights since the last new moon
+	var phase_name := tr("Waning crescent")
+	if left == 1:
+		phase_name = tr("New moon eve")
+	elif age < 2:
+		phase_name = tr("New moon")
+	elif age < 7:
+		phase_name = tr("Waxing crescent")
+	elif age < 11:
+		phase_name = tr("First quarter")
+	elif age < 18:
+		phase_name = tr("Full moon")
+	elif age < 22:
+		phase_name = tr("Waning moon")
+	return "%s · %s" % [phase_name, tr("%d nights") % left]
 
 
 func show_act_end() -> void:
-	var ledger: String = tr(LEDGER_TEXT[GameState.get_flag("ledger_state")])
-	var strength: String = GameState.get_flag("ledger_strength")
-	if strength != "none":
-		ledger += " (%s)" % tr(strength)
-	if GameState.get_flag("ledger_state") == "kept":
-		ledger += " " + tr(HIDDEN_TEXT[GameState.get_flag("ledger_hidden_with")])
-	var clues := Board.clue_count()
-	var lines: Array[String] = [
-		tr("End of Act %d: %s") % [GameState.act, tr(GameState.act_name())],
-		"",
-		ledger,
-		tr(DARA_TEXT[GameState.get_flag("dara_state")]),
-		tr("You signed Lord Virendra's record.") if GameState.get_flag("rith_signed") else tr("You did not sign the record."),
-		tr("Lord Virendra's suspicion: %d of %d") % [GameState.get_flag("virendra_suspicion"), GameState.flag_max("virendra_suspicion")],
-		tr("Clues found: %d of %d") % [clues.x, clues.y],
-		tr("Water at the end: town %d, field %d, moat %d") % [Water.level("town"), Water.level("field"), Water.level("moat")],
-		"",
-		tr("The prototype ends here. Act 2 is not built yet."),
-	]
-	if GameState.get_flag("virendra_suspicion") >= GameState.flag_max("virendra_suspicion"):
-		lines.insert(4, tr("Lord Virendra had you sent away from the city."))
+	var lines: Array[String] = [tr("End of Act %d: %s") % [GameState.act, tr(GameState.act_name())], ""]
+	for entry: Dictionary in GameState.act_info().get("summary", []):
+		if entry.has("if") and not GameState.check(entry["if"]):
+			continue
+		var text := _fill(tr(entry["text"]))
+		if entry.get("append", false) and lines.size() > 2:
+			lines[-1] += " " + text
+		else:
+			lines.append(text)
 	_end_label.text = "\n".join(lines)
 	end_backdrop.show()
 	end_panel.show()
-	back_button.grab_focus()
+	var next_act: int = int(GameState.act_info().get("next_act", -1))
+	continue_button.visible = next_act >= 0 and GameState.act_info(next_act).has("scene")
+	if continue_button.visible:
+		continue_button.text = tr("Continue: Act %d, %s") % [next_act, tr(GameState.act_info(next_act)["name"])]
+		continue_button.grab_focus()
+	else:
+		back_button.grab_focus()
+
+
+## Fills the {placeholders} of a summary line: {flag}, {max:flag}, {clues_found}, {clues_total}, {water:point}.
+func _fill(text: String) -> String:
+	var clues := Board.clue_count()
+	var pattern := RegEx.create_from_string("\\{([^}]+)\\}")
+	var result := text
+	for found: RegExMatch in pattern.search_all(text):
+		var key := found.get_string(1)
+		var value := ""
+		if key == "clues_found":
+			value = str(clues.x)
+		elif key == "clues_total":
+			value = str(clues.y)
+		elif key.begins_with("max:"):
+			value = str(GameState.flag_max(key.substr(4)))
+		elif key.begins_with("water:"):
+			value = str(Water.level(key.substr(6)))
+		else:
+			value = tr(str(GameState.get_flag(key)))
+		result = result.replace(found.get_string(), value)
+	return result
+
+
+## A line in someone's voice at the top of the screen for a few seconds. It never blocks input.
+func caption(speaker: String, text: String) -> void:
+	caption_label.text = "%s: %s" % [tr(speaker), tr(text)] if speaker != "" else tr(text)
+	var tween := create_tween()
+	caption_label.modulate.a = 1.0
+	tween.tween_interval(3.2)
+	tween.tween_property(caption_label, "modulate:a", 0.0, 0.6)
+
+
+## The quill mark after a checkpoint, for the first three saves of Act 0 only.
+func saved_mark() -> void:
+	var counts: Dictionary = GameState.systems.get_or_add("tutorial", {"shown": [], "counts": {}})["counts"]
+	if not Tutorial.is_active() or int(counts.get("saved_mark", 0)) >= 3:
+		return
+	counts["saved_mark"] = int(counts.get("saved_mark", 0)) + 1
+	saved_mark_label.modulate.a = 1.0
+	create_tween().tween_property(saved_mark_label, "modulate:a", 0.0, 2.0)
+
+
+## One button picture, shaped so it works without reading: key caps for the keyboard, a stick or a
+## button for a pad. verb: "move", "look", "journal" ("" hides it). Only one is shown at a time.
+func set_glyph(verb: String) -> void:
+	_glyph_verb = verb
+	for child in glyph_box.get_children():
+		glyph_box.remove_child(child)
+		child.queue_free()
+	glyph_box.visible = verb != ""
+	if verb == "":
+		return
+	var row := HBoxContainer.new()
+	var caps: Array[String] = []
+	if Controls.last_device == "pad":
+		caps.assign({"move": ["◉ L"], "look": ["◉ R"], "journal": [Controls.glyph("journal")]}[verb])
+	else:
+		caps.assign({"move": ["W", "A", "S", "D"], "look": ["Q", "R"], "journal": [Controls.glyph("journal")]}[verb])
+	for cap in caps:
+		var key := PanelContainer.new()
+		var label := Label.new()
+		label.text = cap
+		label.custom_minimum_size = Vector2(34, 34)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		key.add_child(label)
+		row.add_child(key)
+	glyph_box.add_child(row)
+
+
+## The title card between acts: black, the name, a caption, then (the caller changes the scene).
+func title_card(card: String, caption_text: String) -> void:
+	var quick := DisplayServer.get_name() == "headless"
+	_card_label.text = tr(card)
+	_card_caption.text = tr(caption_text)
+	var tween := create_tween()
+	tween.tween_property(_card, "modulate:a", 1.0, 0.05 if quick else 1.2)
+	tween.tween_interval(0.05 if quick else 3.5)
+	await tween.finished
 
 
 ## Adds a line under the end-of-act summary (for example where the play-test log was saved).

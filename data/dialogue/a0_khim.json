@@ -1,0 +1,136 @@
+{
+ "_note": "Source: vault 09-Game/Storyline/Prologue Dialogue.md (prologue script) and 09-Game/Act 0/Act 0 Beats.md.",
+ "nodes": {
+  "start": {
+   "speaker": "Khim",
+   "text": "Mae Srey's daughter. Good. My men were starting to eat each other.",
+   "set": [
+    "has.bundle = false"
+   ],
+   "next": "k2"
+  },
+  "k2": {
+   "speaker": "Chenda",
+   "text": "Ma says the fish is paid for.",
+   "next": "k3"
+  },
+  "k3": {
+   "speaker": "Khim",
+   "text": "Your mother is the only honest merchant on this river.",
+   "next": "k4"
+  },
+  "k4": {
+   "speaker": "",
+   "text": "Behind him, the rope on the guard boat is frayed.",
+   "next": "k5"
+  },
+  "k5": {
+   "speaker": "Chenda",
+   "text": "Two boats. One leaks. Everyone knows.",
+   "inner": true,
+   "next": "menu1"
+  },
+  "menu1": {
+   "speaker": "Chenda",
+   "text": "I could ask him something. Or not.",
+   "inner": true,
+   "choices": [
+    {
+     "text": "Why are the carvers working on the embankment?",
+     "next": "A"
+    },
+    {
+     "text": "Is the gate closed at night?",
+     "next": "B"
+    },
+    {
+     "text": "Nothing, Captain.",
+     "next": "vline"
+    }
+   ]
+  },
+  "A": {
+   "speaker": "Khim",
+   "text": "Repairs. Royal order. Someone decided the stones were tired. He shrugs.",
+   "next": "menuA"
+  },
+  "A2": {
+   "speaker": "Khim",
+   "text": "Repairs. Royal order. Someone decided the stones were tired. He shrugs."
+  },
+  "B": {
+   "speaker": "Khim",
+   "text": "It is supposed to be. Orders about the gate come through Lord Virendra's office now. Everything about water does.",
+   "next": "menuB"
+  },
+  "B2": {
+   "speaker": "Khim",
+   "text": "It is supposed to be. Orders about the gate come through Lord Virendra's office now. Everything about water does."
+  },
+  "D": {
+   "speaker": "Khim",
+   "text": "The engineers say it is the season. The engineers say a lot of things.",
+   "next": "menuD"
+  },
+  "D2": {
+   "speaker": "Khim",
+   "text": "The engineers say it is the season. The engineers say a lot of things."
+  },
+  "menuA": {
+   "speaker": "Chenda",
+   "text": "Anything else?",
+   "inner": true,
+   "choices": [
+    {
+     "text": "Is the gate closed at night?",
+     "next": "B2"
+    },
+    {
+     "text": "Have you seen the water? It's so low.",
+     "next": "D"
+    },
+    {
+     "text": "That is all.",
+     "next": "vline"
+    }
+   ]
+  },
+  "menuB": {
+   "speaker": "Chenda",
+   "text": "Anything else?",
+   "inner": true,
+   "choices": [
+    {
+     "text": "Why are the carvers working on the embankment?",
+     "next": "A2"
+    },
+    {
+     "text": "Have you seen the water? It's so low.",
+     "next": "D2"
+    },
+    {
+     "text": "That is all."
+    }
+   ]
+  },
+  "menuD": {
+   "speaker": "Chenda",
+   "text": "Anything else?",
+   "inner": true,
+   "choices": [
+    {
+     "text": "Is the gate closed at night?",
+     "next": "B2"
+    },
+    {
+     "text": "That is all.",
+     "next": "vline"
+    }
+   ]
+  },
+  "vline": {
+   "speaker": "Khim",
+   "text": "And tell your mother the gate orders come from Lord Virendra's office now. If she wants to bring her boat past at night, she will need a better reason than fish."
+  }
+ }
+}

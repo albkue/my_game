@@ -1,0 +1,53 @@
+{
+  "_note": "DRAFT 2026-12-20: written to fill a gap in the script from the sentence quoted in the vault note 'Act 2/Drafted Lines'; for the author's review. 'Kitchen Paths': befriend Neary by helping her (a broken jar, blame for a missing dish); her line after the blame is the script's.",
+  "entries": [
+    {
+      "if": "neary_ally == true",
+      "node": "again"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "In the kitchen yard a clay jar lies in pieces. Neary, a young kitchen servant, is on her knees picking them up.",
+      "next": "a"
+    },
+    "a": {
+      "speaker": "Neary",
+      "text": "That jar was meant for the envoy's table. They will beat whoever broke it.",
+      "choices": [
+        {
+          "text": "Help her sweep up the pieces and say nothing.",
+          "next": "quiet"
+        },
+        {
+          "text": "It was me. I knocked it over.",
+          "next": "blame"
+        }
+      ]
+    },
+    "quiet": {
+      "speaker": "Neary",
+      "text": "Thank you. Go back to the temple, dancer."
+    },
+    "blame": {
+      "speaker": "",
+      "text": "A cook comes running and the blame falls on Bopha. It is not a light blow.",
+      "next": "blame2"
+    },
+    "blame2": {
+      "speaker": "Neary",
+      "text": "Nobody from the temple has ever taken a beating for a kitchen girl. You're strange. I like strange. Come, I'll show you how this palace really works.",
+      "set": [
+        "neary_ally = true"
+      ]
+    },
+    "again": {
+      "speaker": "Neary",
+      "text": "Mind the guards, dancer. The paths are yours."
+    }
+  }
+}

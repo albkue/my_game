@@ -1,0 +1,77 @@
+{
+ "_note": "Source: vault 09-Game/Storyline/Prologue Dialogue.md (prologue script) and 09-Game/Act 0/Act 0 Beats.md.",
+ "nodes": {
+  "start": {
+   "speaker": "Rith",
+   "text": "Mae Srey. Chenda. Two fish for a poor engineer, if you have any left after robbing that man.",
+   "next": "r2"
+  },
+  "r2": {
+   "speaker": "Chenda",
+   "text": "We did not rob him. He robbed himself.",
+   "next": "r3"
+  },
+  "r3": {
+   "speaker": "Rith",
+   "text": "That is what every thief says.",
+   "choices": [
+    {
+     "text": "Poor engineer? You eat at our house four nights out of seven.",
+     "tag": "Tease",
+     "set": [
+      "chenda_rith_bond += 1"
+     ],
+     "next": "t1"
+    },
+    {
+     "text": "Two fish. Mother says you work too hard.",
+     "tag": "Polite",
+     "next": "t2"
+    },
+    {
+     "text": "Why are you always in a hurry now?",
+     "tag": "Ask",
+     "set": [
+      "chenda_rith_bond += 1"
+     ],
+     "next": "t3"
+    }
+   ]
+  },
+  "t1": {
+   "speaker": "Rith",
+   "text": "Only because your mother cooks better than the gods.",
+   "next": "bye"
+  },
+  "t2": {
+   "speaker": "Rith",
+   "text": "Your mother is right about everything. Don't tell her I said that.",
+   "next": "bye"
+  },
+  "t3": {
+   "speaker": "Rith",
+   "text": "Because of the water. The record says the canals are full. Nobody told the water.",
+   "next": "t4"
+  },
+  "t4": {
+   "speaker": "Chenda",
+   "text": "What does that mean?",
+   "next": "t5"
+  },
+  "t5": {
+   "speaker": "Rith",
+   "text": "It means someone is counting wrong. Probably me. He smiles, but not with his eyes.",
+   "next": "t6"
+  },
+  "t6": {
+   "speaker": "Chenda",
+   "text": "Rith never thinks he is right about anything. It is the most annoying thing about him.",
+   "inner": true,
+   "next": "bye"
+  },
+  "bye": {
+   "speaker": "Rith",
+   "text": "Tell Bopha to come home sometime. This house is too quiet without her complaining."
+  }
+ }
+}

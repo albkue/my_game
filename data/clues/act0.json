@@ -1,0 +1,33 @@
+{
+  "_note": "Act 0 board cards (vault 09-Game/Act 0/Act 0 Beats.md, Beats 4, 5, 8, 10). Kind 'memory' is something Chenda saw; it is not counted as a clue. One real link (the steps and the estate) and the boy card, which links to nothing until Act 5 (Storyline: 'The boy in the reeds' + 'A boy guided the boats').",
+  "cards": {
+    "a0_third_step": {
+      "kind": "memory",
+      "title": "The water used to reach the third step",
+      "text": "Ma says that when she was my age the river wet the third step at the landing. Now it barely touches the fifth."
+    },
+    "a0_estate_paid": {
+      "kind": "memory",
+      "title": "The estate paid without counting",
+      "text": "The servant bought the whole basket and gave a bolt of cloth, faintly damp, smelling of jasmine. He never looked at it."
+    },
+    "a0_boy_reeds": {
+      "kind": "memory",
+      "title": "The boy in the reeds",
+      "text": "A boy my age, hurt, who said he was a fisherman and did not talk like one. He asked about the gate and the guards' boats."
+    },
+    "a0_empty_reeds": {
+      "kind": "memory",
+      "title": "The empty reeds",
+      "text": "Something was in the reeds at dusk. I walked on. I keep looking at the place."
+    },
+    "a0_river_low": {
+      "kind": "insight",
+      "title": "The river is low. The rich do not feel it.",
+      "text": "The landing's steps are dry, and the estate pays for fish and cloth as if there were water to spare."
+    }
+  },
+  "links": [
+    {"cards": ["a0_third_step", "a0_estate_paid"], "makes": "a0_river_low"}
+  ]
+}

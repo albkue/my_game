@@ -1,0 +1,23 @@
+{
+  "_note": "Act 2 day 4 evening, backstage. Sreypov's whispered thanks (if 'The Broken Anklet' is done) has no script line. The first node ('thanks') is a DRAFT for the script's 'Sreypov whispers thanks'.",
+  "nodes": {
+    "start": {
+      "speaker": "Lady Kanha",
+      "text": "Tonight, the court shows the Cham what we are. Be the most beautiful thing they have ever seen. And be nothing else."
+    },
+    "thanks": {
+      "speaker": "Sreypov",
+      "text": "Thank you, Bopha.",
+      "next": "start"
+    }
+  },
+  "entries": [
+    {
+      "if": "anklet_state == given or anklet_state == repaired",
+      "node": "thanks"
+    },
+    {
+      "node": "start"
+    }
+  ]
+}

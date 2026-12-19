@@ -1,0 +1,45 @@
+{
+  "_note": "DRAFT 2026-12-20: written to fill a gap in the script from the sentence quoted in the vault note 'Act 2/Drafted Lines'; for the author's review. Day 1 tutorial of reading faces: another dancer lies about why she was late (Act 2 Dialogue, day 1). No flags.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "A dancer slips into the row, out of breath.",
+      "next": "a"
+    },
+    "a": {
+      "speaker": "A dancer",
+      "text": "I am sorry I was late, Lady Kanha. My mother was ill.",
+      "read": {
+        "inner": "She is lying. She was not with her mother."
+      },
+      "choices": [
+        {
+          "text": "I hope your mother is well.",
+          "tag": "Pleasing",
+          "next": "end"
+        },
+        {
+          "text": "Say nothing.",
+          "tag": "Careful",
+          "next": "end"
+        },
+        {
+          "text": "You were not with your mother.",
+          "tag": "Honest",
+          "needs": "read",
+          "next": "b"
+        }
+      ]
+    },
+    "b": {
+      "speaker": "A dancer",
+      "text": "Please don't tell Lady Kanha.",
+      "next": "end"
+    },
+    "end": {
+      "speaker": "Bopha",
+      "inner": true,
+      "text": "Everyone's face is a lamp. Mine too."
+    }
+  }
+}

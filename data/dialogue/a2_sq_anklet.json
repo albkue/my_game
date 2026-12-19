@@ -1,0 +1,69 @@
+{
+  "_note": "DRAFT 2026-12-20: written to fill a gap in the script from the sentence quoted in the vault note 'Act 2/Drafted Lines'; for the author's review. 'The Broken Anklet': a young dancer's ankle bells are broken before the banquet; Bopha gives her own or finds a repair at the temple workshop. The two lines after giving the bells are the script's.",
+  "entries": [
+    {
+      "if": "anklet_state == asked",
+      "node": "waiting"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Sreypov sits on her mat with her ankle bells in her lap. The cord has snapped.",
+      "next": "a"
+    },
+    "a": {
+      "speaker": "Sreypov",
+      "text": "They will punish me. Lady Kanha checks every costume.",
+      "choices": [
+        {
+          "text": "Take my bells. I will wear yours.",
+          "next": "give"
+        },
+        {
+          "text": "I will find a way to mend them.",
+          "next": "mend",
+          "set": [
+            "anklet_state = asked"
+          ]
+        },
+        {
+          "text": "I am sorry."
+        }
+      ]
+    },
+    "waiting": {
+      "speaker": "Sreypov",
+      "text": "Please hurry. The banquet is soon.",
+      "choices": [
+        {
+          "text": "Take my bells. I will wear yours.",
+          "next": "give"
+        },
+        {
+          "text": "Not yet."
+        }
+      ]
+    },
+    "give": {
+      "speaker": "Sreypov",
+      "text": "You'll be out of rhythm tonight.",
+      "set": [
+        "anklet_state = given"
+      ],
+      "next": "give2"
+    },
+    "give2": {
+      "speaker": "Bopha",
+      "text": "Then I'll be the only one Lady Kanha shouts at. You're welcome."
+    },
+    "mend": {
+      "speaker": "Bopha",
+      "inner": true,
+      "text": "The temple workshop mends cord and metal."
+    }
+  }
+}

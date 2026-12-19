@@ -1,0 +1,93 @@
+{
+  "_note": "Guards of the palace grounds. kind 'day': stands from morning to evening and sees farther; counts only a dancer who runs on court ground (watched +1 once per phase). kind 'night' (place garden: the pond path, nobody sees into the pavilion's shadow; place guest_house: the kitchen yard by the guest house door) patrols with a lantern and sees whoever is in the light.",
+  "watchmen": [
+    {
+      "kind": "day",
+      "path": [
+        [
+          36,
+          20
+        ],
+        [
+          41,
+          20
+        ]
+      ]
+    },
+    {
+      "kind": "day",
+      "path": [
+        [
+          47,
+          24
+        ],
+        [
+          47,
+          31
+        ]
+      ]
+    },
+    {
+      "kind": "day",
+      "path": [
+        [
+          55,
+          19
+        ],
+        [
+          60,
+          19
+        ]
+      ]
+    },
+    {
+      "kind": "day",
+      "path": [
+        [
+          30,
+          24
+        ],
+        [
+          30,
+          30
+        ]
+      ]
+    },
+    {
+      "kind": "night",
+      "place": "garden",
+      "path": [
+        [
+          53,
+          13
+        ],
+        [
+          53,
+          3
+        ],
+        [
+          64,
+          3
+        ],
+        [
+          64,
+          13
+        ]
+      ]
+    },
+    {
+      "kind": "night",
+      "place": "guest_house",
+      "path": [
+        [
+          54,
+          40
+        ],
+        [
+          54,
+          47
+        ]
+      ]
+    }
+  ]
+}

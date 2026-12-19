@@ -1,0 +1,52 @@
+{
+  "_note": "Act 2 opening (vault Act 2 Dialogue, 'Opening: depending on Act 1'): Bopha's sleeping place before dawn. What she knows depends on what Rith did with the ledger.",
+  "entries": [
+    {
+      "if": "ledger_state == passed",
+      "node": "passed"
+    },
+    {
+      "if": "ledger_state == kept",
+      "node": "kept"
+    },
+    {
+      "if": "ledger_state == hidden",
+      "node": "hidden"
+    },
+    {
+      "node": "missed"
+    }
+  ],
+  "nodes": {
+    "passed": {
+      "speaker": "Bopha",
+      "inner": true,
+      "text": "Rith gave me the whole city's water wrapped in an old cloth. And I am a girl who is not allowed to speak before she is spoken to."
+    },
+    "kept": {
+      "speaker": "Rith",
+      "text": "I have what I need. If you ever need it too, send word. Eat something. — R.",
+      "next": "kept2"
+    },
+    "kept2": {
+      "speaker": "Bopha",
+      "inner": true,
+      "text": "\"Eat something.\" Even in a secret message."
+    },
+    "hidden": {
+      "speaker": "Rith",
+      "text": "I've been sent to the reservoir at the edge of the hills. A promotion of sorts. Don't worry. Don't ask questions at the temple. Please. — R.",
+      "next": "hidden2"
+    },
+    "hidden2": {
+      "speaker": "Bopha",
+      "inner": true,
+      "text": "Rith never says \"please\" twice in one letter."
+    },
+    "missed": {
+      "speaker": "Bopha",
+      "inner": true,
+      "text": "Rith said someone is stealing the water. I keep thinking about it when I pour water for the priests."
+    }
+  }
+}
