@@ -234,6 +234,8 @@ def check_people(path: Path, problems: list[str]) -> None:
                 problems.append(f"{where}: boat destination 'to' {tx},{ty} is not walkable ground")
         if person["kind"] not in ("person", "object"):
             problems.append(f"{where}: kind must be 'person' or 'object'")
+        if "show_if" in person:
+            check_expr(person["show_if"], False, f"{where} show_if", problems)
         if "badge" in person:
             badge = person["badge"]
             if badge.get("kind") not in ("sleep", "morning", "phase", "risk"):

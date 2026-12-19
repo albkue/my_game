@@ -11,7 +11,7 @@
   "nodes": {
     "start": {
       "speaker": "Steward Heng",
-      "text": "A transfer order, engineer, with Lord Virendra's compliments. The reservoir at the edge of the hills needs a careful man. You leave tonight.",
+      "text": "A transfer order, engineer, with Lord Virendra's compliments. The reservoir at the edge of the hills needs a careful man. You leave this morning.",
       "next": "a2"
     },
     "a2": {
@@ -25,7 +25,7 @@
     },
     "no_ledger": {
       "speaker": "Steward Heng",
-      "text": "A transfer order, engineer, with Lord Virendra's compliments. The reservoir at the edge of the hills needs a careful man. You leave tonight.",
+      "text": "A transfer order, engineer, with Lord Virendra's compliments. The reservoir at the edge of the hills needs a careful man. You leave this morning.",
       "next": "n2"
     },
     "n2": {

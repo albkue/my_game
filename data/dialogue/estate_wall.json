@@ -75,6 +75,20 @@
       "time": 1,
       "set": [
         "chenda_rith_bond += 1"
+      ],
+      "branch": [
+        {
+          "if": "virendra_suspicion >= 2",
+          "next": "seen"
+        }
+      ]
+    },
+    "seen": {
+      "speaker": "Rith",
+      "text": "A man in Heng's colours is standing in the lane below, looking up at the tree. Looking a little too long.",
+      "inner": true,
+      "set": [
+        "virendra_suspicion += 1"
       ]
     },
     "alone": {

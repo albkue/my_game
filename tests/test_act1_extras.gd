@@ -17,6 +17,7 @@ func _ready() -> void:
 	_test_measuring_rod()
 	_test_over_the_wall()
 	await _test_transfer()
+	await _test_suspicion_cues()
 	get_tree().quit(1 if _failed else 0)
 
 
@@ -31,15 +32,23 @@ func _test_water_condition() -> void:
 	_check(GameState.check("water.field >= 8") and not GameState.check("water.moat >= 8"), "conditions can read water levels")
 
 
+## The room is searched the night suspicion reaches 3 and Rith finds it the next morning, on any day.
 func _test_room_search() -> void:
-	for suspicion in [2, 3]:
-		_fresh()
-		StoryDirector.skip_all(["room_search"])
-		GameState.apply("virendra_suspicion = %d" % suspicion)
-		GameState.day = 9
-		var event := StoryDirector.take_next_due()
-		var searched: bool = not event.is_empty() and event["id"] == "room_search"
-		_check(searched == (suspicion >= 3), "suspicion %d: room searched on day 9 = %s" % [suspicion, searched])
+	_fresh()
+	StoryDirector.skip_all(["room_search"])
+	GameState.apply("virendra_suspicion = 2")
+	GameState.day = 4
+	GameState.phase = 2
+	_check(StoryDirector.take_next_due().is_empty(), "suspicion 2: no search")
+	GameState.apply("virendra_suspicion = 3")
+	_check(StoryDirector.take_next_due().is_empty(), "suspicion 3 in the afternoon: the search waits for the night")
+	GameState.phase = 4
+	_check(StoryDirector.take_next_due().is_empty(), "still not on the same day, even at night")
+	_check(GameState.to_dict()["systems"]["story"]["armed"]["room_search"] == 4, "the day the search was armed is saved with the game")
+	GameState.sleep()
+	var event := StoryDirector.take_next_due()
+	_check(not event.is_empty() and event["id"] == "room_search", "the next morning Rith finds his room searched (day 5, not day 9)")
+	_check(StoryDirector.take_next_due().is_empty(), "the search happens once")
 
 
 func _test_hiding_place() -> void:
@@ -108,6 +117,17 @@ func _test_over_the_wall() -> void:
 	_check(GameState.has_card("c7_green_gardens") and GameState.get_flag("chenda_rith_bond") == 1 and r.time_spent == 1,
 		"over the wall with Chenda: green gardens clue, bond +1, one phase")
 
+	# The climb costs +1 suspicion only if Virendra's people are already watching (suspicion >= 2).
+	for suspicion in [1, 2]:
+		_fresh()
+		GameState.day = 5
+		GameState.phase = 1
+		GameState.apply("wall_invited = true")
+		GameState.apply("virendra_suspicion = %d" % suspicion)
+		_finish(_start("estate_wall"))
+		_check(GameState.has_card("c7_green_gardens") and GameState.get_flag("virendra_suspicion") == (3 if suspicion == 2 else 1),
+			"over the wall at suspicion %d: suspicion becomes %d" % [suspicion, 3 if suspicion == 2 else 1])
+
 	_fresh()
 	GameState.day = 5
 	GameState.apply("prologue_helped_indra = true")
@@ -133,7 +153,13 @@ func _test_transfer() -> void:
 	_push_action("interact")
 	await _frames(2)
 	var speakers := await _answer(box, 2)  # argue with the clerks: suspicion 5
-	_check(speakers.has("Steward Heng"), "suspicion 5: Steward Heng brings a transfer order")
+	_check(GameState.get_flag("virendra_suspicion") == 5 and not speakers.has("Steward Heng") and not GameState.is_act_over(),
+		"suspicion 5: no transfer at once, Rith keeps the rest of the day and the night")
+	GameState.sleep()
+	district._run_story()  # a coroutine; the order is a dialogue, so press through it
+	await _frames(2)
+	speakers = await _answer(box, 1)
+	_check(speakers.has("Steward Heng"), "at the next dawn Steward Heng brings a transfer order")
 	_check(GameState.is_act_over() and GameState.day == GameState.days_in_act() + 1, "the act ends early: on day 1 the clock jumps past day 10")
 	_check(GameState.get_flag("ledger_state") == "kept" and GameState.get_flag("ledger_hidden_with") == "none",
 		"Rith takes the ledger with him")
@@ -141,6 +167,41 @@ func _test_transfer() -> void:
 	_check(not speakers.has("Lord Virendra"), "the day 10 ledger choice never comes")
 	district.queue_free()
 	await _frames(1)
+
+
+## Suspicion shows through people: Heng from 2, a clerk from 3, a cold Heng and a cold Virendra at 4.
+func _test_suspicion_cues() -> void:
+	_fresh()
+	StoryDirector.skip_all()
+	var district: Node3D = load("res://scenes/world/canal_district.tscn").instantiate()
+	get_tree().root.add_child(district)
+	await _frames(1)
+	var heng := _thing(district, "Steward Heng")
+	var clerk := _thing(district, "Clerk")
+	_check(not heng.visible and not clerk.visible, "suspicion 0: neither Heng nor the clerk is there")
+	_check(heng.collision_layer == 0, "a person who is not there is not solid either")
+	GameState.apply("virendra_suspicion = 1")
+	_check(not heng.visible, "suspicion 1: still no Heng")
+	GameState.apply("virendra_suspicion = 2")
+	_check(heng.visible and heng.collision_layer == 1 and not clerk.visible, "suspicion 2: Heng stands in the yard, no clerk yet")
+	_check(_finish(_start("heng_watching"))[0].contains("passing by"), "at 2 Heng says he is only passing by")
+	GameState.apply("virendra_suspicion = 3")
+	_check(clerk.visible, "suspicion 3: a clerk keeps watch near Rith's house")
+	_check(_finish(_start("heng_watching"))[0].contains("A clerk will check"), "at 3 Heng warns of another check")
+	GameState.apply("virendra_suspicion = 4")
+	_check(_finish(_start("heng_watching"))[0].contains("no longer asks"), "at 4 Heng is cold")
+	_check(_start("virendra_day8").text.contains("No tea today"), "at 4 Virendra greets Rith without tea on day 8")
+	GameState.apply("virendra_suspicion = 3")
+	_check(_start("virendra_day8").text.contains("Tea?"), "below 4 Virendra offers tea")
+	district.queue_free()
+	await _frames(1)
+
+
+func _thing(district: Node, who: String) -> Node:
+	for child in district.get_children():
+		if child.get("display_name") == who:
+			return child
+	return null
 
 
 ## Press through dialogue (including what follows on its own); pick `pick` at the first choice.

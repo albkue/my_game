@@ -1,8 +1,22 @@
 {
+  "entries": [
+    {
+      "if": "virendra_suspicion >= 4",
+      "node": "start_cold"
+    },
+    {
+      "node": "start"
+    }
+  ],
   "nodes": {
     "start": {
       "speaker": "Lord Virendra",
       "text": "Rith. Sit. Tea? No? Sit anyway.",
+      "next": "a2"
+    },
+    "start_cold": {
+      "speaker": "Lord Virendra",
+      "text": "Rith. Sit. No tea today. I am told you ask a great many questions.",
       "next": "a2"
     },
     "a2": {

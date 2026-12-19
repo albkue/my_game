@@ -8,6 +8,7 @@
       "dialogue": "transfer",
       "if": "virendra_suspicion >= 5",
       "wait": true,
+      "next_dawn": true,
       "ends_act": true
     },
     {
@@ -49,10 +50,12 @@
     },
     {
       "id": "room_search",
-      "day": 9,
+      "day": 1,
       "phase": "Morning",
       "dialogue": "room_search_day9",
-      "if": "virendra_suspicion >= 3"
+      "if": "virendra_suspicion >= 3",
+      "wait": true,
+      "next_dawn": true
     },
     {
       "id": "old_channels",

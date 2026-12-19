@@ -388,6 +388,7 @@ func _spawn_people() -> void:
 		var act: String = spec.get("action", "")
 		thing.setup(spec["name"], spec.get("dialogue", ""), spec["kind"] == "person", act)
 		thing.point = spec.get("point", "")
+		thing.show_if = spec.get("show_if", "")
 		thing.badge = spec.get("badge", {})
 		thing.position = tile_center(Vector2i(spec["tile"][0], spec["tile"][1]))
 		if spec.has("to"):
@@ -397,6 +398,19 @@ func _spawn_people() -> void:
 		add_child(thing)
 		if thing.action == "measure":
 			posts[thing.point] = thing
+	GameState.flag_changed.connect(_on_flag_changed)
+	_update_conditional_people()
+
+
+## People and objects with a "show_if" condition appear and disappear with the story state.
+func _update_conditional_people() -> void:
+	for child in get_children():
+		if child is Interactable and child.show_if != "":
+			child.set_enabled(GameState.check(child.show_if))
+
+
+func _on_flag_changed(_flag_name: String, _value: Variant) -> void:
+	_update_conditional_people()
 
 
 func _spawn_watchmen() -> void:
