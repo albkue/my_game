@@ -1,0 +1,26 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 3 midday. Gives K6 on Kosal's thought. The bird token on the guard's belt is a3_bird_belt.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Drums. The Cham embassy passes along the road below the embankment. The workers stop to watch.",
+      "next": "m1"
+    },
+    "m1": {
+      "speaker": "Mok",
+      "text": "Peace, they say. Look at all those spears for peace.",
+      "next": "st"
+    },
+    "st": {
+      "speaker": "",
+      "text": "One Cham guard leaves the procession and walks slowly along the foot of the embankment, lips moving, counting steps. He stops at exactly the section Thon told Kosal to decorate. He looks up at the stone for a long moment, then rejoins the procession.",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "He counted. He counted to this stone.",
+      "inner": true,
+      "card": "k6_strangers_pace"
+    }
+  }
+}

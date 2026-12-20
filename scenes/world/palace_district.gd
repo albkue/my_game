@@ -31,21 +31,13 @@ const YARD := Color(0.42, 0.33, 0.25)
 const WALL := Color(0.52, 0.45, 0.36)
 const HALL_WALL := Color(0.46, 0.36, 0.26)
 const SANDSTONE := Color(0.70, 0.60, 0.45)
-const DOOR_WOOD := Color(0.24, 0.15, 0.08)
-const GATE_FRAME := Color(0.62, 0.44, 0.24)
-const HUD_MARGIN := 70.0  # pixels at the top and bottom of the screen that place names keep clear
 const LAMP_PLACES: Array[Vector2] = [  # (x, y) of the lamp posts that burn from evening
 	Vector2(12.5, 34.5), Vector2(14.5, 24.5), Vector2(38.5, 20.5), Vector2(48.5, 24.5), Vector2(66.5, 33.5),
 	Vector2(56.5, 18.5), Vector2(53.5, 12.5), Vector2(64.5, 12.5), Vector2(45.5, 39.5), Vector2(60.5, 44.5),
 ]
 
-var zones := {}  # zone id -> {"pos": Vector3, "radius": float}
-var sealed := {}  # door id -> {"tile": Vector2i, "open_if": String, "body": StaticBody3D, "leaf": MeshInstance3D}
 var pond_water: ShaderMaterial
-var triggers: Array = []  # zone triggers from the people file: {"id", "zone", "if", "dialogue", "set"}
-var _busy := false  # a trigger, a sighting or a scene is running
 var _lamps: Array[OmniLight3D] = []
-var _place_labels: Array[Label3D] = []
 
 
 func _ready() -> void:
@@ -56,13 +48,7 @@ func _ready() -> void:
 	sight_blockers = "#WZKBdkjX"  # walls and halls; pillars and water do not hide anyone
 	make_runner()
 	load_map(MAP_PATH)
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(people_path))
-	for id: String in data["zones"]:
-		var zone: Dictionary = data["zones"][id]
-		zones[id] = {"pos": Vector3(zone["pos"][0], 0, zone["pos"][1]), "radius": float(zone["radius"])}
-	triggers = data.get("triggers", [])
-	for door: Dictionary in data["sealed"]:
-		sealed[door["id"]] = {"tile": Vector2i(door["tile"][0], door["tile"][1]), "open_if": door["open_if"]}
+	load_site_data(JSON.parse_string(FileAccess.get_file_as_string(people_path)))
 
 	pond_water = ShaderMaterial.new()
 	pond_water.shader = WATER_SHADER
@@ -164,113 +150,6 @@ func _build_run(ch: String, rect: Rect2, earth: Material, stone: Material, floor
 		"X":
 			for i in run:
 				_add_sealed_door(Vector2i(int(rect.position.x) + i, int(rect.position.y)))
-
-
-## A sealed door's collider (its look is built per gate by `_add_gates`).
-func _add_sealed_door(tile: Vector2i) -> void:
-	for id: String in sealed:
-		if sealed[id]["tile"] == tile:
-			sealed[id]["body"] = _add_collider(Rect2(tile.x, tile.y, 1, 1), HEIGHT["X"])
-			return
-	push_error("Map has an X at %s that data/maps/palace_district_people.json does not list as sealed" % tile)
-
-
-## One gate of timber for each run of sealed tiles: a plank leaf, two posts and a lintel, set in its wall.
-## Every door of a run shares the gate, so it shows and hides as one.
-func _add_gates() -> void:
-	var done := {}
-	for id: String in sealed:
-		if done.has(id):
-			continue
-		var tile: Vector2i = sealed[id]["tile"]
-		var along_x := _wall_at(tile + Vector2i(-1, 0)) and _wall_at(tile + Vector2i(1, 0))  # the wall runs east-west
-		var step := Vector2i(1, 0) if along_x else Vector2i(0, 1)
-		var ids: Array[String] = []
-		for other: String in sealed:
-			var offset: Vector2i = sealed[other]["tile"] - tile
-			if (along_x and offset.y == 0) or (not along_x and offset.x == 0):
-				ids.append(other)
-		# The run that contains this tile: walk out along the wall while the next tile is also a sealed door.
-		var first := tile
-		while sealed.values().any(func(d: Dictionary) -> bool: return d["tile"] == first - step):
-			first -= step
-		var length := 1
-		while sealed.values().any(func(d: Dictionary) -> bool: return d["tile"] == first + step * length):
-			length += 1
-		var centre := Vector3(first.x + 0.5, 0, first.y + 0.5) + Vector3(step.x, 0, step.y) * (length - 1) * 0.5
-		var gate := _build_gate(centre, float(length), along_x)
-		for other: String in ids:
-			var offset: Vector2i = sealed[other]["tile"] - first
-			if offset.x * step.x + offset.y * step.y in range(length):
-				sealed[other]["leaf"] = gate
-				done[other] = true
-
-
-func _wall_at(tile: Vector2i) -> bool:
-	return tile.y >= 0 and tile.y < map_rows.size() and tile.x >= 0 and tile.x < map_rows[tile.y].length() and "#WXZKBd".contains(map_rows[tile.y][tile.x])
-
-
-func _build_gate(centre: Vector3, length: float, along_x: bool) -> Node3D:
-	var root := Node3D.new()
-	root.position = centre
-	root.rotation.y = 0.0 if along_x else PI / 2.0
-	add_child(root)
-	var wood := _material(DOOR_WOOD)
-	var frame := _material(GATE_FRAME)
-	var leaf := MeshInstance3D.new()
-	leaf.mesh = _box(Vector3(length - 0.1, 1.6, 0.28))
-	leaf.material_override = wood
-	leaf.position.y = 0.8
-	root.add_child(leaf)
-	for i in int(length) - 1:  # a seam between the leaves of a wide gate
-		var seam := MeshInstance3D.new()
-		seam.mesh = _box(Vector3(0.06, 1.6, 0.32))
-		seam.material_override = frame
-		seam.position = Vector3(-length / 2.0 + 1.0 + i, 0.8, 0)
-		root.add_child(seam)
-	for side in [-1.0, 1.0]:
-		var post := MeshInstance3D.new()
-		post.mesh = _box(Vector3(0.34, 2.0, 0.6))
-		post.material_override = frame
-		post.position = Vector3(side * (length / 2.0 - 0.05), 1.0, 0)
-		root.add_child(post)
-	var lintel := MeshInstance3D.new()
-	lintel.mesh = _box(Vector3(length + 0.3, 0.25, 0.7))
-	lintel.material_override = frame
-	lintel.position.y = 1.95
-	root.add_child(lintel)
-	return root
-
-
-## Opens or closes each servants' door by its condition (data: "sealed").
-func _update_sealed() -> void:
-	for id: String in sealed:
-		var door: Dictionary = sealed[id]
-		var open: bool = GameState.check(door["open_if"])
-		door["open"] = open
-		for shape in door["body"].get_children():
-			if shape is CollisionShape3D:
-				shape.set_deferred("disabled", open)
-		door["leaf"].visible = not open
-
-
-func door_open(id: String) -> bool:
-	return bool(sealed[id].get("open", false))
-
-
-func _on_flag_changed(_a: Variant = null, _b: Variant = null) -> void:
-	super(_a, _b)
-	if not sealed.is_empty() and sealed.values().all(func(d: Dictionary) -> bool: return d.has("body")):
-		_update_sealed()
-
-
-## An open servants' door no longer hides anyone.
-func _blocks_sight(point: Vector3) -> bool:
-	var tile := Vector2i(floori(point.x), floori(point.z))
-	for id: String in sealed:
-		if sealed[id]["tile"] == tile and bool(sealed[id].get("open", false)):
-			return false
-	return super(point)
 
 
 ## "court", "temple" or "servant": the manner the ground asks of Bopha ("" for walls and water).
@@ -395,13 +274,6 @@ func _guest_house_seen() -> void:
 	await _teleport_to(zones["kitchen_door"]["pos"] + Vector3(0.5, 0, 0))
 
 
-func _teleport_to(at: Vector3) -> void:
-	await hud.fade_out()
-	player.position = at
-	player.snap_camera()
-	await hud.fade_in()
-
-
 ## Scenes that events ask for (data/events: "scene"; the checker lists the ids).
 func run_scene(id: String) -> void:
 	match id:
@@ -449,23 +321,7 @@ func _process(_delta: float) -> void:
 	if int(GameState.get_flag("watched")) >= 5 and player.position.x > 28.5:
 		_confine()  # Virendra's men turn her back at the gate: she belongs to the temple side now
 		return
-	for trigger: Dictionary in triggers:
-		var zone: Dictionary = zones[trigger["zone"]]
-		var flat := Vector2(player.position.x - zone["pos"].x, player.position.z - zone["pos"].z)
-		if flat.length() <= float(zone["radius"]) and (not trigger.has("if") or GameState.check(trigger["if"])):
-			_fire_trigger(trigger)
-			return
-
-
-## A place name is hidden while it would sit in the HUD's lines at the top or bottom of the screen.
-func _keep_labels_off_the_hud() -> void:
-	var camera := get_viewport().get_camera_3d()
-	if camera == null:
-		return
-	var height := get_viewport().get_visible_rect().size.y
-	for label in _place_labels:
-		var at := camera.unproject_position(label.global_position)
-		label.visible = at.y > HUD_MARGIN and at.y < height - HUD_MARGIN
+	_run_triggers()
 
 
 func _confine() -> void:
@@ -475,17 +331,6 @@ func _confine() -> void:
 	await _teleport_to(zones["temple_east_gate"]["pos"] + Vector3(-1.0, 0, 0))
 	_busy = false
 	player.frozen = false
-
-
-func _fire_trigger(trigger: Dictionary) -> void:
-	_busy = true
-	player.frozen = true
-	if trigger.has("dialogue"):
-		await dialogue_box.play(trigger["dialogue"])
-	for action: String in trigger.get("set", []):
-		GameState.apply(action)
-	_busy = false
-	await runner.run_story()
 
 
 ## The garden section lasts one night: left unfinished, it is missed.
@@ -501,16 +346,6 @@ func _update_watchmen() -> void:
 	for watchman in watchmen:
 		var by_day: bool = watchman.get_meta("kind", "night") == "day"
 		watchman.visible = (not night if by_day else night) and not GameState.is_act_over()
-
-
-func zone_of(id: String) -> Vector3:
-	return zones[id]["pos"]
-
-
-func _box(size: Vector3) -> BoxMesh:
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	return mesh
 
 
 ## The royal hall's roof and the lamp posts; the other halls stay open to the camera.

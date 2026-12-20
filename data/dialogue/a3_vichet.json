@@ -1,0 +1,62 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 6 midday, Thon's house. K4 is given only if not yet held: a branch on card.k4_thon_debts_paid == false reaches the node that carries the card (its one stage line is built from the script's opening stage direction: new cloth, the healer's jar).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Kosal brings food to Thon's house. Vichet, nine, thin but sitting up, smiles when he sees him. New cloth on the walls. A healer's jar by the mat.",
+      "next": "v1"
+    },
+    "v1": {
+      "speaker": "Vichet",
+      "text": "Kosal! Did you bring the god's nose?",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "The god's nose stays on the god. I brought rice cakes.",
+      "next": "v2"
+    },
+    "v2": {
+      "speaker": "Vichet",
+      "text": "The healer comes every day now. Father says we can pay her. Father says we can pay everyone now.",
+      "branch": [
+        {
+          "if": "card.k4_thon_debts_paid == false",
+          "next": "card"
+        }
+      ],
+      "next": "tile"
+    },
+    "card": {
+      "speaker": "",
+      "text": "Kosal looks at the new cloth and the healer's jar by the mat.",
+      "card": "k4_thon_debts_paid",
+      "next": "tile"
+    },
+    "tile": {
+      "speaker": "",
+      "text": "Vichet pulls out a roof tile with scratched figures: a small man with a chisel beside a big stone.",
+      "next": "v3"
+    },
+    "v3": {
+      "speaker": "Vichet",
+      "text": "That's you. Carving for the king.",
+      "next": "k2"
+    },
+    "k2": {
+      "speaker": "Kosal",
+      "text": "It's very good.",
+      "next": "v4"
+    },
+    "v4": {
+      "speaker": "Vichet",
+      "text": "When I'm better, I'm going to be a carver too. Like you. Like Father.",
+      "next": "k3"
+    },
+    "k3": {
+      "speaker": "Kosal",
+      "text": "Like Father.",
+      "inner": true
+    }
+  }
+}

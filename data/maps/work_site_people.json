@@ -1,0 +1,462 @@
+{
+  "_note": "Work site (Act 3: Kosal). The scaffold, the stones to tap (point = the kind: solid, hollow; the joint is looked at), the side-quest people, the people who show the wall watch, and the zone triggers of two scenes. 'sealed': the way onto the embankment shuts when Kosal is dismissed (wall_watch 5). Work that costs a phase is offered by day only (decision O1).",
+  "people": [
+    {
+      "name": "Board",
+      "tile": [
+        8,
+        33
+      ],
+      "kind": "object",
+      "action": "board"
+    },
+    {
+      "name": "Kosal's mat",
+      "tile": [
+        11,
+        34
+      ],
+      "kind": "object",
+      "dialogue": "a3_mat",
+      "badge": {
+        "kind": "sleep"
+      }
+    },
+    {
+      "name": "Scaffold",
+      "tile": [
+        18,
+        4
+      ],
+      "kind": "object",
+      "action": "carve",
+      "badge": {
+        "kind": "phase"
+      }
+    },
+    {
+      "name": "Hidden corner",
+      "tile": [
+        32,
+        4
+      ],
+      "kind": "object",
+      "dialogue": "a3_sq_signature",
+      "show_if": "signature_choice == none and phase != Evening and phase != Night",
+      "badge": {
+        "kind": "phase"
+      }
+    },
+    {
+      "name": "Sample stone",
+      "tile": [
+        16,
+        17
+      ],
+      "kind": "object",
+      "action": "tap",
+      "point": "sample"
+    },
+    {
+      "name": "Tally board",
+      "tile": [
+        40,
+        13
+      ],
+      "kind": "object",
+      "dialogue": "a3_sq_tally",
+      "show_if": "day >= 3 and tally_done == false and phase != Evening and phase != Night",
+      "badge": {
+        "kind": "phase"
+      }
+    },
+    {
+      "name": "Poorer stone",
+      "tile": [
+        61,
+        19
+      ],
+      "kind": "object",
+      "action": "tap",
+      "point": "poor"
+    },
+    {
+      "name": "Boatman",
+      "tile": [
+        50,
+        19
+      ],
+      "kind": "person",
+      "dialogue": "a3_sq_mountain",
+      "show_if": "day >= 2 and day <= 5 and mountain_done == false and phase != Evening and phase != Night",
+      "badge": {
+        "kind": "phase"
+      }
+    },
+    {
+      "name": "Joint",
+      "tile": [
+        64,
+        33
+      ],
+      "kind": "object",
+      "action": "look",
+      "point": "joint"
+    },
+    {
+      "name": "Fallen stone",
+      "tile": [
+        56,
+        33
+      ],
+      "kind": "object",
+      "dialogue": "a3_fallen_stone",
+      "show_if": "day >= 4"
+    },
+    {
+      "name": "Cham guard",
+      "tile": [
+        60,
+        28
+      ],
+      "kind": "person",
+      "dialogue": "a3_bird_belt",
+      "show_if": "day == 3 and phase == Midday"
+    },
+    {
+      "name": "Mok's wife",
+      "tile": [
+        7,
+        31
+      ],
+      "kind": "person",
+      "dialogue": "a3_sq_mok_family",
+      "show_if": "day >= 4 and mok_family_done == false and phase != Evening and phase != Night",
+      "badge": {
+        "kind": "phase"
+      }
+    },
+    {
+      "name": "Healer",
+      "tile": [
+        25,
+        39
+      ],
+      "kind": "person",
+      "dialogue": "a3_sq_vichet_medicine",
+      "show_if": "day >= 2 and vichet_medicine_done == false and phase != Evening and phase != Night",
+      "badge": {
+        "kind": "phase"
+      }
+    },
+    {
+      "name": "Herbs",
+      "tile": [
+        40,
+        43
+      ],
+      "kind": "object",
+      "dialogue": "a3_sq_herb",
+      "show_if": "day >= 2 and herb_found == false and phase != Evening and phase != Night",
+      "badge": {
+        "kind": "phase"
+      }
+    },
+    {
+      "name": "Royal clerk",
+      "tile": [
+        47,
+        31
+      ],
+      "kind": "person",
+      "dialogue": "a3_watcher_clerk",
+      "show_if": "wall_watch >= 2"
+    },
+    {
+      "name": "Steward Heng",
+      "tile": [
+        56,
+        31
+      ],
+      "kind": "person",
+      "dialogue": "a3_watcher_heng",
+      "show_if": "wall_watch >= 3"
+    },
+    {
+      "name": "Virendra's man",
+      "tile": [
+        43,
+        32
+      ],
+      "kind": "person",
+      "dialogue": "a3_watcher_men",
+      "show_if": "wall_watch >= 4"
+    },
+    {
+      "name": "Virendra's man",
+      "tile": [
+        43,
+        33
+      ],
+      "kind": "person",
+      "dialogue": "a3_watcher_men",
+      "show_if": "wall_watch >= 4"
+    },
+    {
+      "name": "Facing stone",
+      "tile": [
+        48,
+        33
+      ],
+      "kind": "object",
+      "action": "tap",
+      "point": "solid"
+    },
+    {
+      "name": "Facing stone",
+      "tile": [
+        50,
+        33
+      ],
+      "kind": "object",
+      "action": "tap",
+      "point": "solid"
+    },
+    {
+      "name": "Facing stone",
+      "tile": [
+        54,
+        33
+      ],
+      "kind": "object",
+      "action": "tap",
+      "point": "solid"
+    },
+    {
+      "name": "Facing stone",
+      "tile": [
+        58,
+        33
+      ],
+      "kind": "object",
+      "action": "tap",
+      "point": "hollow"
+    },
+    {
+      "name": "Facing stone",
+      "tile": [
+        62,
+        33
+      ],
+      "kind": "object",
+      "action": "tap",
+      "point": "hollow"
+    },
+    {
+      "name": "Facing stone",
+      "tile": [
+        66,
+        33
+      ],
+      "kind": "object",
+      "action": "tap",
+      "point": "hollow"
+    },
+    {
+      "name": "Facing stone",
+      "tile": [
+        70,
+        33
+      ],
+      "kind": "object",
+      "action": "tap",
+      "point": "solid"
+    },
+    {
+      "name": "Facing stone",
+      "tile": [
+        72,
+        33
+      ],
+      "kind": "object",
+      "action": "tap",
+      "point": "solid"
+    }
+  ],
+  "sealed": [
+    {
+      "id": "embankment_gate_0",
+      "tile": [
+        45,
+        31
+      ],
+      "open_if": "wall_watch <= 4"
+    },
+    {
+      "id": "embankment_gate_1",
+      "tile": [
+        45,
+        32
+      ],
+      "open_if": "wall_watch <= 4"
+    },
+    {
+      "id": "embankment_gate_2",
+      "tile": [
+        45,
+        33
+      ],
+      "open_if": "wall_watch <= 4"
+    }
+  ],
+  "zones": {
+    "camp": {
+      "pos": [
+        12.5,
+        33.5
+      ],
+      "radius": 7
+    },
+    "mat": {
+      "pos": [
+        11.5,
+        34.5
+      ],
+      "radius": 1.5
+    },
+    "fire": {
+      "pos": [
+        13.5,
+        33.5
+      ],
+      "radius": 2
+    },
+    "thon_house": {
+      "pos": [
+        29.5,
+        34.5
+      ],
+      "radius": 2.5
+    },
+    "healer": {
+      "pos": [
+        25.5,
+        39.5
+      ],
+      "radius": 2.5
+    },
+    "garden": {
+      "pos": [
+        40.5,
+        43.5
+      ],
+      "radius": 5
+    },
+    "gallery": {
+      "pos": [
+        18.5,
+        5.5
+      ],
+      "radius": 10
+    },
+    "scaffold": {
+      "pos": [
+        18.5,
+        4.5
+      ],
+      "radius": 2
+    },
+    "workshop_yard": {
+      "pos": [
+        16.5,
+        18.5
+      ],
+      "radius": 8
+    },
+    "sample_stone": {
+      "pos": [
+        16.5,
+        17.5
+      ],
+      "radius": 1.5
+    },
+    "office": {
+      "pos": [
+        40.5,
+        13.5
+      ],
+      "radius": 2.5
+    },
+    "stone_landing": {
+      "pos": [
+        54.5,
+        19.5
+      ],
+      "radius": 5
+    },
+    "embankment_west": {
+      "pos": [
+        47.5,
+        32.5
+      ],
+      "radius": 2
+    },
+    "weak_section": {
+      "pos": [
+        62.5,
+        32.5
+      ],
+      "radius": 5
+    },
+    "thon_band": {
+      "pos": [
+        60.5,
+        33.5
+      ],
+      "radius": 2
+    },
+    "heng_meeting": {
+      "pos": [
+        61.5,
+        33.5
+      ],
+      "radius": 3
+    },
+    "river_gate": {
+      "pos": [
+        75.5,
+        32.5
+      ],
+      "radius": 2.5
+    },
+    "road": {
+      "pos": [
+        60.5,
+        28.5
+      ],
+      "radius": 12
+    },
+    "guard_post": {
+      "pos": [
+        75.5,
+        27.5
+      ],
+      "radius": 2.5
+    }
+  },
+  "hazards": [],
+  "triggers": [
+    {
+      "id": "embankment_choice",
+      "zone": "thon_band",
+      "if": "day == 2 and thon_asked == false and card.k1_thin_stones == true",
+      "dialogue": "a3_embankment_choice"
+    },
+    {
+      "id": "heng_night",
+      "zone": "heng_meeting",
+      "if": "day == 5 and phase == Night and card.k5_heng_pays_thon == false",
+      "dialogue": "a3_heng_night"
+    }
+  ]
+}

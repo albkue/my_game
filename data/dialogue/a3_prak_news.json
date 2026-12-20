@@ -1,0 +1,36 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 5 afternoon. If prak_favour < 0 (Kosal stood with the workers, or asked the overseer for compensation), Prak adds the script's warning lines; otherwise Kosal's thought follows at once. Done as a branch so the shared lines are not repeated.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "The gallery. Prak comes to Kosal's scaffold.",
+      "next": "p1"
+    },
+    "p1": {
+      "speaker": "Prak",
+      "text": "Your section. The king's officials looked at it this morning. It will be shown to the king. If it is finished.",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "Mine? My section?",
+      "branch": [
+        {
+          "if": "prak_favour < 0",
+          "next": "p2"
+        }
+      ],
+      "next": "k2"
+    },
+    "p2": {
+      "speaker": "Prak",
+      "text": "Your work is good. Your mouth is not. The court likes victories, boy. Carve victories, and finish on time, and I will forget what you said at the river.",
+      "next": "k2"
+    },
+    "k2": {
+      "speaker": "Kosal",
+      "text": "Since I was six years old I have carved gods into river mud. Now the king.",
+      "inner": true
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 4, inspecting the fallen stone. Gives K3. The script's stage direction is shown as one line.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "It did not slip. It was cut so thin behind that its own weight broke it loose.",
+      "card": "k3_mok_stone_cut"
+    }
+  }
+}

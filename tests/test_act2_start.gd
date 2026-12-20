@@ -75,12 +75,24 @@ func _test_end_screen_button() -> void:
 	_check(GameState.hero_name() == "Bopha", "and the hero is Bopha")
 	district.queue_free()
 	await get_tree().process_frame
-	# Act 2's own end screen has no next act: no Continue button.
+	# Act 2's end screen offers Act 3 (Kosal) and carries what Act 2 left: here Virendra's suspicion from Act 1.
+	GameState.reset()
+	GameState.start_act(1)
+	GameState.apply("virendra_suspicion = 4")
+	GameState.start_act(2)
+	StoryDirector.skip_all()
 	GameState.end_act_now()
 	var palace: Node3D = load("res://scenes/world/palace_district.tscn").instantiate()
 	add_child(palace)
 	await get_tree().process_frame
-	_check(not palace.hud.continue_button.visible, "Act 2's end screen has no Continue button (Act 3 is not built)")
+	_check(palace.hud.continue_button.visible and palace.hud.continue_button.text.contains("Act 3") and palace.hud.continue_button.text.contains("The Crack"), "Act 2's end screen offers to continue into Act 3")
+	_check(not palace.hud._end_label.text.contains("not built yet"), "and no longer says Act 3 is not built")
+	_next = -1
+	palace.runner.act_finished.connect(_on_act_finished)
+	palace.hud.continue_button.pressed.emit()
+	await get_tree().process_frame
+	_check(_next == 3 and GameState.act == 3 and GameState.day == 1 and GameState.hero_name() == "Kosal", "the button begins Act 3 with Kosal")
+	_check(GameState.get_flag("wall_watch") == 1, "Act 1's suspicion of 4 carries through Act 2 into a wall watch of 1")
 	palace.queue_free()
 	await get_tree().process_frame
 

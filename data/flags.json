@@ -568,6 +568,88 @@
       "type": "bool",
       "default": false,
       "set_in": "act2"
+    },
+    "relief_phases": {
+      "type": "int",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "set_in": "act3"
+    },
+    "prak_favour": {
+      "type": "int",
+      "min": -2,
+      "max": 1,
+      "default": 0,
+      "set_in": "act3"
+    },
+    "tapped_sample": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act3"
+    },
+    "looked_joint": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act3"
+    },
+    "thon_asked": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act3"
+    },
+    "tally_done": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act3"
+    },
+    "vichet_medicine_done": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act3"
+    },
+    "mok_family_done": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act3"
+    },
+    "mountain_done": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act3"
+    },
+    "khim_believes": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act3"
+    },
+    "signature_choice": {
+      "type": "enum",
+      "values": [
+        "none",
+        "own",
+        "names",
+        "nothing"
+      ],
+      "default": "none",
+      "set_in": "act3"
+    },
+    "wall_option": {
+      "type": "enum",
+      "values": [
+        "none",
+        "obey",
+        "expose",
+        "strengthen",
+        "both"
+      ],
+      "default": "none",
+      "set_in": "act3"
+    },
+    "herb_found": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act3"
     }
   },
   "retired": [

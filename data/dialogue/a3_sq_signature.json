@@ -1,0 +1,55 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Side quest 'The Signature Stone'. The three choices and replies are the script's. The opening stage line is DRAFT 2026-12-20 (from 'Act 3 - The Crack.md': 'Carvers sometimes left small personal marks'). Mok's three names are a stage line. Each choice sets signature_choice and uses one phase; the workers' names give workers_trust +1.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "A hidden corner of the gallery. Room for one small mark.",
+      "choices": [
+        {
+          "text": "His own name.",
+          "set": [
+            "signature_choice = own"
+          ],
+          "time": 1,
+          "next": "own"
+        },
+        {
+          "text": "The names of the workers who died building the temple.",
+          "set": [
+            "signature_choice = names",
+            "workers_trust += 1"
+          ],
+          "time": 1,
+          "next": "names1"
+        },
+        {
+          "text": "Nothing.",
+          "set": [
+            "signature_choice = nothing"
+          ],
+          "time": 1,
+          "next": "none"
+        }
+      ]
+    },
+    "own": {
+      "speaker": "Kosal",
+      "text": "Someone will find it in a hundred years and wonder who I was.",
+      "inner": true
+    },
+    "names1": {
+      "speaker": "",
+      "text": "Mok gives him three names.",
+      "next": "names2"
+    },
+    "names2": {
+      "speaker": "Mok",
+      "text": "Nobody's ever written their names on anything. Not even their graves."
+    },
+    "none": {
+      "speaker": "Kosal",
+      "text": "The stone knows. That's enough.",
+      "inner": true
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. DRAFT 2026-12-20: 'The Tally Stick' has no script. Drafted from the brief's sentence: 'The overseer's tally of work days is short; Kosal recounts with the workers and shows the gap, or lets it go.' (the quest is listed in 'Stone Reading and Carving.md' section 1). Showing the gap: workers_trust +1, tally_done, one phase. Letting it go ends the dialogue with no effect.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "On Prak's tally stick, the notches for the crew's work days are fewer than the days they worked.",
+      "choices": [
+        {
+          "text": "Recount the days with the workers and show Prak the gap.",
+          "set": [
+            "workers_trust += 1",
+            "tally_done = true"
+          ],
+          "time": 1,
+          "next": "count"
+        },
+        {
+          "text": "Let it go."
+        }
+      ]
+    },
+    "count": {
+      "speaker": "",
+      "text": "Kosal and the workers count the days together. The gap is plain."
+    }
+  }
+}

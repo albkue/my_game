@@ -1,0 +1,19 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Side quest 'Stone from the Mountain'. The boatman's line is the script's. The stage line is DRAFT 2026-12-20, from 'Act 3 - The Crack.md': 'A barge of new stone is stuck at the canal landing. Helping the boatmen unload saves the overseer time (Prak's favour +1)'. Sets mountain_done, prak_favour += 1, one phase. The soft pile itself is a3_tap_poor.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "A barge of new stone is stuck at the canal landing. Kosal helps the boatmen unload.",
+      "set": [
+        "prak_favour += 1",
+        "mountain_done = true"
+      ],
+      "time": 1,
+      "next": "b1"
+    },
+    "b1": {
+      "speaker": "Boatman",
+      "text": "Stone from the Kulen quarries, three days by canal. But this load for the riverbank? Cheap stuff. Soft. Someone's saving money. Or wasting it."
+    }
+  }
+}

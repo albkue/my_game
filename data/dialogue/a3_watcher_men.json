@@ -1,0 +1,10 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. DRAFT 2026-12-20: no script. One thought from 'Stone Reading and Carving.md' section 4: 'two of Virendra's men at the stairs at 5' (used at wall_watch 4 and 5).",
+  "nodes": {
+    "start": {
+      "speaker": "Kosal",
+      "text": "Two men in Virendra's colours at the stairs. They are not here to carve.",
+      "inner": true
+    }
+  }
+}

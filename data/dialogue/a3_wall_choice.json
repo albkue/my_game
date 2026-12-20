@@ -1,0 +1,89 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 8 evening, the choice. Four options split over two nodes (a 'More...' choice on the first, 'Back' on the second); the second node repeats Kosal's line as its prompt. Conditions as in the brief: Obey wall_watch < 5; Expose none; Strengthen workers_trust >= 2 or thon_state == redeemed; Both khim_believes == true and thon_state == redeemed and workers_trust >= 2. Each choice sets wall_option and ends the dialogue; the code picks the scene. If K1 was never found the file starts at 'missed' (the script's missed lines; sets wall_option = obey and wall_state = weak).",
+  "entries": [
+    {
+      "if": "card.k1_thin_stones == false",
+      "node": "missed"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "missed": {
+      "speaker": "Kosal",
+      "text": "Something's wrong with this job. I don't know what.",
+      "inner": true,
+      "next": "missed2"
+    },
+    "missed2": {
+      "speaker": "",
+      "text": "He finishes the band.",
+      "next": "missed3"
+    },
+    "missed3": {
+      "speaker": "Kosal",
+      "text": "It's pretty, at least.",
+      "inner": true,
+      "set": [
+        "wall_option = obey",
+        "wall_state = weak"
+      ]
+    },
+    "start": {
+      "speaker": "",
+      "text": "The embankment at dusk. The decorative band is half carved. The new moon will rise in a few hours.",
+      "next": "lie"
+    },
+    "lie": {
+      "speaker": "Kosal",
+      "text": "Lotus and waves over a hollow wall. The prettiest lie I'll ever carve.",
+      "inner": true,
+      "choices": [
+        {
+          "text": "Obey",
+          "if": "wall_watch < 5",
+          "set": [
+            "wall_option = obey"
+          ]
+        },
+        {
+          "text": "Expose Thon (go to Captain Khim)",
+          "set": [
+            "wall_option = expose"
+          ]
+        },
+        {
+          "text": "More...",
+          "if": "workers_trust >= 2 or thon_state == redeemed",
+          "next": "more"
+        }
+      ]
+    },
+    "more": {
+      "speaker": "Kosal",
+      "text": "Lotus and waves over a hollow wall. The prettiest lie I'll ever carve.",
+      "inner": true,
+      "choices": [
+        {
+          "text": "Strengthen in secret",
+          "if": "workers_trust >= 2 or thon_state == redeemed",
+          "set": [
+            "wall_option = strengthen"
+          ]
+        },
+        {
+          "text": "Expose and strengthen",
+          "if": "khim_believes == true and thon_state == redeemed and workers_trust >= 2",
+          "set": [
+            "wall_option = both"
+          ]
+        },
+        {
+          "text": "Back",
+          "next": "lie"
+        }
+      ]
+    }
+  }
+}

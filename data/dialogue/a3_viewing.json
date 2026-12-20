@@ -1,0 +1,95 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 8 morning, the king's viewing. Entries in the brief's order: relief not finished -> grey cloth; prak_favour < 0 and carving_theme > -2 -> grey cloth (same node, O3); then the shared opening, which branches to People when carving_theme >= 2, otherwise Glory (a mixed relief reads as Glory to the court, O3). The Glory line sets kosal_famous; the People line sets workers_trust += 1.",
+  "entries": [
+    {
+      "if": "relief_phases < 6",
+      "node": "cloth"
+    },
+    {
+      "if": "prak_favour < 0 and carving_theme > -2",
+      "node": "cloth"
+    },
+    {
+      "node": "intro"
+    }
+  ],
+  "nodes": {
+    "cloth": {
+      "speaker": "",
+      "text": "Kosal's section is covered with a cloth. The procession passes without stopping.",
+      "next": "cloth2"
+    },
+    "cloth2": {
+      "speaker": "Kosal",
+      "text": "A grey cloth. That's what the king saw of me.",
+      "inner": true
+    },
+    "intro": {
+      "speaker": "",
+      "text": "The gallery. Carvers stand beside their work. Drums far away. The royal procession passes: parasols, guards, officials. The king is seen only at a distance, under a white parasol. A royal official stops at Kosal's section.",
+      "branch": [
+        {
+          "if": "carving_theme >= 2",
+          "next": "p1"
+        }
+      ],
+      "next": "g1"
+    },
+    "g1": {
+      "speaker": "Official",
+      "text": "The king's army. Magnificent. Whose hand?",
+      "next": "g2"
+    },
+    "g2": {
+      "speaker": "Prak",
+      "text": "The apprentice Kosal, my lord.",
+      "next": "g3"
+    },
+    "g3": {
+      "speaker": "Official",
+      "text": "The king is pleased. Remember the name.",
+      "set": [
+        "kosal_famous = true"
+      ],
+      "next": "g4"
+    },
+    "g4": {
+      "speaker": "Kosal",
+      "text": "They said my name. In front of the king. I always thought it would feel bigger.",
+      "inner": true
+    },
+    "p1": {
+      "speaker": "Official",
+      "text": "Porters? Boatmen? Where is the king?",
+      "next": "p2"
+    },
+    "p2": {
+      "speaker": "Prak",
+      "text": "In the centre, my lord. Small.",
+      "next": "p3"
+    },
+    "p3": {
+      "speaker": "",
+      "text": "The procession moves on. One old priest stays behind and looks for a long time at the porters at the edge of the panel.",
+      "next": "p4"
+    },
+    "p4": {
+      "speaker": "Priest",
+      "text": "You carved the ones who carry. Hm.",
+      "next": "p5"
+    },
+    "p5": {
+      "speaker": "",
+      "text": "He walks on.",
+      "set": [
+        "workers_trust += 1"
+      ],
+      "next": "p6"
+    },
+    "p6": {
+      "speaker": "Kosal",
+      "text": "He saw them. One old man saw them. Maybe that's enough.",
+      "inner": true
+    }
+  }
+}

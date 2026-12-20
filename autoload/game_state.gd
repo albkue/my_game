@@ -173,7 +173,7 @@ func _time_moved() -> void:
 ## joined with " and " (all must hold) or " or " (one is enough; "or" binds weaker than "and"):
 ## "knows_old_channels == false and trust_crew >= 3", "trust_crew >= 2 or ta_som_bond >= 2".
 ## Besides flags it can read "day" (a number), "phase" (Morning ... Night), "card.<id>" (true/false)
-## "water.<point>" (the water level at town, field or moat) and "water.gap_days" (days Rith measured less
+## "clues" (the clue cards held in this act), "water.<point>" (the water level at town, field or moat) and "water.gap_days" (days Rith measured less
 ## water than the record says), "has.<item>" (carried: true/false) and "beat" (Act 0: "beat == b3a_basket",
 ## "beat >= b5a_yay_mom").
 func check(condition: String) -> bool:
@@ -202,6 +202,8 @@ func check(condition: String) -> bool:
 		have = Tutorial.beat_index() if parts[1] not in ["==", "!="] else Tutorial.beat_id()
 		if parts[1] not in ["==", "!="]:
 			parts[2] = str(Tutorial.index_of(parts[2]))
+	elif parts[0] == "clues":  # the clue cards held in this act (Act 3: Thon confesses once Kosal has two)
+		have = Board.clue_count().x
 	elif parts[0] == "water.gap_days":
 		have = Water.gap_days()
 	elif parts[0].begins_with("water."):

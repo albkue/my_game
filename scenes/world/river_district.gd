@@ -15,7 +15,6 @@ const CRAWL_SPEED := 0.5  # the low gap under the houses
 const CAUGHT_PAUSE := 3.0  # seconds a guard waits at each corner after two catches (assist)
 const PULSES := 2  # how often a pulse flashes
 
-var zones := {}  # zone id -> {"pos": Vector3, "radius": float}
 var hazards: Array = []
 var river_water: ShaderMaterial
 var _lights := {}  # zone id -> OmniLight3D
@@ -120,12 +119,6 @@ func _add_buildings() -> void:
 			AngkorProps.build_gate_house(self, Rect2(first, y, last - first + 1, rows_down + 1))
 
 
-func _box(size: Vector3) -> BoxMesh:
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	return mesh
-
-
 ## Lamps and props at named zones: a light the tutorial can pulse, the heron, the gate lamp.
 func _add_zone_props() -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(people_path))
@@ -190,10 +183,6 @@ func ground_at(point: Vector3) -> Vector2:
 
 func _water_materials() -> Array[ShaderMaterial]:
 	return [river_water]
-
-
-func zone_of(id: String) -> Vector3:
-	return zones[id]["pos"]
 
 
 # ---------------------------------------------------------------- the dog, pulses, guard
