@@ -1,0 +1,48 @@
+{
+  "_note": "Kosal's place in the workers' camp (Act 3). Resting moves the day on by one phase; sleeping to the next morning. On day 7 he cannot sleep through the evening: Thon's confession plays then. At night there is no resting (a phase more would be the next morning). Draft wording for the mat line.",
+  "entries": [
+    {
+      "if": "phase == Night",
+      "node": "night"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "Kosal",
+      "inner": true,
+      "text": "My place in the camp, next to Mok's. The stone dust is in the straw.",
+      "choices": [
+        {
+          "text": "Rest a while.",
+          "time": 1
+        },
+        {
+          "text": "Sleep until morning.",
+          "time": "sleep",
+          "if": "day != 7 or phase == Evening or phase == Night"
+        },
+        {
+          "text": "Not yet."
+        }
+      ]
+    },
+    "night": {
+      "speaker": "Kosal",
+      "inner": true,
+      "text": "My place in the camp, next to Mok's. The stone dust is in the straw.",
+      "choices": [
+        {
+          "text": "Sleep until morning.",
+          "time": "sleep",
+          "if": "day != 7 or phase == Evening or phase == Night"
+        },
+        {
+          "text": "Not yet."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "_note": "Act 3 fixed story events (vault 09-Game/Storyline/Act 3 - The Crack.md, Day by day; mechanics in Act 3/Stone Reading and Carving.md). Ids start with a3_. Steps: a dialogue, a scene of the district ('go:<zone>' moves Kosal there with a fade; 'belief' works out whether Khim believes him; 'repair' is the night's repair) and actions, each with an optional 'if'. The wall-watch scenes wait for their condition.",
+  "events": [
+    {
+      "id": "a3_opening",
+      "day": 1,
+      "phase": "Morning",
+      "dialogue": "a3_opening"
+    },
+    {
+      "id": "a3_scaffold",
+      "day": 1,
+      "phase": "Morning",
+      "steps": [
+        {
+          "scene": "go:scaffold"
+        },
+        {
+          "dialogue": "a3_scaffold"
+        }
+      ]
+    },
+    {
+      "id": "a3_prak",
+      "day": 1,
+      "phase": "Afternoon",
+      "steps": [
+        {
+          "scene": "go:scaffold"
+        },
+        {
+          "dialogue": "a3_prak_announce"
+        }
+      ]
+    },
+    {
+      "id": "a3_embankment",
+      "day": 2,
+      "phase": "Morning",
+      "steps": [
+        {
+          "scene": "go:embankment_west"
+        },
+        {
+          "dialogue": "a3_embankment_arrival"
+        }
+      ]
+    },
+    {
+      "id": "a3_procession",
+      "day": 3,
+      "phase": "Midday",
+      "steps": [
+        {
+          "scene": "go:embankment_west"
+        },
+        {
+          "dialogue": "a3_procession"
+        }
+      ]
+    },
+    {
+      "id": "a3_date",
+      "day": 3,
+      "phase": "Afternoon",
+      "steps": [
+        {
+          "scene": "go:scaffold"
+        },
+        {
+          "dialogue": "a3_date"
+        }
+      ]
+    },
+    {
+      "id": "a3_accident",
+      "day": 4,
+      "phase": "Morning",
+      "steps": [
+        {
+          "scene": "go:weak_section"
+        },
+        {
+          "dialogue": "a3_accident",
+          "time": true
+        }
+      ]
+    },
+    {
+      "id": "a3_rith",
+      "day": 4,
+      "phase": "Evening",
+      "if": "ledger_state != hidden and virendra_suspicion <= 4",
+      "steps": [
+        {
+          "scene": "go:camp"
+        },
+        {
+          "dialogue": "a3_rith"
+        }
+      ]
+    },
+    {
+      "id": "a3_prak_news",
+      "day": 5,
+      "phase": "Afternoon",
+      "steps": [
+        {
+          "scene": "go:scaffold"
+        },
+        {
+          "dialogue": "a3_prak_news"
+        }
+      ]
+    },
+    {
+      "id": "a3_vichet",
+      "day": 6,
+      "phase": "Midday",
+      "steps": [
+        {
+          "scene": "go:thon_house"
+        },
+        {
+          "dialogue": "a3_vichet"
+        }
+      ]
+    },
+    {
+      "id": "a3_thon",
+      "day": 7,
+      "phase": "Evening",
+      "steps": [
+        {
+          "scene": "go:workshop_yard"
+        },
+        {
+          "if": "clues >= 2 or vichet_medicine_done == true and clues >= 1",
+          "dialogue": "a3_thon_confession"
+        },
+        {
+          "if": "clues < 1 or clues < 2 and vichet_medicine_done == false",
+          "dialogue": "a3_thon_avoids"
+        }
+      ]
+    },
+    {
+      "id": "a3_heng_warns",
+      "day": 1,
+      "phase": "Morning",
+      "if": "wall_watch >= 3",
+      "wait": true,
+      "dialogue": "a3_heng_warns"
+    },
+    {
+      "id": "a3_dismissed",
+      "day": 1,
+      "phase": "Morning",
+      "if": "wall_watch >= 5",
+      "wait": true,
+      "dialogue": "a3_dismissed"
+    },
+    {
+      "id": "a3_viewing",
+      "day": 8,
+      "phase": "Morning",
+      "steps": [
+        {
+          "scene": "go:scaffold"
+        },
+        {
+          "dialogue": "a3_viewing"
+        }
+      ]
+    },
+    {
+      "id": "a3_rumours",
+      "day": 8,
+      "phase": "Afternoon",
+      "steps": [
+        {
+          "scene": "go:camp"
+        },
+        {
+          "dialogue": "a3_rumours"
+        }
+      ]
+    },
+    {
+      "id": "a3_day8",
+      "day": 8,
+      "phase": "Evening",
+      "ends_act": true,
+      "steps": [
+        {
+          "scene": "go:weak_section"
+        },
+        {
+          "scene": "belief"
+        },
+        {
+          "dialogue": "a3_wall_choice"
+        },
+        {
+          "if": "wall_option == obey",
+          "dialogue": "a3_obey"
+        },
+        {
+          "if": "wall_option == expose",
+          "scene": "go:guard_post"
+        },
+        {
+          "if": "wall_option == expose",
+          "dialogue": "a3_expose"
+        },
+        {
+          "if": "wall_option == strengthen",
+          "dialogue": "a3_strengthen"
+        },
+        {
+          "if": "wall_option == both",
+          "dialogue": "a3_both"
+        },
+        {
+          "if": "wall_option == strengthen or wall_option == both",
+          "scene": "repair"
+        },
+        {
+          "if": "wall_option == strengthen or wall_option == both",
+          "dialogue": "a3_repair_end"
+        }
+      ]
+    }
+  ]
+}

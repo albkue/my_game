@@ -18,6 +18,11 @@ const BoardPanel := preload("res://scenes/ui/board_panel.gd")
 const JournalPanel := preload("res://scenes/ui/journal_panel.gd")
 const PausePanel := preload("res://scenes/ui/pause_panel.gd")
 const WATER_DEPTH := 0.18
+const DOOR_HEIGHT := 2.2
+const DOOR_WOOD := Color(0.24, 0.15, 0.08)
+const GATE_FRAME := Color(0.62, 0.44, 0.24)
+const HUD_MARGIN := 70.0  # pixels at the top and bottom of the screen that place names keep clear
+const WALL_CHARS := "#WXZKBdEHpc"  # map characters a gate can be set into
 # Warm Angkor dry-season light per phase: Morning, Midday, Afternoon, Evening, Night.
 const PHASE_LIGHT: Array[Color] = [
 	Color(1.0, 0.87, 0.66), Color(1.0, 0.96, 0.88), Color(1.0, 0.84, 0.62),
@@ -58,6 +63,11 @@ var board_panel: CanvasLayer
 var journal_panel: CanvasLayer
 var pause_panel: CanvasLayer
 var ambience: Node  # background sound per time of day
+var zones := {}  # zone id -> {"pos": Vector3, "radius": float}  (people file "zones")
+var sealed := {}  # door id -> {"tile": Vector2i, "open_if": String, "body": StaticBody3D, "leaf": Node3D}  ("sealed")
+var triggers: Array = []  # zone triggers: {"id", "zone", "if", "dialogue", "set"}  ("triggers")
+var _place_labels: Array[Label3D] = []  # place names; hidden while they would sit in the HUD's lines
+var _busy := false  # a trigger, a sighting or a scene is running
 
 
 ## Reads a map text file: sets map_rows and map_size, returns the one-letter labels of its legend.
@@ -267,6 +277,161 @@ func _update_conditional_people() -> void:
 
 func _on_flag_changed(_a: Variant = null, _b: Variant = null) -> void:
 	_update_conditional_people()
+	if not sealed.is_empty() and sealed.values().all(func(d: Dictionary) -> bool: return d.has("body")):
+		_update_sealed()
+
+
+## Reads the zones, sealed doors and zone triggers of a district's people file. Call it before the world is built.
+func load_site_data(data: Dictionary) -> void:
+	for id: String in data.get("zones", {}):
+		var zone: Dictionary = data["zones"][id]
+		zones[id] = {"pos": Vector3(zone["pos"][0], 0, zone["pos"][1]), "radius": float(zone["radius"])}
+	triggers = data.get("triggers", [])
+	for door: Dictionary in data.get("sealed", []):
+		sealed[door["id"]] = {"tile": Vector2i(door["tile"][0], door["tile"][1]), "open_if": door["open_if"]}
+
+
+## Zone triggers: entering a zone while its condition holds plays the dialogue and runs the actions. Returns
+## true if one fired.
+func _run_triggers() -> bool:
+	for trigger: Dictionary in triggers:
+		var zone: Dictionary = zones[trigger["zone"]]
+		var flat := Vector2(player.position.x - zone["pos"].x, player.position.z - zone["pos"].z)
+		if flat.length() <= float(zone["radius"]) and (not trigger.has("if") or GameState.check(trigger["if"])):
+			_fire_trigger(trigger)
+			return true
+	return false
+
+
+## A sealed door's collider (its look is built per gate by `_add_gates`).
+func _add_sealed_door(tile: Vector2i) -> void:
+	for id: String in sealed:
+		if sealed[id]["tile"] == tile:
+			sealed[id]["body"] = _add_collider(Rect2(tile.x, tile.y, 1, 1), DOOR_HEIGHT)
+			return
+	push_error("Map has an X at %s that the district's people file (data/maps/*_people.json) does not list as sealed" % tile)
+
+
+## One gate of timber for each run of sealed tiles: a plank leaf, two posts and a lintel, set in its wall.
+## Every door of a run shares the gate, so it shows and hides as one.
+func _add_gates() -> void:
+	var done := {}
+	for id: String in sealed:
+		if done.has(id):
+			continue
+		var tile: Vector2i = sealed[id]["tile"]
+		var along_x := _wall_at(tile + Vector2i(-1, 0)) and _wall_at(tile + Vector2i(1, 0))  # the wall runs east-west
+		var step := Vector2i(1, 0) if along_x else Vector2i(0, 1)
+		var ids: Array[String] = []
+		for other: String in sealed:
+			var offset: Vector2i = sealed[other]["tile"] - tile
+			if (along_x and offset.y == 0) or (not along_x and offset.x == 0):
+				ids.append(other)
+		# The run that contains this tile: walk out along the wall while the next tile is also a sealed door.
+		var first := tile
+		while sealed.values().any(func(d: Dictionary) -> bool: return d["tile"] == first - step):
+			first -= step
+		var length := 1
+		while sealed.values().any(func(d: Dictionary) -> bool: return d["tile"] == first + step * length):
+			length += 1
+		var centre := Vector3(first.x + 0.5, 0, first.y + 0.5) + Vector3(step.x, 0, step.y) * (length - 1) * 0.5
+		var gate := _build_gate(centre, float(length), along_x)
+		for other: String in ids:
+			var offset: Vector2i = sealed[other]["tile"] - first
+			if offset.x * step.x + offset.y * step.y in range(length):
+				sealed[other]["leaf"] = gate
+				done[other] = true
+
+
+func _wall_at(tile: Vector2i) -> bool:
+	return tile.y >= 0 and tile.y < map_rows.size() and tile.x >= 0 and tile.x < map_rows[tile.y].length() and WALL_CHARS.contains(map_rows[tile.y][tile.x])
+
+
+func _build_gate(centre: Vector3, length: float, along_x: bool) -> Node3D:
+	var root := Node3D.new()
+	root.position = centre
+	root.rotation.y = 0.0 if along_x else PI / 2.0
+	add_child(root)
+	var wood := _material(DOOR_WOOD)
+	var frame := _material(GATE_FRAME)
+	var leaf := MeshInstance3D.new()
+	leaf.mesh = _box(Vector3(length - 0.1, 1.6, 0.28))
+	leaf.material_override = wood
+	leaf.position.y = 0.8
+	root.add_child(leaf)
+	for i in int(length) - 1:  # a seam between the leaves of a wide gate
+		var seam := MeshInstance3D.new()
+		seam.mesh = _box(Vector3(0.06, 1.6, 0.32))
+		seam.material_override = frame
+		seam.position = Vector3(-length / 2.0 + 1.0 + i, 0.8, 0)
+		root.add_child(seam)
+	for side in [-1.0, 1.0]:
+		var post := MeshInstance3D.new()
+		post.mesh = _box(Vector3(0.34, 2.0, 0.6))
+		post.material_override = frame
+		post.position = Vector3(side * (length / 2.0 - 0.05), 1.0, 0)
+		root.add_child(post)
+	var lintel := MeshInstance3D.new()
+	lintel.mesh = _box(Vector3(length + 0.3, 0.25, 0.7))
+	lintel.material_override = frame
+	lintel.position.y = 1.95
+	root.add_child(lintel)
+	return root
+
+
+## Opens or closes each servants' door by its condition (data: "sealed").
+func _update_sealed() -> void:
+	for id: String in sealed:
+		var door: Dictionary = sealed[id]
+		var open: bool = GameState.check(door["open_if"])
+		door["open"] = open
+		for shape in door["body"].get_children():
+			if shape is CollisionShape3D:
+				shape.set_deferred("disabled", open)
+		door["leaf"].visible = not open
+
+
+func door_open(id: String) -> bool:
+	return bool(sealed[id].get("open", false))
+
+
+func zone_of(id: String) -> Vector3:
+	return zones[id]["pos"]
+
+
+func _teleport_to(at: Vector3) -> void:
+	await hud.fade_out()
+	player.position = at
+	player.snap_camera()
+	await hud.fade_in()
+
+
+func _fire_trigger(trigger: Dictionary) -> void:
+	_busy = true
+	player.frozen = true
+	if trigger.has("dialogue"):
+		await dialogue_box.play(trigger["dialogue"])
+	for action: String in trigger.get("set", []):
+		GameState.apply(action)
+	_busy = false
+	await runner.run_story()
+
+
+func _box(size: Vector3) -> BoxMesh:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	return mesh
+
+
+## A place name is hidden while it would sit in the HUD's lines at the top or bottom of the screen.
+func _keep_labels_off_the_hud() -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var height := get_viewport().get_visible_rect().size.y
+	for label in _place_labels:
+		var at := camera.unproject_position(label.global_position)
+		label.visible = at.y > HUD_MARGIN and at.y < height - HUD_MARGIN
 
 
 ## Middle of a map tile, on the ground.
@@ -276,6 +441,9 @@ func tile_center(tile: Vector2i) -> Vector3:
 
 func _blocks_sight(point: Vector3) -> bool:
 	var tile := Vector2i(floori(point.x), floori(point.z))
+	for id: String in sealed:  # an open door hides nothing
+		if sealed[id]["tile"] == tile and bool(sealed[id].get("open", false)):
+			return false
 	if tile.y < 0 or tile.y >= map_rows.size() or tile.x < 0 or tile.x >= map_rows[tile.y].length():
 		return true
 	return sight_blockers.contains(map_rows[tile.y][tile.x])

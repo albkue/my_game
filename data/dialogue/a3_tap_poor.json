@@ -1,0 +1,10 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. DRAFT 2026-12-20: no thought in the script. Drafted from 'Act 3 - The Crack.md' (Stone from the Mountain): 'lower quality, cheaper stone (bonus support for K2)', and the boatman's 'Cheap stuff. Soft.'",
+  "nodes": {
+    "start": {
+      "speaker": "Kosal",
+      "text": "Soft. It crumbles under my thumb. This is not stone for a river gate.",
+      "inner": true
+    }
+  }
+}

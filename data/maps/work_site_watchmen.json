@@ -1,0 +1,19 @@
+{
+  "_note": "Virendra's night watch on the embankment walkway (Act 3): a lantern patrol along the north row; the stone piles in the middle of the walkway throw a shadow over the row behind them.",
+  "watchmen": [
+    {
+      "kind": "night",
+      "place": "embankment",
+      "path": [
+        [
+          47,
+          31
+        ],
+        [
+          75,
+          31
+        ]
+      ]
+    }
+  ]
+}

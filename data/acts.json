@@ -186,12 +186,6 @@
     },
     {
      "text": "Clues found: {clues_found} of {clues_total}"
-    },
-    {
-     "text": ""
-    },
-    {
-     "text": "The prototype ends here. Act 3 is not built yet."
     }
    ],
    "on_start": [
@@ -209,14 +203,83 @@
     }
    ],
    "tone_tags": true,
-   "end_dialogue": "a2_act_end"
+   "end_dialogue": "a2_act_end",
+   "next_act": 3
   },
   "3": {
    "name": "The Crack",
    "days": 8,
    "hero": "Kosal",
    "moon_nights": 8,
-   "systems": []
+   "systems": [],
+   "scene": "res://scenes/world/work_site.tscn",
+   "risk_meter": {
+    "flag": "wall_watch",
+    "label": "Watched at the wall",
+    "show": false
+   },
+   "end_dialogue": "a3_act_end",
+   "on_start": [
+    {
+     "if": "virendra_suspicion >= 3",
+     "set": [
+      "wall_watch = 1"
+     ]
+    }
+   ],
+   "summary": [
+    {
+     "text": "You obeyed: the band over the weak section is perfect.",
+     "if": "wall_option == obey"
+    },
+    {
+     "text": "You went to Captain Khim.",
+     "if": "wall_option == expose or wall_option == both"
+    },
+    {
+     "text": "You and the crew mended the wall in the night.",
+     "if": "wall_option == strengthen or wall_option == both"
+    },
+    {
+     "text": "The wall is guarded.",
+     "if": "wall_state == guarded or wall_state == guarded_repaired"
+    },
+    {
+     "text": "The wall is mended.",
+     "if": "wall_state == repaired or wall_state == guarded_repaired"
+    },
+    {
+     "text": "Master Thon is under arrest.",
+     "if": "thon_state == arrested"
+    },
+    {
+     "text": "Master Thon stood beside you.",
+     "if": "thon_state == redeemed"
+    },
+    {
+     "text": "The king's relief: {relief_phases} of 6 sections carved.",
+     "if": "relief_phases >= 0"
+    },
+    {
+     "text": "The king's officials learned your name.",
+     "if": "kosal_famous == true"
+    },
+    {
+     "text": "Crew's trust: {workers_trust} of {max:workers_trust}"
+    },
+    {
+     "text": "Watched at the wall: {wall_watch} of {max:wall_watch}"
+    },
+    {
+     "text": "Clues found: {clues_found} of {clues_total}"
+    },
+    {
+     "text": ""
+    },
+    {
+     "text": "The prototype ends here. Act 4 is not built yet."
+    }
+   ]
   },
   "4": {
    "name": "The Night of Fire",

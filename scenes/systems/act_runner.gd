@@ -105,14 +105,17 @@ func run_story() -> void:
 
 ## One story event: its dialogue, or its steps in order. A step is a dialogue and/or a scene of the district
 ## (`world.run_scene(id)`, for what needs the map: a dance, a teleport, a rule) and/or actions to run, and it
-## is skipped when its "if" is false. data/events/act*.json: {"steps": [{"dialogue", "scene", "set", "if"}]}.
+## is skipped when its "if" is false. data/events/act*.json: {"steps": [{"dialogue", "scene", "set", "if", "time"}]};
+## "time": true charges the phases the dialogue's choices cost (Act 3's accident: carrying Mok to the healer).
 func _play_event(event: Dictionary) -> void:
 	var steps: Array = event.get("steps", [{"dialogue": event.get("dialogue", "")}])
 	for step: Dictionary in steps:
 		if step.has("if") and not GameState.check(step["if"]):
 			continue
 		if step.get("dialogue", "") != "":
-			await dialogue_box.play(step["dialogue"])
+			var result: Dictionary = await dialogue_box.play(step["dialogue"])
+			if step.get("time", false):  # an event takes no time of its own; a step may ask for what a choice in it costs
+				GameState.spend_phases(int(result["time"]))
 		if step.has("scene"):
 			await world.run_scene(step["scene"])
 		for action: String in step.get("set", []):

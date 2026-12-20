@@ -15,10 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 FLAGS = json.loads((DATA / "flags.json").read_text(encoding="utf-8"))["flags"]
-WALKABLE = set(".=fPrcs,;hqgv")  # ground, planks, field, start, reeds (wading), a crawl gap, steps; palace: temple ground, servants' ground, halls, garden, pond pavilion
+WALKABLE = set(".=fPrcs,;hqgve")  # ground, planks, field, start, reeds (wading), a crawl gap, steps; palace: temple ground, servants' ground, halls, garden, pond pavilion
 MAX_CHOICES = 3
-SCENES = ("dance", "to_garden", "belief", "audience", "end_search", "to_far_shrine")  # scenes a district's run_scene knows
-ACTIONS = ("gates", "measure", "water_log", "board", "boat")
+SCENES = ("dance", "to_garden", "belief", "audience", "end_search", "to_far_shrine", "repair")  # and "go:<zone>"  # scenes a district's run_scene knows
+ACTIONS = ("gates", "measure", "water_log", "board", "boat", "tap", "look", "carve")
 PHASES = ("Morning", "Midday", "Afternoon", "Evening", "Night")  # must match GameState.PHASE_NAMES
 ITEMS = json.loads((DATA / "items.json").read_text(encoding="utf-8"))["items"]
 TUTORIAL = json.loads((DATA / "tutorial" / "act0.json").read_text(encoding="utf-8"))["beats"]
@@ -55,11 +55,11 @@ def check_expr(expr: str, is_action: bool, where: str, problems: list[str]) -> N
         if raw not in BEATS:
             problems.append(f"{where}: unknown beat '{raw}'")
         return
-    pseudo = flag in ("day", "phase") or flag.startswith(("card.", "water."))
+    pseudo = flag in ("day", "phase", "clues") or flag.startswith(("card.", "water."))
     if pseudo and is_action:
         problems.append(f"{where}: '{flag}' can be read in conditions but not set ('{expr}')")
         return
-    if flag == "day" or flag.startswith("water."):
+    if flag in ("day", "clues") or flag.startswith("water."):
         if not re.fullmatch(r"-?\d+", raw):
             problems.append(f"{where}: {flag} must be compared with a number ('{expr}')")
         if flag.startswith("water.") and flag[6:] not in (*WATER_POINTS, "gap_days"):
@@ -215,8 +215,14 @@ def check_events(path: Path, problems: list[str]) -> None:
                 problems.append(f"{where} step {i}: dialogue '{step['dialogue']}' does not exist")
             if not ({"dialogue", "scene"} & set(step)):
                 problems.append(f"{where} step {i}: needs a dialogue or a scene")
-            if "scene" in step and step["scene"] not in SCENES:
+            if step.get("scene", "").startswith("go:"):
+                zone_ids = {z for f in (DATA / "maps").glob("*_people.json") for z in json.loads(f.read_text(encoding="utf-8")).get("zones", {})}
+                if step["scene"][3:] not in zone_ids:
+                    problems.append(f"{where} step {i}: unknown zone in '{step['scene']}'")
+            elif "scene" in step and step["scene"] not in SCENES:
                 problems.append(f"{where} step {i}: unknown scene '{step['scene']}' (known: {', '.join(SCENES)})")
+            if "time" in step and not isinstance(step["time"], bool):
+                problems.append(f"{where} step {i}: 'time' must be true or false")
             if "if" in step:
                 check_expr(step["if"], False, f"{where} step {i}", problems)
             for action in step.get("set", []):
@@ -291,6 +297,8 @@ def check_people(path: Path, problems: list[str]) -> None:
             problems.append(f"{where}: dialogue '{person['dialogue']}' does not exist")
         elif person.get("action") not in (None, *ACTIONS):
             problems.append(f"{where}: unknown action '{person['action']}' (known: {', '.join(ACTIONS)})")
+        elif person.get("action") in ("tap", "look") and not (DATA / "dialogue" / f"a3_{person['action']}_{person.get('point')}.json").exists():
+            problems.append(f"{where}: {person['action']} needs a point whose dialogue a3_{person['action']}_<point> exists")
         elif person.get("action") == "measure" and person.get("point") not in WATER_POINTS:
             problems.append(f"{where}: measure needs a 'point' in {WATER_POINTS}")
         elif person.get("action") == "boat":

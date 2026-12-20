@@ -1,0 +1,47 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Side quest 'Vichet's Medicine'. The healer's line and the flags are the script's (K4; vichet_safe when Kosal arranges the temple place). DRAFT 2026-12-20: the other lines (the healer without the herb, Kosal handing it over, the temple choice, the stage line for the place) are drafted from 'Act 3 - The Crack.md' (Side quests): 'Vichet's fever returns. Kosal can find a healer's herb at the market or the temple garden. Reward: K4 (the healer mentions that Thon paid in silver), Thon will confess on day 7 with only one clue instead of two, and vichet_safe = true (Kosal arranges for Vichet to stay at the temple, away from the river).' Entries: no herb yet -> the healer asks for it; herb found -> the healer's line (K4, vichet_medicine_done) and the choice to arrange the temple place.",
+  "entries": [
+    {
+      "if": "herb_found == false",
+      "node": "noherb"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "noherb": {
+      "speaker": "Healer",
+      "text": "Thon's boy? The fever has come back. He needs a herb from the market or the temple garden."
+    },
+    "start": {
+      "speaker": "Kosal",
+      "text": "I brought the herb for Vichet.",
+      "next": "h1"
+    },
+    "h1": {
+      "speaker": "Healer",
+      "text": "Thon's boy? He pays me in silver now. Good silver. More than a carver earns in a season. I don't ask.",
+      "card": "k4_thon_debts_paid",
+      "set": [
+        "vichet_medicine_done = true"
+      ],
+      "choices": [
+        {
+          "text": "Can he stay at the temple, away from the river?",
+          "set": [
+            "vichet_safe = true"
+          ],
+          "next": "t1"
+        },
+        {
+          "text": "Not yet."
+        }
+      ]
+    },
+    "t1": {
+      "speaker": "",
+      "text": "Kosal arranges for Vichet to stay at the temple, away from the river."
+    }
+  }
+}

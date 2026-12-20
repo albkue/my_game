@@ -1,0 +1,13 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. DRAFT 2026-12-20: no thought in the script. Drafted from 'Act 3 - The Crack.md' (clues table): 'compare with properly fitted stone in the workshop'. Sets tapped_sample.",
+  "nodes": {
+    "start": {
+      "speaker": "Kosal",
+      "text": "A stone fitted the way it should be. Full thickness behind it, the clamps set in their holes. The ones at the river gate are not like this.",
+      "inner": true,
+      "set": [
+        "tapped_sample = true"
+      ]
+    }
+  }
+}

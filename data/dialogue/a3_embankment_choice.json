@@ -1,0 +1,57 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 2, the three-way choice about Thon's order. The script gives no line to open the choice, so the node repeats Thon's order as the prompt. Every choice sets thon_asked = true (as the brief asked); only the first raises wall_watch, only the third raises workers_trust. 'Thon becomes nervous' has no flag of its own.",
+  "nodes": {
+    "start": {
+      "speaker": "Thon",
+      "text": "That section. Carve a decorative band across it. Lotus and waves. Make it look finished.",
+      "choices": [
+        {
+          "text": "Master, these stones are cut thin. The clamps are gone. Who did this?",
+          "set": [
+            "thon_asked = true",
+            "wall_watch += 1"
+          ],
+          "next": "ask"
+        },
+        {
+          "text": "Say nothing and observe.",
+          "set": [
+            "thon_asked = true"
+          ],
+          "next": "obs"
+        },
+        {
+          "text": "Look at this. Someone hollowed these on purpose.",
+          "set": [
+            "thon_asked = true",
+            "workers_trust += 1"
+          ],
+          "next": "mok1"
+        }
+      ]
+    },
+    "ask": {
+      "speaker": "Thon",
+      "text": "Old work. Bad work. Before our time. Carve the band.",
+      "next": "ask2"
+    },
+    "ask2": {
+      "speaker": "",
+      "text": "He walks away."
+    },
+    "obs": {
+      "speaker": "Kosal",
+      "text": "Old work doesn't have fresh chisel marks.",
+      "inner": true
+    },
+    "mok1": {
+      "speaker": "Mok",
+      "text": "On purpose? Who hollows a riverbank?",
+      "next": "mok2"
+    },
+    "mok2": {
+      "speaker": "Kosal",
+      "text": "Someone who wants it to break."
+    }
+  }
+}

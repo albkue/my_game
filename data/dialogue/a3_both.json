@@ -1,0 +1,19 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 8 night, option 4: Khim's guards and Thon, before the repair (a3_repair_end follows it).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Khim's guards stand along the embankment with torches while the workers repair the stones. Thon works beside Kosal.",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Khim",
+      "text": "Twenty years at this gate and I've never seen carvers work at night.",
+      "next": "t1"
+    },
+    "t1": {
+      "speaker": "Thon",
+      "text": "Twenty years at this trade and I've never been ashamed of my work before. Tonight I'm fixing that."
+    }
+  }
+}
