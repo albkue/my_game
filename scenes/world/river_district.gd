@@ -26,7 +26,7 @@ var _dog_hit := false
 
 
 func _ready() -> void:
-	if GameState.act != 0:
+	if GameState.act != 0 and GameState.act != 4:  # Act 4 revisits the river district
 		GameState.start_act(0)  # the river district is Chenda's prologue
 	people_path = "res://data/maps/river_district_people.json"
 	watchmen_path = "res://data/maps/river_district_watchmen.json"

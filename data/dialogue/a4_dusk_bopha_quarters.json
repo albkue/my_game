@@ -1,0 +1,15 @@
+{
+  "_note": "DRAFT 2026-12-21: this scene has no script. Drafted from 'The city is calm; lamps are lit for the new moon' and 'In the dancers' quarters'. Listed in Act 4/Drafted Lines.md.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "The dancers' quarters. Lamps are lit for the new moon. The city is calm.",
+      "next": "i1"
+    },
+    "i1": {
+      "speaker": "Bopha",
+      "text": "Everyone is laughing. I can hear my own heart.",
+      "inner": true
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 2 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 2; contract: 09-Game/Act 4/Segment 2 Dialogue Spec.md. After Rith has turned the wheel alone: Heng in the doorway, Rith dies (quiet, the camera turns away). The last line is an inner thought.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[The gate drops. Water stops. Rith turns, exhausted, and sees Steward Heng in the doorway with two guards.]",
+      "next": "h1"
+    },
+    "h1": {
+      "speaker": "Steward Heng",
+      "text": "[Chief engineer. No. Only engineer. That's the problem with you, Rith. You never wanted to be more.]",
+      "next": "r1"
+    },
+    "r1": {
+      "speaker": "Rith",
+      "text": "[You gave the order. You. I'll remember your face.]",
+      "next": "h2"
+    },
+    "h2": {
+      "speaker": "Steward Heng",
+      "text": "[I'm sure you will.]",
+      "next": "s3"
+    },
+    "s3": {
+      "speaker": "",
+      "text": "[The guards step forward. The lamp falls. Darkness. The sound of the river.]",
+      "next": "last"
+    },
+    "last": {
+      "speaker": "Rith",
+      "text": "[Last line, inner: measure twice. Then once more. The water was true. I was right.]",
+      "inner": true
+    }
+  }
+}

@@ -122,6 +122,11 @@ func _play_event(event: Dictionary) -> void:
 			GameState.apply(action)
 
 
+## Plays a list of steps (the same as an event's) outside the day cycle: the night's parts use it.
+func play_steps(steps: Array) -> void:
+	await _play_event({"steps": steps})
+
+
 ## Writes the finished run (outcome, flags, clues, water, what the player did) as JSON to
 ## user://playtest/, one file per run, for the M8 play-test. Returns the file's path.
 func write_playtest_log() -> String:

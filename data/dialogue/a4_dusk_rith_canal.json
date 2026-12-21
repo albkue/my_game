@@ -1,0 +1,14 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 4 Dialogue.md, segment 1. The line 'if Jayasena's question was seen in Act 2' is left out: no flag records that the player saw it (open point).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Dusk. Lamps along the walkways. From Mae Srey's house, the sound of dinner and Chenda laughing. An old boatman ties up below Rith's room.",
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Boatman",
+      "text": "The big river down south is turning early this year, engineer. The lake is filling already. Anyone coming up from the Mekong now has the water at his back."
+    }
+  }
+}

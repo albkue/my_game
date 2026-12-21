@@ -41,7 +41,7 @@ var _lamps: Array[OmniLight3D] = []
 
 
 func _ready() -> void:
-	if GameState.act != 2:
+	if GameState.act != 2 and GameState.act != 4:  # Act 4 revisits the palace
 		GameState.start_act(2)  # the palace is Bopha's act
 	people_path = PEOPLE_PATH
 	watchmen_path = WATCHMEN_PATH
@@ -86,7 +86,7 @@ func _ready() -> void:
 ## Events due at the start (day 1's opening) play before the player can move; a loaded game plays none
 ## again, because each event fires once.
 func _begin_story() -> void:
-	if GameState.is_act_over():
+	if GameState.is_act_over() or segments != null:  # the night's parts start by themselves
 		return
 	player.frozen = true
 	await get_tree().process_frame

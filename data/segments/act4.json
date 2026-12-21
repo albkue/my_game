@@ -1,0 +1,602 @@
+{
+ "_note": "Act 4: the parts of the night, in order (vault 09-Game/Act 4/Night of Fire Mechanics, section 2). A part: id, segment, who (rith, bopha, kosal, chenda), an optional 'if', and 'at': where it is played for the character's position at the start of the night (Act4Rules.start positions; '*' suits all): scene, zone (where the player begins), title (card: name and place), light (Evening, Night or Morning: the phase whose light is used; no time passes), goal ({'reach': zone} or none: the part ends when its steps are done), optional timer ({'seconds', 'on_fail'}), steps (as an event's: dialogue, scene, set, if). 'placeholder': true marks a place that stands in for a map that does not exist yet (the reservoir road). Segment 1 has its dialogue (slice 3); the other segments get theirs with their slice.",
+ "parts": [
+  {
+   "id": "s1_rith",
+   "segment": 1,
+   "who": "rith",
+   "at": {
+    "reservoir_far": {
+     "scene": "res://scenes/world/canal_district.tscn",
+     "zone": "rith_house",
+     "title": [
+      "Rith",
+      "The hill above the reservoir, dusk"
+     ],
+     "light": "Evening",
+     "goal": {
+      "reach": "market"
+     },
+     "steps": [
+      {
+       "dialogue": "a4_dusk_rith_far"
+      }
+     ],
+     "placeholder": true
+    },
+    "gate_house": {
+     "scene": "res://scenes/world/canal_district.tscn",
+     "zone": "gate_house",
+     "title": [
+      "Rith",
+      "The gate house, dusk"
+     ],
+     "light": "Evening",
+     "goal": {
+      "reach": "market"
+     },
+     "steps": [
+      {
+       "dialogue": "a4_dusk_rith_gatehouse"
+      },
+      {
+       "dialogue": "a4_dusk_moat_low",
+       "if": "moat_state == low"
+      },
+      {
+       "dialogue": "a4_dusk_moat_normal",
+       "if": "moat_state == normal"
+      },
+      {
+       "dialogue": "a4_dusk_moat_high",
+       "if": "moat_state == high"
+      },
+      {
+       "dialogue": "a4_dusk_rith_khim_choice",
+       "if": "ledger_state == kept and ledger_hidden_with == ta_som or ledger_state == kept and ledger_hidden_with == mae_srey"
+      }
+     ]
+    },
+    "canal": {
+     "scene": "res://scenes/world/canal_district.tscn",
+     "zone": "rith_house",
+     "title": [
+      "Rith",
+      "The canal district, dusk"
+     ],
+     "light": "Evening",
+     "goal": {
+      "reach": "market"
+     },
+     "steps": [
+      {
+       "dialogue": "a4_dusk_rith_canal"
+      },
+      {
+       "dialogue": "a4_dusk_moat_low",
+       "if": "moat_state == low"
+      },
+      {
+       "dialogue": "a4_dusk_moat_normal",
+       "if": "moat_state == normal"
+      },
+      {
+       "dialogue": "a4_dusk_moat_high",
+       "if": "moat_state == high"
+      },
+      {
+       "dialogue": "a4_dusk_rith_khim_choice",
+       "if": "ledger_state == kept and ledger_hidden_with == ta_som or ledger_state == kept and ledger_hidden_with == mae_srey"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s1_rith_khim",
+   "segment": 1,
+   "who": "rith",
+   "if": "choice.dusk_khim == true",
+   "at": {
+    "*": {
+     "scene": "res://scenes/world/river_district.tscn",
+     "zone": "khim_post",
+     "title": [
+      "Rith",
+      "The river gate, dusk"
+     ],
+     "light": "Evening",
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_dusk_rith_khim_orders",
+       "if": "name_state == delivered or wall_state == guarded or wall_state == guarded_repaired"
+      },
+      {
+       "dialogue": "a4_dusk_rith_khim_morning",
+       "if": "name_state != delivered and wall_state != guarded and wall_state != guarded_repaired"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s1_bopha",
+   "segment": 1,
+   "who": "bopha",
+   "at": {
+    "home": {
+     "scene": "res://scenes/world/river_district.tscn",
+     "zone": "home",
+     "title": [
+      "Bopha",
+      "The family house, dusk"
+     ],
+     "light": "Evening",
+     "goal": {
+      "reach": "landing"
+     },
+     "steps": [
+      {
+       "dialogue": "a4_dusk_bopha_home"
+      }
+     ]
+    },
+    "palace_sankara": {
+     "scene": "res://scenes/world/palace_district.tscn",
+     "zone": "sankara_hall",
+     "title": [
+      "Bopha",
+      "The palace, dusk"
+     ],
+     "light": "Evening",
+     "goal": {
+      "reach": "corridor"
+     },
+     "steps": [
+      {
+       "dialogue": "a4_dusk_bopha_palace"
+      }
+     ]
+    },
+    "palace_virendra": {
+     "scene": "res://scenes/world/palace_district.tscn",
+     "zone": "corridor",
+     "title": [
+      "Bopha",
+      "The palace, dusk"
+     ],
+     "light": "Evening",
+     "goal": {
+      "reach": "sankara_hall"
+     },
+     "steps": [
+      {
+       "dialogue": "a4_dusk_bopha_summoned"
+      },
+      {
+       "dialogue": "a4_dusk_bopha_kept",
+       "if": "name_state == kept"
+      }
+     ]
+    },
+    "shrine": {
+     "scene": "res://scenes/world/palace_district.tscn",
+     "zone": "far_shrine",
+     "title": [
+      "Bopha",
+      "A distant shrine, dusk"
+     ],
+     "light": "Evening",
+     "goal": {
+      "reach": "quarters"
+     },
+     "steps": [
+      {
+       "dialogue": "a4_dusk_bopha_shrine"
+      },
+      {
+       "dialogue": "a4_dusk_bopha_kept",
+       "if": "name_state == kept"
+      }
+     ]
+    },
+    "quarters": {
+     "scene": "res://scenes/world/palace_district.tscn",
+     "zone": "quarters",
+     "title": [
+      "Bopha",
+      "The dancers' quarters, dusk"
+     ],
+     "light": "Evening",
+     "goal": {
+      "reach": "shrine"
+     },
+     "steps": [
+      {
+       "dialogue": "a4_dusk_bopha_quarters"
+      },
+      {
+       "dialogue": "a4_dusk_bopha_kept",
+       "if": "name_state == kept"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s1_kosal",
+   "segment": 1,
+   "who": "kosal",
+   "at": {
+    "embankment_workers": {
+     "scene": "res://scenes/world/work_site.tscn",
+     "zone": "embankment_west",
+     "title": [
+      "Kosal",
+      "The embankment, dusk"
+     ],
+     "light": "Evening",
+     "goal": {
+      "reach": "camp"
+     },
+     "steps": [
+      {
+       "dialogue": "a4_dusk_kosal_embankment"
+      }
+     ]
+    },
+    "embankment_guards": {
+     "scene": "res://scenes/world/work_site.tscn",
+     "zone": "embankment_west",
+     "title": [
+      "Kosal",
+      "The embankment, dusk"
+     ],
+     "light": "Evening",
+     "goal": {
+      "reach": "camp"
+     },
+     "steps": [
+      {
+       "dialogue": "a4_dusk_kosal_embankment"
+      }
+     ]
+    },
+    "feast": {
+     "scene": "res://scenes/world/work_site.tscn",
+     "zone": "garden",
+     "title": [
+      "Kosal",
+      "The feast, dusk"
+     ],
+     "light": "Evening",
+     "goal": {
+      "reach": "camp"
+     },
+     "steps": [
+      {
+       "dialogue": "a4_dusk_kosal_feast"
+      }
+     ]
+    },
+    "camp": {
+     "scene": "res://scenes/world/work_site.tscn",
+     "zone": "camp",
+     "title": [
+      "Kosal",
+      "The workers' camp, dusk"
+     ],
+     "light": "Evening",
+     "goal": {
+      "reach": "fire"
+     },
+     "steps": [
+      {
+       "dialogue": "a4_dusk_kosal_camp"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s2_rith",
+   "segment": 2,
+   "who": "rith",
+   "if": "rith_alive == true",
+   "at": {
+    "reservoir_far": {
+     "scene": "res://scenes/world/canal_district.tscn",
+     "zone": "rith_house",
+     "title": [
+      "Rith",
+      "The road to the city, before midnight"
+     ],
+     "light": "Night",
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s2_far"
+      }
+     ],
+     "placeholder": true
+    },
+    "gate_house": {
+     "scene": "res://scenes/world/canal_district.tscn",
+     "zone": "gate_house",
+     "title": [
+      "Rith",
+      "The gate house, before midnight"
+     ],
+     "light": "Night",
+     "goal": {
+      "when": "choice.s2_order == obey or choice.s2_order == pretend or choice.s2_order == refuse and knows_old_channels == false and trust_crew < 1 or rith_signed == false and water_gate == closed or choice.s2_route == crew_stay or choice.s2_route == crew_run or choice.s2_route == channels or choice.s2_route == alone_try or choice.s2_route == alone_leave"
+     },
+     "steps": [
+      {
+       "dialogue": "a4_s2_order",
+       "if": "rith_signed == true"
+      },
+      {
+       "dialogue": "a4_s2_refuse_escape",
+       "if": "choice.s2_order == refuse and knows_old_channels == true or choice.s2_order == refuse and trust_crew >= 1"
+      },
+      {
+       "dialogue": "a4_s2_refuse_locked",
+       "if": "choice.s2_order == refuse and knows_old_channels == false and trust_crew < 1"
+      },
+      {
+       "dialogue": "a4_s2_open",
+       "if": "rith_signed == false"
+      },
+      {
+       "dialogue": "a4_s2_guarded",
+       "if": "rith_signed == false and water_gate == closed"
+      }
+     ],
+     "timer": {
+      "seconds": 60,
+      "on_fail": [
+       "choice.s2_timer_ok = false"
+      ]
+     }
+    },
+    "canal": {
+     "scene": "res://scenes/world/canal_district.tscn",
+     "zone": "rith_house",
+     "title": [
+      "Rith",
+      "The canal district, before midnight"
+     ],
+     "light": "Night",
+     "goal": {
+      "when": "water_gate == closed or choice.s2_route == crew_stay or choice.s2_route == crew_run or choice.s2_route == channels or choice.s2_route == alone_try or choice.s2_route == alone_leave"
+     },
+     "steps": [
+      {
+       "dialogue": "a4_s2_open"
+      },
+      {
+       "dialogue": "a4_s2_guarded",
+       "if": "water_gate == closed"
+      }
+     ],
+     "timer": {
+      "seconds": 60,
+      "on_fail": [
+       "choice.s2_timer_ok = false"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "s3_kosal",
+   "segment": 3,
+   "who": "kosal",
+   "if": "kosal_alive == true",
+   "at": {
+    "embankment_workers": {
+     "scene": "res://scenes/world/work_site.tscn",
+     "zone": "embankment_west",
+     "title": [
+      "Kosal",
+      "The embankment, midnight"
+     ],
+     "light": "Night",
+     "goal": {
+      "reach": "weak_section"
+     },
+     "steps": []
+    },
+    "embankment_guards": {
+     "scene": "res://scenes/world/work_site.tscn",
+     "zone": "embankment_west",
+     "title": [
+      "Kosal",
+      "The embankment, midnight"
+     ],
+     "light": "Night",
+     "goal": {
+      "reach": "weak_section"
+     },
+     "steps": []
+    },
+    "feast": {
+     "scene": "res://scenes/world/work_site.tscn",
+     "zone": "garden",
+     "title": [
+      "Kosal",
+      "The feast, midnight"
+     ],
+     "light": "Night",
+     "goal": {
+      "reach": "weak_section"
+     },
+     "steps": []
+    },
+    "camp": {
+     "scene": "res://scenes/world/work_site.tscn",
+     "zone": "camp",
+     "title": [
+      "Kosal",
+      "The workers' camp, midnight"
+     ],
+     "light": "Night",
+     "goal": {
+      "reach": "weak_section"
+     },
+     "steps": []
+    }
+   }
+  },
+  {
+   "id": "s4_bopha",
+   "segment": 4,
+   "who": "bopha",
+   "if": "bopha_alive == true",
+   "at": {
+    "home": {
+     "scene": "res://scenes/world/river_district.tscn",
+     "zone": "home",
+     "title": [
+      "Bopha",
+      "The river district, the fire"
+     ],
+     "light": "Night",
+     "goal": {
+      "reach": "reeds_edge"
+     },
+     "steps": []
+    },
+    "palace_sankara": {
+     "scene": "res://scenes/world/palace_district.tscn",
+     "zone": "sankara_hall",
+     "title": [
+      "Bopha",
+      "The palace, the fire"
+     ],
+     "light": "Night",
+     "goal": {
+      "reach": "town_gate"
+     },
+     "steps": []
+    },
+    "palace_virendra": {
+     "scene": "res://scenes/world/palace_district.tscn",
+     "zone": "corridor",
+     "title": [
+      "Bopha",
+      "A quiet corridor, the fire"
+     ],
+     "light": "Night",
+     "goal": {
+      "reach": "town_gate"
+     },
+     "steps": []
+    },
+    "shrine": {
+     "scene": "res://scenes/world/palace_district.tscn",
+     "zone": "far_shrine",
+     "title": [
+      "Bopha",
+      "A distant shrine, the fire"
+     ],
+     "light": "Night",
+     "goal": {
+      "reach": "town_gate"
+     },
+     "steps": []
+    },
+    "quarters": {
+     "scene": "res://scenes/world/palace_district.tscn",
+     "zone": "quarters",
+     "title": [
+      "Bopha",
+      "The dancers' quarters, the fire"
+     ],
+     "light": "Night",
+     "goal": {
+      "reach": "town_gate"
+     },
+     "steps": []
+    }
+   }
+  },
+  {
+   "id": "s5_rith",
+   "segment": 5,
+   "who": "rith",
+   "if": "rith_alive == true",
+   "at": {
+    "*": {
+     "scene": "res://scenes/world/canal_district.tscn",
+     "zone": "gate_house",
+     "title": [
+      "Rith",
+      "The old channel, dawn"
+     ],
+     "light": "Morning",
+     "goal": {},
+     "steps": []
+    }
+   }
+  },
+  {
+   "id": "s5_bopha",
+   "segment": 5,
+   "who": "bopha",
+   "if": "bopha_alive == true",
+   "at": {
+    "*": {
+     "scene": "res://scenes/world/palace_district.tscn",
+     "zone": "shrine",
+     "title": [
+      "Bopha",
+      "The temple steps, dawn"
+     ],
+     "light": "Morning",
+     "goal": {},
+     "steps": []
+    }
+   }
+  },
+  {
+   "id": "s5_kosal",
+   "segment": 5,
+   "who": "kosal",
+   "if": "kosal_alive == true",
+   "at": {
+    "*": {
+     "scene": "res://scenes/world/work_site.tscn",
+     "zone": "embankment_west",
+     "title": [
+      "Kosal",
+      "The broken embankment, dawn"
+     ],
+     "light": "Morning",
+     "goal": {},
+     "steps": []
+    }
+   }
+  },
+  {
+   "id": "s5_chenda",
+   "segment": 5,
+   "who": "chenda",
+   "at": {
+    "*": {
+     "scene": "res://scenes/world/river_district.tscn",
+     "zone": "reeds_edge",
+     "title": [
+      "Chenda",
+      "The river bank, dawn"
+     ],
+     "light": "Morning",
+     "goal": {},
+     "steps": []
+    }
+   }
+  }
+ ]
+}

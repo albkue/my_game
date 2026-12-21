@@ -36,7 +36,7 @@ var _repaired := {}  # objects already mended tonight
 
 
 func _ready() -> void:
-	if GameState.act != 3:
+	if GameState.act != 3 and GameState.act != 4:  # Act 4 revisits the work site
 		GameState.start_act(3)  # the work site is Kosal's act
 	people_path = PEOPLE_PATH
 	watchmen_path = WATCHMEN_PATH
@@ -192,7 +192,7 @@ func _decorate() -> void:
 
 ## Events due at the start of the act play before the player can move; a loaded game plays none again.
 func _begin_story() -> void:
-	if GameState.is_act_over():
+	if GameState.is_act_over() or segments != null:  # the night's parts start by themselves
 		return
 	player.frozen = true
 	await get_tree().process_frame
@@ -203,7 +203,7 @@ func _process(_delta: float) -> void:
 	_keep_labels_off_the_hud()
 	if player == null or player.frozen or _busy or dialogue_box.active:
 		return
-	if _repair_left == 0 and int(GameState.get_flag("wall_watch")) >= 5 and player.position.x > 45.5 and player.position.z > 30.5 and player.position.z < 34.0:
+	if GameState.act == 3 and _repair_left == 0 and int(GameState.get_flag("wall_watch")) >= 5 and player.position.x > 45.5 and player.position.z > 30.5 and player.position.z < 34.0:
 		_send_off_the_embankment()
 		return
 	_run_triggers()

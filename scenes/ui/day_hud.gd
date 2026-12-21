@@ -381,6 +381,12 @@ func title_card(card: String, caption_text: String) -> void:
 	await tween.finished
 
 
+## Takes the title card away again (a part of the night: the card shows, then the screen opens).
+func clear_title_card() -> void:
+	var quick := DisplayServer.get_name() == "headless"
+	await create_tween().tween_property(_card, "modulate:a", 0.0, 0.05 if quick else 0.8).finished
+
+
 ## Adds a line under the end-of-act summary (for example where the play-test log was saved).
 func add_end_note(text: String) -> void:
 	_end_label.text += "\n\n" + text

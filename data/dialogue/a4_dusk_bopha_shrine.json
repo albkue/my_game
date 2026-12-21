@@ -1,0 +1,15 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 4 Dialogue.md, segment 1. watched >= 3: the distant shrine.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "A small shrine far from the palace. Silence. Footsteps outside, on gravel. They stop. Nothing.",
+      "next": "i1"
+    },
+    "i1": {
+      "speaker": "Bopha",
+      "text": "Whoever you are, I can hear you breathing.",
+      "inner": true
+    }
+  }
+}

@@ -10,6 +10,7 @@ const PORTRAITS_PATH := "res://data/portraits.json"
 const Runner := preload("res://scenes/systems/dialogue_runner.gd")
 
 var active := false
+var played: Array[String] = []  # the ids of the dialogues played in this scene, in order (tests read it)
 
 const REVEAL_CHARS_PER_SECOND := 90.0
 
@@ -44,6 +45,7 @@ func _ready() -> void:
 
 
 func play(dialogue_id: String) -> Dictionary:
+	played.append(dialogue_id)
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DIALOGUE_PATH % dialogue_id))
 	assert(data is Dictionary, "Cannot read dialogue %s" % dialogue_id)
 	_current_id = dialogue_id
