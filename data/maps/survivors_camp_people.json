@@ -1,0 +1,129 @@
+{
+  "_note": "Survivors' camp at the old reservoir (Act 5: Chenda, Epilogue). Named people arrive with their dialogue in Slice 6 so no lines are invented here. 'sealed': the old-channel exit opens when knows_old_channels is true.",
+  "people": [
+    {
+      "name": "Board",
+      "tile": [
+        10,
+        12
+      ],
+      "kind": "object",
+      "action": "board"
+    }
+  ],
+  "zones": {
+    "camp": {
+      "pos": [
+        18.5,
+        12.5
+      ],
+      "radius": 10.0
+    },
+    "reservoir": {
+      "pos": [
+        18.5,
+        6.5
+      ],
+      "radius": 4.0
+    },
+    "fire": {
+      "pos": [
+        15.5,
+        11.5
+      ],
+      "radius": 2.0
+    },
+    "mat": {
+      "pos": [
+        12.5,
+        10.5
+      ],
+      "radius": 1.5
+    },
+    "board": {
+      "pos": [
+        10.5,
+        12.5
+      ],
+      "radius": 1.5
+    },
+    "camp_table": {
+      "pos": [
+        22.5,
+        11.5
+      ],
+      "radius": 2.0
+    },
+    "lim_stall": {
+      "pos": [
+        27.5,
+        16.5
+      ],
+      "radius": 2.5
+    },
+    "reunion": {
+      "pos": [
+        17.5,
+        12.5
+      ],
+      "radius": 3.0
+    },
+    "road_in": {
+      "pos": [
+        20.5,
+        24.5
+      ],
+      "radius": 3.0
+    },
+    "channel_gate": {
+      "pos": [
+        20.5,
+        28.5
+      ],
+      "radius": 1.8
+    },
+    "shrine_edge": {
+      "pos": [
+        33.5,
+        12.5
+      ],
+      "radius": 2.5
+    }
+  },
+  "sealed": [
+    {
+      "id": "old_channel_0",
+      "tile": [
+        19,
+        29
+      ],
+      "open_if": "knows_old_channels == true"
+    },
+    {
+      "id": "old_channel_1",
+      "tile": [
+        20,
+        29
+      ],
+      "open_if": "knows_old_channels == true"
+    },
+    {
+      "id": "old_channel_2",
+      "tile": [
+        21,
+        29
+      ],
+      "open_if": "knows_old_channels == true"
+    },
+    {
+      "id": "old_channel_3",
+      "tile": [
+        22,
+        29
+      ],
+      "open_if": "knows_old_channels == true"
+    }
+  ],
+  "hazards": [],
+  "triggers": []
+}
