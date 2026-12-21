@@ -108,7 +108,7 @@ func _play(part: Dictionary, spec: Dictionary) -> void:
 	var player: CharacterBody3D = world.player
 	player.frozen = true
 	night()["hero"] = String(part["who"]).capitalize()
-	player.hero = night()["hero"]
+	player.set_hero(night()["hero"])
 	night()["last_scene"] = spec["scene"]
 	GameState.set_phase(LIGHT[spec.get("light", "Night")])
 	player.position = world.zone_of(spec["zone"])
