@@ -1,0 +1,14 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 4 Dialogue.md, segment 1. The moat as it stands at dusk (moat_state), shown before it matters. DRAFT: the guard's joke is one line drafted from the sentence 'a guard jokes that no one could swim it'.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "The lamps of the city are reflected in a full moat.",
+      "next": "joke"
+    },
+    "joke": {
+      "speaker": "Guard",
+      "text": "No one could swim that, engineer. Not even a Cham."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 4 Dialogue.md, segment 1. The workers' camp (otherwise).",
+  "nodes": {
+    "start": {
+      "speaker": "Kosal",
+      "text": "I can't sleep. Every time I close my eyes, I hear stone breaking.",
+      "inner": true
+    }
+  }
+}

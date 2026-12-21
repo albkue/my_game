@@ -98,6 +98,9 @@ func days_in_act() -> int:
 
 ## Who the player is in this act (data/acts.json "hero").
 func hero_name() -> String:
+	var night_hero: String = systems.get("act4", {}).get("hero", "")  # the night changes hands between parts
+	if act == 4 and night_hero != "":
+		return night_hero
 	return _acts[str(act)].get("hero", "")
 
 
@@ -192,6 +195,8 @@ func check(condition: String) -> bool:
 	var have: Variant
 	if parts[0] == "day":
 		have = day
+	elif parts[0] == "act":
+		have = act
 	elif parts[0] == "phase":
 		have = phase_name()
 	elif parts[0].begins_with("card."):
@@ -202,6 +207,8 @@ func check(condition: String) -> bool:
 		have = Tutorial.beat_index() if parts[1] not in ["==", "!="] else Tutorial.beat_id()
 		if parts[1] not in ["==", "!="]:
 			parts[2] = str(Tutorial.index_of(parts[2]))
+	elif parts[0].begins_with("choice."):  # Act 4: what the player decided during the night
+		have = systems.get("act4", {}).get("choices", {}).get(parts[0].substr(7))
 	elif parts[0] == "clues":  # the clue cards held in this act (Act 3: Thon confesses once Kosal has two)
 		have = Board.clue_count().x
 	elif parts[0] == "water.gap_days":
@@ -230,6 +237,10 @@ func apply(action: String) -> void:
 	if parts[0].begins_with("has."):  # "has.cloth = true": give or take an item (autoload Carry)
 		assert(parts[1] == "=" and value is bool, "Bad item action: %s" % action)
 		Carry.set_has(parts[0].substr(4), value)
+		return
+	if parts[0].begins_with("choice."):  # "choice.s2_route = crew_stay": a decision of the night, not a flag
+		assert(parts[1] == "=", "Bad choice action: %s" % action)
+		systems.get_or_add("act4", {}).get_or_add("choices", {})[parts[0].substr(7)] = value
 		return
 	match parts[1]:
 		"=": set_flag(parts[0], value)

@@ -71,6 +71,7 @@ func _ready() -> void:
 	watchmen_path = WATCHMEN_PATH
 	sight_blockers = "#SHMV"  # walls and buildings; water does not block sight
 	make_runner()
+	load_site_data(JSON.parse_string(FileAccess.get_file_as_string(people_path)))  # zones (Act 4 uses them)
 	var labels := load_map(MAP_PATH)
 	var rows := map_rows
 
@@ -347,6 +348,10 @@ func run_action(thing: Node) -> Dictionary:
 			await runner.think(msg)
 		"water_log":
 			await water_panel.show_log()
+		"wheel":
+			await _night_wheel()
+		"channel":
+			await _night_channel()
 		"boat":
 			# A boat needs water: when the moat runs dry the landing is too shallow to row from.
 			if Water.level(thing.point) <= Water.DRY_LEVEL:
@@ -496,3 +501,58 @@ func _add_ford_stones(rect: Rect2) -> void:
 		stone.radial_segments = 7
 		var x := rect.position.x + 0.35 + i * (rect.size.x - 0.7) / 2.0
 		_add_mesh(stone, material, Vector3(x, -WATER_DEPTH + 0.01, rect.get_center().y))
+
+
+# ---------------------------------------------------------------- Act 4, segment 2: the water gate by night
+
+const WHEEL_SECONDS := 3.0  # how long the use key is held to turn the wheel
+var wheel_progress := 0.0  # 0 to 1 while the wheel turns (the bar on the screen)
+
+
+## The main gate's wheel. A choice at the wheel (dialogue data) says how Rith meets the water: with the crew, or
+## alone. Closing it by hand (staying with the crew, or trying alone) takes the use key held for three seconds; the
+## route is only recorded when the wheel has turned. The outcome is Act4Rules' (scenes decide nothing).
+func _night_wheel() -> void:
+	var choices: Dictionary = GameState.systems.get("act4", {}).get("choices", {})
+	if choices.has("s2_route") or choices.get("s2_order", "") in ["obey", "pretend"]:
+		return
+	var crew: bool = int(GameState.get_flag("trust_crew")) >= 2
+	await dialogue_box.play("a4_s2_wheel_crew" if crew else "a4_s2_wheel_alone")
+	var pick: String = choices.get("s2_pick", "")
+	if pick == "crew_stay" or pick == "alone_try":
+		await _hold_wheel()
+		GameState.apply("choice.s2_route = %s" % pick)
+		await dialogue_box.play("a4_s2_done_%s" % pick)
+
+
+## Rith pulls the lower pin of the gate from the old channel: the quiet way (Ta Som's, or Sambath's).
+func _night_channel() -> void:
+	var choices: Dictionary = GameState.systems.get("act4", {}).get("choices", {})
+	if choices.has("s2_route") or choices.get("s2_order", "") in ["obey", "pretend"]:
+		return
+	await dialogue_box.play("a4_s2_channels_ta_som" if int(GameState.get_flag("ta_som_bond")) >= 2 else "a4_s2_channels_sambath")
+
+
+## Holds the wheel: the bar fills while the use key is held and falls back when it is not.
+func _hold_wheel() -> void:
+	wheel_progress = 0.0
+	player.frozen = false  # the player stays at the wheel: moving away loses the turn
+	var bar := ProgressBar.new()
+	bar.max_value = 1.0
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(300, 18)
+	var layer := CanvasLayer.new()
+	layer.add_child(bar)
+	bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	bar.position.y -= 120.0
+	add_child(layer)
+	hud.toast(tr("Hold %s to turn the wheel.") % tr("the use key"))
+	var at := player.position
+	while wheel_progress < 1.0:
+		await get_tree().process_frame
+		var delta := get_process_delta_time()
+		var held := Input.is_action_pressed("interact") and player.position.distance_to(at) < 2.5
+		wheel_progress = clampf(wheel_progress + (delta if held else -delta) / WHEEL_SECONDS, 0.0, 1.0)
+		bar.value = wheel_progress
+	layer.queue_free()
+	player.frozen = true

@@ -1,0 +1,24 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 4 Dialogue.md, segment 1. Rith is chief engineer (rith_promoted).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "The gate house. Steward Heng enters without knocking.",
+      "next": "h1"
+    },
+    "h1": {
+      "speaker": "Steward Heng",
+      "text": "Chief engineer. Lord Virendra's compliments. A release of water will be needed tonight, from the main gate. His order will come at the proper hour.",
+      "next": "r1"
+    },
+    "r1": {
+      "speaker": "Rith",
+      "text": "A release? At night? In the dry season?",
+      "next": "h2"
+    },
+    "h2": {
+      "speaker": "Steward Heng",
+      "text": "Lord Virendra says you are a careful man. Be careful tonight."
+    }
+  }
+}

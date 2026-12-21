@@ -12,6 +12,7 @@ const Watchman := preload("res://scenes/world/watchman.gd")
 const Ambience := preload("res://scenes/world/ambience.gd")
 const AngkorProps := preload("res://scenes/world/angkor_props.gd")
 const ActRunner := preload("res://scenes/systems/act_runner.gd")
+const SegmentRunner := preload("res://scenes/systems/segment_runner.gd")
 const DialogueBox := preload("res://scenes/ui/dialogue_box.gd")
 const DayHud := preload("res://scenes/ui/day_hud.gd")
 const BoardPanel := preload("res://scenes/ui/board_panel.gd")
@@ -52,6 +53,7 @@ var map_size := Vector2i.ZERO
 var map_rows: Array[String] = []
 var watchmen: Array[Node3D] = []
 var player: CharacterBody3D
+var segments: Node  # Act 4 only: the segment runner
 var runner: Node  # the act runner: time, story events, act end, autosave (scenes/systems/act_runner.gd)
 var dialogue_box: CanvasLayer
 var hud: CanvasLayer
@@ -84,6 +86,16 @@ func load_map(path: String) -> Dictionary:
 	map_size = Vector2i(rows[0].length(), rows.size())
 	map_rows = rows
 	return labels
+
+
+## Does a thing of the district's data (a person, a watchman, a trigger, a sealed door) belong to this act? Its
+## "acts" list says; without one it belongs to the acts 0 to 3. Act 4 revisits the maps, so nothing of the earlier
+## acts stands there unless the data asks for it ("acts": [4], or [2, 4] for what both acts use).
+static func in_act(spec: Dictionary) -> bool:
+	for number: Variant in spec.get("acts", [0, 1, 2, 3]):
+		if int(number) == GameState.act:  # JSON numbers are floats
+			return true
+	return false
 
 
 ## Creates the act runner. Call it first in `_ready`, before any Interactable exists.
@@ -160,6 +172,13 @@ func build_common(map_start: Vector3) -> void:
 
 	hud.back_to_title.connect(_on_back_to_title)
 	hud.continue_pressed.connect(runner.begin_next_act)
+	if GameState.act_info().has("segments"):  # Act 4: parts instead of days (scenes/systems/segment_runner.gd)
+		segments = SegmentRunner.new()
+		segments.name = "SegmentRunner"
+		segments.runner = runner
+		segments.world = self
+		add_child(segments)
+		segments.start.call_deferred()
 	if GameState.is_act_over():  # a loaded game whose act has already ended
 		player.frozen = true
 		hud.show_act_end()
@@ -223,6 +242,8 @@ func _on_time_changed(_day: int, _phase: int) -> void:
 func _spawn_people() -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(people_path))
 	for spec in data["people"]:
+		if not in_act(spec):
+			continue
 		var thing := Interactable.new()
 		thing.setup(spec["name"], spec.get("dialogue", ""), spec["kind"] == "person", spec.get("action", ""))
 		thing.id = spec.get("id", spec["name"])
@@ -256,6 +277,8 @@ func _spawn_watchmen() -> void:
 		return
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(watchmen_path))
 	for spec in data["watchmen"]:
+		if not in_act(spec):
+			continue
 		var watchman := Watchman.new()
 		for tile in spec["path"]:
 			watchman.path.append(tile_center(Vector2i(tile[0], tile[1])))
@@ -286,8 +309,11 @@ func load_site_data(data: Dictionary) -> void:
 	for id: String in data.get("zones", {}):
 		var zone: Dictionary = data["zones"][id]
 		zones[id] = {"pos": Vector3(zone["pos"][0], 0, zone["pos"][1]), "radius": float(zone["radius"])}
-	triggers = data.get("triggers", [])
+	triggers = data.get("triggers", []).filter(in_act)
 	for door: Dictionary in data.get("sealed", []):
+		if not in_act(door):  # a door of another act stays open (its tile is still built, so the map is whole)
+			door = door.duplicate()
+			door["open_if"] = "act >= 0"
 		sealed[door["id"]] = {"tile": Vector2i(door["tile"][0], door["tile"][1]), "open_if": door["open_if"]}
 
 

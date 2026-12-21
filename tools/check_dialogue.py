@@ -18,7 +18,7 @@ FLAGS = json.loads((DATA / "flags.json").read_text(encoding="utf-8"))["flags"]
 WALKABLE = set(".=fPrcs,;hqgve")  # ground, planks, field, start, reeds (wading), a crawl gap, steps; palace: temple ground, servants' ground, halls, garden, pond pavilion
 MAX_CHOICES = 3
 SCENES = ("dance", "to_garden", "belief", "audience", "end_search", "to_far_shrine", "repair")  # and "go:<zone>"  # scenes a district's run_scene knows
-ACTIONS = ("gates", "measure", "water_log", "board", "boat", "tap", "look", "carve")
+ACTIONS = ("gates", "measure", "water_log", "board", "boat", "tap", "look", "carve", "wheel", "channel")
 PHASES = ("Morning", "Midday", "Afternoon", "Evening", "Night")  # must match GameState.PHASE_NAMES
 ITEMS = json.loads((DATA / "items.json").read_text(encoding="utf-8"))["items"]
 TUTORIAL = json.loads((DATA / "tutorial" / "act0.json").read_text(encoding="utf-8"))["beats"]
@@ -28,6 +28,16 @@ for _clue_file in sorted((DATA / "clues").glob("*.json")):
     CARDS.update(json.loads(_clue_file.read_text(encoding="utf-8"))["cards"])
 WATER_POINTS = ("town", "field", "moat")  # must match Water.POINTS
 SYSTEMS = ("water",)  # systems an act can list in acts.json
+# Act 4: the decisions of the night (choice.<key> = value, not flags) and the start positions; must match
+# Act4Rules.CHOICES and Act4Rules.start() in scenes/systems/act4_rules.gd.
+CHOICE_KEYS = ("s2_pick", "dusk_khim", "dusk_warn", "s2_order", "s2_route", "s2_timer_ok", "s3_kosal", "s3_destination", "s3_cross",
+               "s4_sankara", "s4_quarters", "s4_home", "s4_cross", "s4_shrine_ok")
+POSITIONS = {
+    "rith": ("reservoir_far", "gate_house", "canal"),
+    "bopha": ("home", "palace_sankara", "palace_virendra", "shrine", "quarters"),
+    "kosal": ("embankment_workers", "embankment_guards", "feast", "camp"),
+}
+NIGHT_LIGHTS = ("Evening", "Night", "Morning")
 
 
 def check_expr(expr: str, is_action: bool, where: str, problems: list[str]) -> None:
@@ -43,6 +53,12 @@ def check_expr(expr: str, is_action: bool, where: str, problems: list[str]) -> N
     ops = {"=", "+=", "-="} if is_action else {"==", "!=", ">=", "<=", ">", "<"}
     if op not in ops:
         problems.append(f"{where}: bad operator '{op}' in '{expr}'")
+    if flag.startswith("choice."):  # Act 4: a decision of the night, kept in systems.act4.choices
+        if flag[7:] not in CHOICE_KEYS:
+            problems.append(f"{where}: unknown choice '{flag[7:]}' ({', '.join(CHOICE_KEYS)})")
+        if op not in (("=",) if is_action else ("==", "!=")):
+            problems.append(f"{where}: '{expr}' must be 'choice.<key> = value' (or == / != in a condition)")
+        return
     if flag.startswith("has."):  # an item carried (data/items.json): true or false
         if flag[4:] not in ITEMS:
             problems.append(f"{where}: unknown item '{flag[4:]}'")
@@ -55,11 +71,11 @@ def check_expr(expr: str, is_action: bool, where: str, problems: list[str]) -> N
         if raw not in BEATS:
             problems.append(f"{where}: unknown beat '{raw}'")
         return
-    pseudo = flag in ("day", "phase", "clues") or flag.startswith(("card.", "water."))
+    pseudo = flag in ("day", "phase", "clues", "act") or flag.startswith(("card.", "water."))
     if pseudo and is_action:
         problems.append(f"{where}: '{flag}' can be read in conditions but not set ('{expr}')")
         return
-    if flag in ("day", "clues") or flag.startswith("water."):
+    if flag in ("day", "clues", "act") or flag.startswith("water."):
         if not re.fullmatch(r"-?\d+", raw):
             problems.append(f"{where}: {flag} must be compared with a number ('{expr}')")
         if flag.startswith("water.") and flag[6:] not in (*WATER_POINTS, "gap_days"):
@@ -361,6 +377,57 @@ def check_acts(problems: list[str]) -> None:
                 problems.append(f"{kind}/{path.name}: must be named act<N>.json for an act in acts.json")
 
 
+def check_segments(problems: list[str]) -> None:
+    """data/segments/act4.json: the parts of the night (who, where for each start position, goal, steps)."""
+    acts = json.loads((DATA / "acts.json").read_text(encoding="utf-8"))["acts"]
+    for number, act in acts.items():
+        if "segments" not in act:
+            continue
+        path = ROOT / act["segments"].removeprefix("res://")
+        if not path.exists():
+            problems.append(f"acts.json act {number}: segments file '{act['segments']}' does not exist")
+            continue
+        seen = set()
+        for part in json.loads(path.read_text(encoding="utf-8"))["parts"]:
+            where = f"{path.name}: {part.get('id')}"
+            if part.get("id") in seen:
+                problems.append(f"{where}: duplicate id")
+            seen.add(part.get("id"))
+            if part.get("who") not in ("rith", "bopha", "kosal", "chenda"):
+                problems.append(f"{where}: unknown character '{part.get('who')}'")
+            if "if" in part:
+                check_expr(part["if"], False, where, problems)
+            for key, spec in part.get("at", {}).items():
+                here = f"{where} at {key}"
+                if key != "*" and key not in POSITIONS.get(part.get("who"), ()):
+                    problems.append(f"{here}: not a start position of {part.get('who')}")
+                scene = spec.get("scene", "")
+                zones_file = DATA / "maps" / (Path(scene).stem + "_people.json")
+                if not (ROOT / scene.removeprefix("res://")).exists() or not zones_file.exists():
+                    problems.append(f"{here}: scene '{scene}' does not exist")
+                    continue
+                zones = json.loads(zones_file.read_text(encoding="utf-8")).get("zones", {})
+                if spec.get("zone") not in zones:
+                    problems.append(f"{here}: unknown zone '{spec.get('zone')}'")
+                if "reach" in spec.get("goal", {}) and spec["goal"]["reach"] not in zones:
+                    problems.append(f"{here}: unknown goal zone '{spec['goal']['reach']}'")
+                if spec.get("light") not in NIGHT_LIGHTS:
+                    problems.append(f"{here}: light must be one of {NIGHT_LIGHTS}")
+                if len(spec.get("title", [])) != 2:
+                    problems.append(f"{here}: title is [name, place]")
+                for action in spec.get("timer", {}).get("on_fail", []):
+                    check_expr(action, True, f"{here} timer", problems)
+                for i, step in enumerate(spec.get("steps", []), 1):
+                    if "dialogue" in step and not (DATA / "dialogue" / f"{step['dialogue']}.json").exists():
+                        problems.append(f"{here} step {i}: dialogue '{step['dialogue']}' does not exist")
+                    if not ({"dialogue", "scene", "set"} & set(step)):
+                        problems.append(f"{here} step {i}: needs a dialogue, a scene or actions")
+                    if "if" in step:
+                        check_expr(step["if"], False, f"{here} step {i}", problems)
+                    for action in step.get("set", []):
+                        check_expr(action, True, f"{here} step {i}", problems)
+
+
 def check_zones(path: Path, data: dict, rows: list[str], problems: list[str]) -> None:
     """Named places and hazards of a district (the Act 0 people file)."""
     for zone_id, zone in data.get("zones", {}).items():
@@ -454,6 +521,7 @@ def check_tutorial(problems: list[str]) -> None:
 def main() -> int:
     problems: list[str] = []
     check_acts(problems)
+    check_segments(problems)
     check_tutorial(problems)
     dialogues = sorted((DATA / "dialogue").glob("*.json"))
     for path in dialogues:

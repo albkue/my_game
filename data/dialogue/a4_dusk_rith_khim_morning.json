@@ -1,0 +1,19 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 4 Dialogue.md, segment 1. Khim has no orders: he promises to read it in the morning.",
+  "nodes": {
+    "start": {
+      "speaker": "Captain Khim",
+      "text": "The engineer. Everyone comes to my gate today. What is it?",
+      "next": "r"
+    },
+    "r": {
+      "speaker": "Rith",
+      "text": "Proof. The water from the reservoir is being sold, by Lord Virendra's office. The side gate. The night carts. The records are false.",
+      "next": "k2"
+    },
+    "k2": {
+      "speaker": "Captain Khim",
+      "text": "I'll read it in the morning, engineer. Tonight I have a gate to sit beside."
+    }
+  }
+}

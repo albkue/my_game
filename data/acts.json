@@ -279,13 +279,40 @@
     {
      "text": "The prototype ends here. Act 4 is not built yet."
     }
-   ]
+   ],
+   "next_act": 4
   },
   "4": {
    "name": "The Night of Fire",
    "days": 1,
+   "hero": "Rith",
    "moon_nights": 0,
-   "systems": []
+   "systems": [],
+   "scene": "res://scenes/world/night_gate.tscn",
+   "segments": "res://data/segments/act4.json",
+   "hud": {
+    "time": false,
+    "goal": false,
+    "risk": false
+   },
+   "next_act": 5,
+   "summary": [
+    {
+     "text": "{truth_count} of the three truths reached the right people before the night."
+    },
+    {
+     "text": "The water gate was left {water_gate}."
+    },
+    {
+     "text": "The embankment: {embankment}."
+    },
+    {
+     "text": "People who reached safety: {refugees} of {max:refugees}."
+    },
+    {
+     "text": "Lord Virendra: {virendra_exposed}."
+    }
+   ]
   },
   "5": {
    "name": "Ashes",
@@ -293,5 +320,6 @@
    "hero": "Chenda",
    "systems": []
   }
- }
+ },
+ "_note_act4": "Act 4 has no days: 'segments' names the file of parts (vault 09-Game/Act 4/Night of Fire Mechanics); 'scene' is the door that opens the current part's scene."
 }
