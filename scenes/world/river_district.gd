@@ -198,6 +198,8 @@ func _process(delta: float) -> void:
 ## A hazard crosses the path when the player enters its zone while its "when" holds. Whether it hit
 ## and what follows are data (hazards in the people file).
 func _run_hazards(delta: float) -> void:
+	if PausePanel.any_open:  # the pause menu stops the dog too
+		return
 	for hazard: Dictionary in hazards:
 		var once: Array = GameState.systems.get_or_add("act0", {"beat": "", "t": 0.0, "log": [], "once": []})["once"]
 		if _dog_time < 0.0:

@@ -14,7 +14,9 @@ var autosave_slot := 0
 
 func autosave() -> void:
 	if autosave_enabled:
-		save_game(autosave_slot)
+		var err := save_game(autosave_slot)
+		if err != OK:
+			push_error("Autosave failed: %s" % error_string(err))
 
 
 func save_game(slot := 0) -> Error:
@@ -25,10 +27,21 @@ func save_game(slot := 0) -> Error:
 		return FileAccess.get_open_error()
 	file.store_string(JSON.stringify({"version": SAVE_VERSION, "state": GameState.to_dict()}))
 	file.close()
-	# Write to a temp file first so a crash mid-write never corrupts the existing save.
-	if FileAccess.file_exists(path):
-		DirAccess.remove_absolute(path)
-	return DirAccess.rename_absolute(tmp_path, path)
+	# Write to a temp file first so a crash mid-write never corrupts the existing save. The old save
+	# is moved to a .bak (not deleted) until the new one is in place, and put back if the rename fails.
+	var bak_path := path + ".bak"
+	var had_old := FileAccess.file_exists(path)
+	if had_old:
+		DirAccess.remove_absolute(bak_path)
+		DirAccess.rename_absolute(path, bak_path)
+	var err := DirAccess.rename_absolute(tmp_path, path)
+	if err != OK:
+		push_error("Could not write save %s: %s" % [path, error_string(err)])
+		if had_old:
+			DirAccess.rename_absolute(bak_path, path)
+		return err
+	DirAccess.remove_absolute(bak_path)
+	return OK
 
 
 ## Loads a save into GameState. On any error GameState is left untouched.

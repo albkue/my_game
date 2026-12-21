@@ -6,6 +6,7 @@ extends Node3D
 signal spotted
 
 const Figure := preload("res://scenes/characters/figure.gd")
+const PausePanel := preload("res://scenes/ui/pause_panel.gd")
 
 const VIEW_DISTANCE := 4.7
 const VIEW_HALF_ANGLE := 0.61  # radians: a cone about 70 degrees wide
@@ -119,6 +120,8 @@ func _cone_mesh() -> MeshInstance3D:
 func _physics_process(delta: float) -> void:
 	if not visible:
 		alert = 0.0
+		return
+	if PausePanel.any_open:  # the pause menu stops the patrol and the alert meter
 		return
 	var moved := _walk(delta)
 	_view.rotation.y = -atan2(facing.z, facing.x)
