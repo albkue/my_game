@@ -21,6 +21,7 @@ var point := ""
 var destination := Vector2i(-1, -1)  # boats: the landing tile they go to
 var badge := {}  # prompt badge from the people file: {"kind": sleep / morning / phase / risk, "if": condition}
 var id := ""  # what the tutorial and the story call it; the name unless the people file gives one
+var routine := {}  # phase name -> [tile_x, tile_y]: where she is at that time of day (the people file "routine")
 var wander := 0.0  # tiles: a person with a radius strolls about her spot (the people file "wander")
 var carry_ok := false  # can be used while the player carries something in both hands
 var show_if := ""  # a condition (data/maps/*_people.json); the thing is there only while it holds

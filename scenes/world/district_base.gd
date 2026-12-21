@@ -250,6 +250,7 @@ func _spawn_people() -> void:
 		thing.id = spec.get("id", spec["name"])
 		thing.carry_ok = spec.get("carry_ok", false)
 		thing.wander = float(spec.get("wander", 0.0))
+		thing.routine = spec.get("routine", {})
 		thing.point = spec.get("point", "")
 		thing.show_if = spec.get("show_if", "")
 		thing.badge = spec.get("badge", {})
