@@ -16,7 +16,29 @@
         7
       ],
       "kind": "person",
-      "dialogue": "sambath_day1"
+      "dialogue": "sambath_day1",
+      "routine": {
+        "Morning": [
+          5,
+          7
+        ],
+        "Midday": [
+          3,
+          10
+        ],
+        "Afternoon": [
+          5,
+          7
+        ],
+        "Evening": [
+          5,
+          11
+        ],
+        "Night": [
+          5,
+          7
+        ]
+      }
     },
     {
       "name": "Water record",
@@ -34,7 +56,29 @@
         12
       ],
       "kind": "person",
-      "dialogue": "pheap_day2"
+      "dialogue": "pheap_day2",
+      "routine": {
+        "Morning": [
+          31,
+          12
+        ],
+        "Midday": [
+          26,
+          5
+        ],
+        "Afternoon": [
+          31,
+          12
+        ],
+        "Evening": [
+          36,
+          16
+        ],
+        "Night": [
+          36,
+          16
+        ]
+      }
     },
     {
       "name": "Mae Srey",
@@ -43,7 +87,29 @@
         17
       ],
       "kind": "person",
-      "dialogue": "mae_srey_day5"
+      "dialogue": "mae_srey_day5",
+      "routine": {
+        "Morning": [
+          11,
+          17
+        ],
+        "Midday": [
+          18,
+          17
+        ],
+        "Afternoon": [
+          18,
+          17
+        ],
+        "Evening": [
+          11,
+          17
+        ],
+        "Night": [
+          11,
+          17
+        ]
+      }
     },
     {
       "name": "Rith's mat",
@@ -168,7 +234,29 @@
         18
       ],
       "kind": "person",
-      "dialogue": "chenda_market"
+      "dialogue": "chenda_market",
+      "routine": {
+        "Morning": [
+          11,
+          18
+        ],
+        "Midday": [
+          18,
+          18
+        ],
+        "Afternoon": [
+          18,
+          18
+        ],
+        "Evening": [
+          11,
+          18
+        ],
+        "Night": [
+          11,
+          18
+        ]
+      }
     },
     {
       "name": "Trader",
@@ -178,7 +266,29 @@
         16
       ],
       "kind": "person",
-      "dialogue": "trader"
+      "dialogue": "trader",
+      "routine": {
+        "Morning": [
+          18,
+          16
+        ],
+        "Midday": [
+          18,
+          13
+        ],
+        "Afternoon": [
+          18,
+          16
+        ],
+        "Evening": [
+          18,
+          13
+        ],
+        "Night": [
+          18,
+          16
+        ]
+      }
     },
     {
       "name": "Boat (west landing)",
