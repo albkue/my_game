@@ -7,6 +7,8 @@ const MAP_PATH := "res://data/maps/survivors_camp.txt"
 const PEOPLE_PATH := "res://data/maps/survivors_camp_people.json"
 const WATCHMEN_PATH := "res://data/maps/survivors_camp_watchmen.json"
 const WATER_SHADER := preload("res://scenes/world/water.gdshader")
+const Camp := preload("res://scenes/systems/act5_camp.gd")
+const CampPanel := preload("res://scenes/ui/camp_panel.gd")
 const HEIGHT := {"#": 1.6, "H": 1.9, "k": 0.7, "X": DOOR_HEIGHT}
 const GROUND := Color(0.62, 0.54, 0.39)
 const ROAD := Color(0.56, 0.48, 0.35)
@@ -16,7 +18,9 @@ const LAMP_PLACES: Array[Vector2] = [
 ]
 
 var reservoir_water: ShaderMaterial
+var camp_panel: CanvasLayer
 var _lamps: Array[OmniLight3D] = []
+var _cutaway_roofs: Array[Node3D] = []
 
 
 func _ready() -> void:
@@ -105,10 +109,42 @@ func _decorate() -> void:
 	AngkorProps.add_reed_clump(self, Vector3(24.5, 0, 6.2), 9, 0.45, 13)
 
 
+func _add_panels() -> void:
+	camp_panel = CampPanel.new()
+	camp_panel.name = "CampPanel"
+	add_child(camp_panel)
+
+
+func run_action(thing: Node) -> Dictionary:
+	var result := {"time": 0, "sleep": false}
+	if thing.action == "camp":
+		if await camp_panel.edit_camp() and camp_panel.last_summary != "":
+			hud.toast(camp_panel.last_summary)
+	return result
+
+
+func run_scene(id: String) -> void:
+	if id.begins_with("go:"):
+		var zone: String = id.substr(3)
+		await _teleport_to(zones[zone]["pos"])
+		return
+	match id:
+		"camp":
+			if await camp_panel.edit_camp() and camp_panel.last_summary != "":
+				hud.toast(camp_panel.last_summary)
+		"capture":
+			Camp.record_capture()
+			hud.toast(tr("Captured. Escaped before dawn — a day is lost."))
+		_:
+			push_error("Unknown scene: %s" % id)
+
+
 func _process(_delta: float) -> void:
 	_keep_labels_off_the_hud()
 	if player == null or player.frozen or _busy or dialogue_box.active:
 		return
+	if not _cutaway_roofs.is_empty():
+		Camp.update_cutaway(map_rows, player.position, _cutaway_roofs)
 	_run_triggers()
 
 
