@@ -121,9 +121,11 @@ func _read_face() -> void:
 func _show_current() -> void:
 	if _runner.finished:
 		active = false
+		get_tree().call_group("npc_brains", "on_speaker", "")
 		_panel.hide()
 		finished.emit()
 		return
+	get_tree().call_group("npc_brains", "on_speaker", _runner.speaker)  # that person gestures while she speaks
 	_speaker.text = tr(_runner.speaker)
 	_portrait.texture = _portraits.get(_runner.speaker)
 	_portrait.visible = _portrait.texture != null

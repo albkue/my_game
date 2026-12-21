@@ -9,6 +9,7 @@ signal activated(thing: Node)
 
 const Figure := preload("res://scenes/characters/figure.gd")
 const AngkorProps := preload("res://scenes/world/angkor_props.gd")
+const NpcBrain := preload("res://scenes/characters/npc_brain.gd")
 const PERSON_SIZE := Vector3(0.75, 1.65, 0.75)
 const OBJECT_SIZE := Vector3(0.75, 0.9, 0.75)
 const TALK_RADIUS := 1.4
@@ -20,6 +21,7 @@ var point := ""
 var destination := Vector2i(-1, -1)  # boats: the landing tile they go to
 var badge := {}  # prompt badge from the people file: {"kind": sleep / morning / phase / risk, "if": condition}
 var id := ""  # what the tutorial and the story call it; the name unless the people file gives one
+var wander := 0.0  # tiles: a person with a radius strolls about her spot (the people file "wander")
 var carry_ok := false  # can be used while the player carries something in both hands
 var show_if := ""  # a condition (data/maps/*_people.json); the thing is there only while it holds
 var name_label: Label3D
@@ -40,6 +42,10 @@ func setup(p_name: String, p_dialogue: String, is_person: bool, p_action := "") 
 		_figure.setup(p_name)
 		add_child(_figure)
 		_material = _figure.cloth_material
+		var brain := NpcBrain.new()
+		brain.name = "Brain"
+		add_child(brain)
+		brain.setup(self, _figure)
 	else:
 		_material = AngkorProps.build_interactable_prop(self, p_name, action)
 

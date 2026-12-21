@@ -32,7 +32,7 @@ func _ready() -> void:
 		if Figure.look_for(who)["cloth"] == crimson:
 			wearing_crimson.append(who)
 	wearing_crimson.sort()
-	_check(wearing_crimson == ["Crimson guard", "Lord Virendra", "Steward Heng"], "only Virendra's household wears crimson (%s)" % [wearing_crimson])
+	_check(wearing_crimson == ["Crimson guard", "Lord Virendra", "Steward Heng", "Virendra's man"], "only Virendra's household wears crimson (%s)" % [wearing_crimson])
 	_check(Figure.look_for("Chenda")["top"] != null and Figure.look_for("Bopha")["top"] != null,
 		"the two girls under 18 are always covered above the waist")
 

@@ -172,6 +172,7 @@
     },
     {
       "name": "Trader",
+      "wander": 1.2,
       "tile": [
         18,
         16
