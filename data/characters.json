@@ -1,21 +1,315 @@
 {
-  "_note": "Grey-box look per character: cloth = wrapped lower garment, top = breast cloth or shawl (none = bare above the waist, as in the reliefs), hair = hair colour. Colours follow the vault note 'Character Design' (read from above: one main colour each; deep crimson belongs to Virendra's household only). Characters not listed use 'default'.",
-  "default": {"cloth": "#7A6A52", "hair": "#1A1714"},
+  "_note": "Grey-box look per character: cloth = wrapped lower garment, top = breast cloth or shawl (none = bare above the waist, as in the reliefs), hair = hair colour. Colours follow the vault note 'Character Design' (read from above: one main colour each; deep crimson belongs to Virendra's household only). Characters not listed use 'default'. Optional per character: height and width (body scale), stoop (torso lean, radians), skin (tint), hair_style (bun, short), accent (colour of cloth details) and accessories (headband, rope_band, arm_cloth, shoulder_cloth, apron, gold_ornament, cane, spear, basket).",
+  "default": {
+    "cloth": "#7A6A52",
+    "hair": "#1A1714"
+  },
   "characters": {
-    "Rith": {"cloth": "#3E4A6B", "hair": "#1A1714"},
-    "Ta Som": {"cloth": "#B9BFCC", "hair": "#C9C6C0"},
-    "Sambath": {"cloth": "#7A6A52", "hair": "#1A1714"},
-    "Pheap": {"cloth": "#6E7348", "top": "#8A7E5E", "hair": "#1A1714"},
-    "Mae Srey": {"cloth": "#6B4A32", "top": "#5E7F7A", "hair": "#2A2420"},
-    "Chenda": {"cloth": "#6B4A32", "top": "#5E7F7A", "hair": "#1A1714"},
-    "Night guard": {"cloth": "#4A4038", "hair": "#1A1714"},
-    "Trader": {"cloth": "#8C7A5B", "top": "#A89A7A", "hair": "#1A1714"},
-    "Watchman": {"cloth": "#2E3350", "hair": "#1A1714"},
-    "Kosal": {"cloth": "#A2452B", "hair": "#1A1714"},
-    "Bopha": {"cloth": "#E9DFC8", "top": "#C98A86", "hair": "#1A1714"},
-    "Lord Virendra": {"cloth": "#7A1E26", "hair": "#6E6A66"},
-    "Crimson guard": {"cloth": "#7A1E26", "hair": "#1A1714"},
-    "Cham guard": {"cloth": "#3F5A4A", "hair": "#1A1714"},
-    "Steward Heng": {"cloth": "#7A1E26", "hair": "#1A1714"}
+    "Rith": {
+      "cloth": "#3E4A6B",
+      "hair": "#1A1714"
+    },
+    "Ta Som": {
+      "cloth": "#B9BFCC",
+      "hair": "#C9C6C0"
+    },
+    "Sambath": {
+      "cloth": "#7A6A52",
+      "hair": "#1A1714"
+    },
+    "Pheap": {
+      "cloth": "#6E7348",
+      "top": "#8A7E5E",
+      "hair": "#1A1714"
+    },
+    "Mae Srey": {
+      "cloth": "#6B4A32",
+      "top": "#5E7F7A",
+      "hair": "#2A2420"
+    },
+    "Chenda": {
+      "cloth": "#6B4A32",
+      "top": "#5E7F7A",
+      "hair": "#1A1714"
+    },
+    "Night guard": {
+      "cloth": "#4A4038",
+      "hair": "#1A1714"
+    },
+    "Trader": {
+      "cloth": "#8C7A5B",
+      "top": "#A89A7A",
+      "hair": "#1A1714"
+    },
+    "Watchman": {
+      "cloth": "#2E3350",
+      "hair": "#1A1714"
+    },
+    "Kosal": {
+      "cloth": "#A2452B",
+      "hair": "#1A1714"
+    },
+    "Bopha": {
+      "cloth": "#E9DFC8",
+      "top": "#C98A86",
+      "hair": "#1A1714"
+    },
+    "Lord Virendra": {
+      "cloth": "#7A1E26",
+      "hair": "#6E6A66"
+    },
+    "Crimson guard": {
+      "cloth": "#7A1E26",
+      "hair": "#1A1714",
+      "hair_style": "short",
+      "height": 1.04,
+      "width": 1.04,
+      "accessories": [
+        "spear"
+      ]
+    },
+    "Cham guard": {
+      "cloth": "#3F5A4A",
+      "hair": "#1A1714"
+    },
+    "Steward Heng": {
+      "cloth": "#7A1E26",
+      "hair": "#1A1714",
+      "hair_style": "short",
+      "height": 1.0,
+      "width": 0.9,
+      "accent": "#5E161D",
+      "accessories": [
+        "shoulder_cloth"
+      ]
+    },
+    "Captain Khim": {
+      "cloth": "#4B4A3A",
+      "hair": "#1A1714",
+      "hair_style": "short",
+      "height": 1.04,
+      "width": 1.0,
+      "stoop": 0.08,
+      "skin": "#E6D6C8",
+      "accent": "#8A7650",
+      "accessories": [
+        "rope_band"
+      ]
+    },
+    "Minister Sankara": {
+      "cloth": "#3A3F4A",
+      "hair": "#8A8A88",
+      "hair_style": "bun",
+      "height": 1.03,
+      "width": 0.95,
+      "stoop": -0.03,
+      "accent": "#555B68",
+      "accessories": [
+        "shoulder_cloth"
+      ]
+    },
+    "Sankara": {
+      "cloth": "#3A3F4A",
+      "hair": "#8A8A88",
+      "hair_style": "bun",
+      "height": 1.03,
+      "width": 0.95,
+      "stoop": -0.03,
+      "accent": "#555B68",
+      "accessories": [
+        "shoulder_cloth"
+      ]
+    },
+    "Leakena": {
+      "cloth": "#5C3F73",
+      "top": "#B58BA6",
+      "hair": "#1A1714",
+      "height": 1.0,
+      "width": 0.9,
+      "accent": "#C9A13B",
+      "accessories": [
+        "gold_ornament"
+      ]
+    },
+    "Sreypov": {
+      "cloth": "#7A8F6A",
+      "top": "#D3B5A5",
+      "hair": "#1A1714",
+      "height": 0.85,
+      "width": 0.84,
+      "accessories": []
+    },
+    "Neary": {
+      "cloth": "#6A5A48",
+      "top": "#8E8372",
+      "hair": "#1A1714",
+      "height": 0.95,
+      "width": 0.92,
+      "accent": "#D8CDB5",
+      "accessories": [
+        "apron"
+      ]
+    },
+    "Indra": {
+      "cloth": "#9C8F78",
+      "hair": "#1A1714",
+      "hair_style": "short",
+      "height": 0.98,
+      "width": 0.82,
+      "accent": "#B8A98A",
+      "accessories": [
+        "arm_cloth"
+      ]
+    },
+    "Yay Mom": {
+      "cloth": "#5A5266",
+      "top": "#7E7585",
+      "hair": "#CFCBC4",
+      "height": 0.88,
+      "width": 0.84,
+      "stoop": 0.2,
+      "accessories": [
+        "cane"
+      ]
+    },
+    "Mok's wife": {
+      "cloth": "#5E6B70",
+      "top": "#8C8A72",
+      "hair": "#2A2420",
+      "height": 0.95,
+      "width": 0.95,
+      "accessories": [
+        "basket"
+      ]
+    },
+    "Healer": {
+      "cloth": "#5B6B55",
+      "top": "#9A9F83",
+      "hair": "#9A968F",
+      "height": 0.93,
+      "width": 0.9,
+      "stoop": 0.1,
+      "accent": "#7C8468",
+      "accessories": [
+        "shoulder_cloth"
+      ]
+    },
+    "Embassy cook": {
+      "cloth": "#B8AD8E",
+      "hair": "#1A1714",
+      "hair_style": "short",
+      "height": 0.97,
+      "width": 1.14,
+      "accent": "#E8E0CC",
+      "accessories": [
+        "apron",
+        "headband"
+      ]
+    },
+    "Haggler": {
+      "cloth": "#9A6B3C",
+      "hair": "#1A1714",
+      "hair_style": "short",
+      "height": 0.98,
+      "width": 1.0,
+      "accent": "#C7A15A",
+      "accessories": [
+        "headband",
+        "shoulder_cloth"
+      ]
+    },
+    "Boatman": {
+      "cloth": "#4F6B5E",
+      "hair": "#1A1714",
+      "hair_style": "short",
+      "height": 1.02,
+      "width": 1.05,
+      "skin": "#D1B8A3",
+      "accent": "#CDBF9C",
+      "accessories": [
+        "headband"
+      ]
+    },
+    "Clerk": {
+      "cloth": "#8A826F",
+      "hair": "#1A1714",
+      "hair_style": "short",
+      "height": 0.97,
+      "width": 0.86,
+      "stoop": 0.12,
+      "accent": "#A39B86",
+      "accessories": [
+        "shoulder_cloth"
+      ]
+    },
+    "Royal clerk": {
+      "cloth": "#B9B2A0",
+      "hair": "#1A1714",
+      "hair_style": "short",
+      "height": 1.0,
+      "width": 0.92,
+      "stoop": 0.05,
+      "accent": "#D8D2BE",
+      "accessories": [
+        "shoulder_cloth"
+      ]
+    },
+    "Estate servant": {
+      "cloth": "#6F5F49",
+      "hair": "#1A1714",
+      "hair_style": "short",
+      "height": 0.98,
+      "width": 0.92,
+      "accent": "#8A7A60",
+      "accessories": [
+        "shoulder_cloth"
+      ]
+    },
+    "Servant": {
+      "cloth": "#6D6B57",
+      "hair": "#1A1714",
+      "hair_style": "short",
+      "height": 0.97,
+      "width": 0.94,
+      "accent": "#C9BFA3",
+      "accessories": [
+        "apron"
+      ]
+    },
+    "Guard": {
+      "cloth": "#52483C",
+      "hair": "#1A1714",
+      "hair_style": "short",
+      "height": 1.03,
+      "width": 1.02,
+      "accent": "#7A6A4C",
+      "accessories": [
+        "spear",
+        "headband"
+      ]
+    },
+    "Virendra's man": {
+      "cloth": "#7A1E26",
+      "hair": "#1A1714",
+      "hair_style": "short",
+      "height": 1.04,
+      "width": 1.04,
+      "accent": "#5E161D",
+      "accessories": [
+        "shoulder_cloth",
+        "spear"
+      ]
+    },
+    "Young carver": {
+      "cloth": "#8A7B5E",
+      "hair": "#1A1714",
+      "height": 0.97,
+      "width": 0.96,
+      "accent": "#C9BA97",
+      "accessories": [
+        "headband",
+        "arm_cloth"
+      ]
+    }
   }
 }
