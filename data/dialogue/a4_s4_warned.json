@@ -1,0 +1,20 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 4 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 4; contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md. palace_warned (a kept name passed on at dusk): servants on the road to the temple say a dancer's warning saved them.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[On the road, a group of palace servants hurries toward the temple with bundles.]",
+      "next": "s"
+    },
+    "s": {
+      "speaker": "Servant",
+      "text": "[A dancer's warning, they said. The kitchen heard it at dusk. Half of us were already out when they came.]",
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Bopha",
+      "text": "[A dancer's warning. That was me. That was me.]",
+      "inner": true
+    }
+  }
+}

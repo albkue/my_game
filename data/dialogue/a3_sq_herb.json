@@ -1,0 +1,14 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. DRAFT 2026-12-20: no script. One thought from 'Act 3 - The Crack.md' (Vichet's Medicine): 'Kosal can find a healer's herb at the market or the temple garden.' Sets herb_found; one phase.",
+  "nodes": {
+    "start": {
+      "speaker": "Kosal",
+      "text": "This is it, the herb the healer needs for Vichet. Now to the healer, quickly.",
+      "inner": true,
+      "set": [
+        "herb_found = true"
+      ],
+      "time": 1
+    }
+  }
+}

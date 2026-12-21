@@ -1,0 +1,47 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 9 (Preparation path + optional warn_jayasena).",
+  "nodes": {
+    "start": {
+      "speaker": "Leader",
+      "text": "Ten days ago we were fish sellers and carvers and dancers. Chenda. What do we do?",
+      "choices": [
+        {"text": "Expose him at the palace square.", "set": ["final_path = expose"], "next": "warn_check"},
+        {"text": "Fight him with the camp.", "if": "camp_size == large and workers_saved == true", "set": ["final_path = fight"], "next": "warn_check"},
+        {"text": "Kill him in secret, or leave.", "next": "more"}
+      ]
+    },
+    "more": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "The dark ways are still open.",
+      "choices": [
+        {"text": "Kill him in secret.", "set": ["final_path = kill"], "next": "warn_check"},
+        {"text": "Leave through the old channels.", "set": ["final_path = leave"], "next": "warn_check"},
+        {"text": "Back.", "next": "start"}
+      ]
+    },
+    "warn_check": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "Dawn comes fast.",
+      "branch": [{"if": "indra_state == saved", "next": "warn_choice"}]
+    },
+    "warn_choice": {
+      "speaker": "Indra",
+      "text": "Jayasena will listen. He hates being made a fool more than he hates your people.",
+      "choices": [
+        {"text": "Send Indra to warn Jayasena.", "set": ["warned_jayasena = true"], "next": "warned"},
+        {"text": "Do not warn the Cham.", "next": "end"}
+      ]
+    },
+    "warned": {
+      "speaker": "Chenda",
+      "text": "The Cham burned our city. Virendra sold it. I want them both to know."
+    },
+    "end": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "Then we face dawn alone."
+    }
+  }
+}

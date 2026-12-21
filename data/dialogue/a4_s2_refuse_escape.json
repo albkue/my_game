@@ -1,0 +1,25 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 2 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 2; contract: 09-Game/Act 4/Segment 2 Dialogue Spec.md. Played after 'refuse' when Rith can get out: through the old channels (knows_old_channels) or Sambath breaks the bar (trust_crew >= 1). One branch each; the file picks by the flag.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[The bar is on the door and the gate is open behind it.]",
+      "branch": [
+        {
+          "if": "knows_old_channels == true",
+          "next": "channels"
+        }
+      ],
+      "next": "sambath"
+    },
+    "channels": {
+      "speaker": "Rith",
+      "text": "[Through the floor into the old channels, in the dark.]",
+      "inner": true
+    },
+    "sambath": {
+      "speaker": "Sambath",
+      "text": "[Sambath breaks the bar from outside.]"
+    }
+  }
+}

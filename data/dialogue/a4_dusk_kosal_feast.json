@@ -1,0 +1,20 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 4 Dialogue.md, segment 1. kosal_famous and a weak wall.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "A pavilion near the temple. Officials drink to the young carver.",
+      "next": "o1"
+    },
+    "o1": {
+      "speaker": "Official",
+      "text": "To Kosal, whose army made the king smile!",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "Lotus and waves. Over a hollow wall.",
+      "inner": true
+    }
+  }
+}

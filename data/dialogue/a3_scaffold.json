@@ -1,0 +1,44 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 1 morning, the scaffold. Ends after 'Stone remembers every cut...'. The tutorial prompts (Read stone, Carve) are UI; carving happens at the scaffold object (a3_carve). The stage direction inside Thon's line is its own stage line.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "A gallery of Angkor Wat. A long wall with finished reliefs on one side and an unfinished section on the other, rough stone with chalk outlines. Kosal climbs the scaffold. Master Thon, grey-haired, with powerful hands, inspects the work below.",
+      "next": "t1"
+    },
+    "t1": {
+      "speaker": "Thon",
+      "text": "Slowly. Read the stone before you cut it. Every stone has a grain, like wood, like skin.",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "I know, Master.",
+      "next": "t2"
+    },
+    "t2": {
+      "speaker": "Thon",
+      "text": "You know. Then why did you cut against it yesterday?",
+      "next": "k2"
+    },
+    "k2": {
+      "speaker": "Kosal",
+      "text": "The god's nose wanted to go that way.",
+      "next": "t3"
+    },
+    "t3": {
+      "speaker": "Thon",
+      "text": "The god's nose wanted to go where the stone let it.",
+      "next": "st"
+    },
+    "st": {
+      "speaker": "",
+      "text": "He climbs up beside him.",
+      "next": "t4"
+    },
+    "t4": {
+      "speaker": "Thon",
+      "text": "Stone remembers every cut. Make sure it remembers you kindly."
+    }
+  }
+}

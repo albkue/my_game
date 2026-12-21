@@ -1,0 +1,53 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 7 (Indra in the collapsed temple shrine).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "A collapsed temple shrine in the occupied city. Breathing in the dark. Indra, feverish, his arm bound in an old cloth.",
+      "branch": [
+        {"if": "prologue_helped_indra == true", "next": "helped"},
+        {"if": "prologue_reported_indra == true", "next": "reported"}
+      ],
+      "next": "other"
+    },
+    "helped": {
+      "speaker": "Indra",
+      "text": "I gave you a bird because you helped me cross the water. I did not know the water would burn.",
+      "next": "choice"
+    },
+    "reported": {
+      "speaker": "Indra",
+      "text": "The girl who called the guards.",
+      "next": "choice"
+    },
+    "other": {
+      "speaker": "",
+      "text": "A wounded Cham soldier flinches when she enters.",
+      "next": "choice"
+    },
+    "choice": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "What do I do with him?",
+      "choices": [
+        {"text": "Kill him.", "set": ["indra_state = killed", "chenda_anger += 2"], "next": "kill"},
+        {"text": "Save him.", "set": ["indra_state = saved"], "next": "save"},
+        {"text": "Use him for information.", "set": ["indra_state = used"], "next": "use"}
+      ]
+    },
+    "kill": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "That's for the river. It doesn't feel like anything."
+    },
+    "save": {
+      "speaker": "Indra",
+      "card": "a5_virendra_plan",
+      "text": "Your lord promised our commanders the royal treasury, then hid it. When the fleet leaves, his men will attack our garrison and call it a liberation."
+    },
+    "use": {
+      "speaker": "Indra",
+      "text": "The old granary. Behind his compound. They're waiting for something."
+    }
+  }
+}

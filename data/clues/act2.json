@@ -1,0 +1,98 @@
+{
+  "_note": "Act 2 clue cards and links. Source: 09-Game/Storyline/Act 2 - The Dance for the Envoy.md (Clues and the board), decisions in 09-Game/Act 2/Court Etiquette and Face Reading.md. 'player_only' marks a link only the player sees (Bopha does not know the boy). The overheard name starts weak; B4, or a strong ledger Bopha holds, makes it strong.",
+  "cards": {
+    "b1_river_gate": {
+      "kind": "clue",
+      "title": "Jayasena asks about the river gate",
+      "text": "He asked when the river turns back, and then about the great gate by the landing. He was not curious. He was counting."
+    },
+    "b2_many_soldiers": {
+      "kind": "clue",
+      "title": "Too many soldiers for a peace embassy",
+      "text": "The kitchens bake for far more men than an envoy needs, and his guards stand at the exits."
+    },
+    "b3_gate_moon_governor": {
+      "kind": "clue",
+      "title": "The gate, the new moon, the governor",
+      "text": "Lord Virendra told the envoy: the water will be low and the gate will be open on the new moon, and a governor remembers his friends."
+    },
+    "b4_virendra_seal": {
+      "kind": "clue",
+      "title": "Virendra's seal on a gift to the envoy",
+      "text": "A lacquered box in the guest house, sealed with Lord Virendra's wax, brought from outside the palace."
+    },
+    "b5_bird_token": {
+      "kind": "clue",
+      "title": "A bird token on a Cham guard's belt",
+      "text": "A small carved bird, worn by one soldier of the embassy."
+    },
+    "i5_not_peace": {
+      "kind": "insight",
+      "title": "The embassy is not here for peace",
+      "text": "An envoy who asks about the river and the gate, and brings soldiers to the exits, has come to use the water."
+    },
+    "t2_overheard_name": {
+      "kind": "truth",
+      "title": "The name Bopha overheard",
+      "text": "Lord Virendra and the Cham envoy plan to have the river gate open on the new moon."
+    },
+    "i6_boy_was_cham": {
+      "kind": "insight",
+      "title": "The boy was Cham",
+      "text": "The bird on the guard's belt is the bird the boy in the reeds carried.",
+      "player_only": true
+    }
+  },
+  "links": [
+    {
+      "cards": [
+        "b1_river_gate",
+        "b2_many_soldiers"
+      ],
+      "makes": "i5_not_peace"
+    },
+    {
+      "cards": [
+        "i5_not_peace",
+        "b3_gate_moon_governor"
+      ],
+      "makes": "t2_overheard_name",
+      "set": [
+        "name_strength = weak"
+      ],
+      "if": "name_strength == none"
+    },
+    {
+      "cards": [
+        "t2_overheard_name",
+        "b4_virendra_seal"
+      ],
+      "makes": "t2_overheard_name",
+      "set": [
+        "name_strength = strong"
+      ]
+    },
+    {
+      "cards": [
+        "t2_overheard_name",
+        "water_ledger"
+      ],
+      "makes": "t2_overheard_name",
+      "set": [
+        "name_strength = strong"
+      ],
+      "if": "ledger_state == passed and ledger_strength == strong"
+    },
+    {
+      "cards": [
+        "b5_bird_token",
+        "a0_boy_reeds"
+      ],
+      "makes": "i6_boy_was_cham",
+      "set": [
+        "card_boy_was_cham = true"
+      ],
+      "if": "chenda_has_token == true"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 2 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 2; contract: 09-Game/Act 4/Segment 2 Dialogue Spec.md. DRAFT scene (no script): 'Refuse' with no way out (no old channels, trust_crew 0). Heng's men lock Rith in until dawn; the gate stays open.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[Heng's guards lock Rith in the gate house. Water roars in the dark. Nobody comes.]"
+    }
+  }
+}

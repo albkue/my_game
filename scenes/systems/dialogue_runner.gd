@@ -11,6 +11,9 @@ extends RefCounted
 ##              Time is applied by the caller after the dialogue ends, never mid-conversation.
 ##   "branch" on a node without choices: [{"if", "next"}]; the first true one picks the next line,
 ##              otherwise "next" is used.
+##   "read" on a node: {"inner": a thought, "set": actions, "card": id}. The player may read the speaker's
+##              face once per conversation, on a node that has this block (can_read, read_face). A choice
+##              with "needs": "read" stays hidden until then (only on the node that was read).
 ##   "card" on a node or choice: a clue card id (data/clues/*.json) Rith gets right away.
 ##   Conditions may also read "day", "phase" (Morning ... Night) and "card.<id>".
 ## Conditions and actions use GameState.check / GameState.apply, e.g. "watched >= 3", "trust_crew += 2".
@@ -22,7 +25,10 @@ var inner := false
 var choices: Array = []  # visible choices: {"text": String, "tag": String, "index": int}
 var time_spent := 0
 var sleeps := false
+var read_text := ""  # what reading this node's face showed ("" before it was read)
+var read_used := false  # the one reading of this conversation has been spent
 
+var _node_id := ""
 var _nodes: Dictionary = {}
 var _node: Dictionary = {}
 
@@ -30,6 +36,8 @@ var _node: Dictionary = {}
 func start(data: Dictionary) -> void:
 	time_spent = 0
 	sleeps = false
+	read_used = false
+	read_text = ""
 	_nodes = data["nodes"]
 	var node_id := "start"
 	for entry in data.get("entries", []):
@@ -52,6 +60,24 @@ func _next_id() -> String:
 	return _node.get("next", "")
 
 
+## True when the face of the current line can be read: it has a "read" block and the reading is unspent.
+func can_read() -> bool:
+	return not finished and not read_used and _node.has("read")
+
+
+## Reads the face: spends the conversation's one reading, runs the block's actions and shows its hidden choices.
+func read_face() -> void:
+	if not can_read():
+		return
+	read_used = true
+	var block: Dictionary = _node["read"]
+	read_text = block.get("inner", "")
+	_apply(block.get("set", []))
+	if block.has("card"):
+		GameState.add_card(block["card"])
+	_build_choices()
+
+
 func choose(index: int) -> void:
 	if finished or index < 0 or index >= choices.size():
 		return
@@ -65,6 +91,7 @@ func choose(index: int) -> void:
 
 func _enter(node_id: String) -> void:
 	choices = []
+	read_text = ""
 	if node_id.is_empty():
 		finished = true
 		speaker = ""
@@ -73,6 +100,7 @@ func _enter(node_id: String) -> void:
 		return
 	assert(_nodes.has(node_id), "Unknown dialogue node: %s" % node_id)
 	_node = _nodes[node_id]
+	_node_id = node_id
 	finished = false
 	speaker = _node.get("speaker", "")
 	text = _node["text"]
@@ -81,11 +109,21 @@ func _enter(node_id: String) -> void:
 	_add_time(_node.get("time"))
 	if _node.has("card"):
 		GameState.add_card(_node["card"])
+	_build_choices()
+
+
+## The choices the player can see now: the condition holds and, if it needs a reading, the face was read.
+func _build_choices() -> void:
+	choices = []
 	var all: Array = _node.get("choices", [])
 	for i in all.size():
 		var choice: Dictionary = all[i]
-		if not choice.has("if") or GameState.check(choice["if"]):
-			choices.append({"text": choice["text"], "tag": choice.get("tag", ""), "index": i})
+		if choice.has("if") and not GameState.check(choice["if"]):
+			continue
+		var needs_read: bool = choice.get("needs", "") == "read"
+		if needs_read and read_text == "":
+			continue  # read_text is set only on the node that was read
+		choices.append({"text": choice["text"], "tag": choice.get("tag", ""), "index": i, "read": needs_read})
 
 
 func _apply(actions: Array) -> void:

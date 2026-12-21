@@ -1,0 +1,15 @@
+{
+  "_note": "DRAFT 2026-12-21: this scene has no script. Drafted from the sentences 'The city is calm; lamps are lit for the new moon' (segment 1) and 'At the palace, under Minister Sankara's protection' (starting positions). Listed in Act 4/Drafted Lines.md.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "The pavilion under Minister Sankara's guard. Lamps are lit for the new moon. The palace is calm.",
+      "next": "i1"
+    },
+    "i1": {
+      "speaker": "Bopha",
+      "text": "Calm. As if nothing were going to happen.",
+      "inner": true
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 2 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 2; contract: 09-Game/Act 4/Segment 2 Dialogue Spec.md. The old channels, Ta Som's route (ta_som_bond >= 2): Rith reaches the lower mechanism and pulls the pin. Sets the route.",
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "text": "[Ta Som. You old man. You knew. (He pulls the lower pin; the gate falls shut above him.)]",
+      "inner": true,
+      "set": [
+        "choice.s2_route = channels"
+      ]
+    }
+  }
+}

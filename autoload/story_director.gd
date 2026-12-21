@@ -8,14 +8,13 @@ extends Node
 ## An event with "ends_act": true ends the act once it has played. Fired and skipped events are
 ## saved in GameState.systems["story"].
 
-const EVENT_FILES := {1: "res://data/events/act1.json"}
-
 var _events := {}  # act -> Array of events
 
 
 func _ready() -> void:
-	for act in EVENT_FILES:
-		_events[act] = JSON.parse_string(FileAccess.get_file_as_string(EVENT_FILES[act]))["events"]
+	var files := GameState.act_data_files("events")  # data/events/act<N>.json
+	for act in files:
+		_events[act] = JSON.parse_string(FileAccess.get_file_as_string(files[act]))["events"]
 
 
 ## The next event that is due now (marked as fired), or {} if none.

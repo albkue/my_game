@@ -186,7 +186,7 @@ func _test_transfer() -> void:
 	_check(GameState.get_flag("virendra_suspicion") == 5 and not speakers.has("Steward Heng") and not GameState.is_act_over(),
 		"suspicion 5: no transfer at once, Rith keeps the rest of the day and the night")
 	GameState.sleep()
-	district._run_story()  # a coroutine; the order is a dialogue, so press through it
+	district.runner.run_story()  # a coroutine; the order is a dialogue, so press through it
 	await _frames(2)
 	speakers = await _answer(box, 1)
 	_check(speakers.has("Steward Heng"), "at the next dawn Steward Heng brings a transfer order")

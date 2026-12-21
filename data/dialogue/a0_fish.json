@@ -1,0 +1,12 @@
+{
+ "_note": "Source: vault 09-Game/Storyline/Prologue Dialogue.md (prologue script) and 09-Game/Act 0/Act 0 Beats.md.",
+ "nodes": {
+  "start": {
+   "speaker": "",
+   "text": "She picks the fish up and puts it back in the basket.",
+   "set": [
+    "has.fish_loose = false"
+   ]
+  }
+ }
+}

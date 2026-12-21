@@ -1,0 +1,45 @@
+{
+  "_note": "Accepted 2026-12-20 (vault: Act 2/Drafted Lines). Day 1 tutorial of reading faces: Sreypov is hiding pain in her ankle (Act 2 Dialogue, day 1). No flags.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Sreypov turns a little too carefully. She is smiling.",
+      "next": "a"
+    },
+    "a": {
+      "speaker": "Sreypov",
+      "text": "I am fine, Lady Kanha. Truly.",
+      "read": {
+        "inner": "Her ankle. She is hiding that it hurts."
+      },
+      "choices": [
+        {
+          "text": "You dance beautifully, Sreypov.",
+          "tag": "Pleasing",
+          "next": "end"
+        },
+        {
+          "text": "Say nothing.",
+          "tag": "Careful",
+          "next": "end"
+        },
+        {
+          "text": "It is your ankle. Let me tell Lady Kanha.",
+          "tag": "Honest",
+          "needs": "read",
+          "next": "b"
+        }
+      ]
+    },
+    "b": {
+      "speaker": "Sreypov",
+      "text": "Please don't. She will send me out of the hall.",
+      "next": "end"
+    },
+    "end": {
+      "speaker": "Bopha",
+      "inner": true,
+      "text": "A lamp, and she is hiding what is behind it."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+ "_note": "Source: vault 09-Game/Storyline/Prologue Dialogue.md (prologue script) and 09-Game/Act 0/Act 0 Beats.md.",
+ "nodes": {
+  "m_2": {
+   "speaker": "Chenda",
+   "text": "At the temple, Yay. She dances now. For the gods.",
+   "next": "m_3"
+  },
+  "m_3": {
+   "speaker": "Yay Mom",
+   "text": "For the gods. Hm. The gods eat well, I hope. Give me two of the small ones. Here, salt.",
+   "set": [
+    "has.salt = true"
+   ],
+   "next": "m_4"
+  },
+  "m_4": {
+   "speaker": "Chenda",
+   "text": "Thank you, Yay.",
+   "next": "m_5"
+  },
+  "m_5": {
+   "speaker": "Yay Mom",
+   "text": "Tell your sister the gods can spare her for one afternoon. Her mother misses her."
+  },
+  "start": {
+   "speaker": "Yay Mom",
+   "text": "Is that the little one? Where is your sister? I have not seen her in a month.",
+   "next": "m_2"
+  }
+ }
+}

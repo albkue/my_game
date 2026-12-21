@@ -1,0 +1,19 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. DRAFT 2026-12-20: three lines. The script has none; source: 'Act 3 - The Crack.md' (Systems used): 'At 3, Steward Heng warns Thon'. Heng's last line echoes Thon's day 2 'Keep your eyes on your hands'.",
+  "nodes": {
+    "start": {
+      "speaker": "Heng",
+      "text": "Your apprentice looks at the stones too long, master carver.",
+      "next": "t1"
+    },
+    "t1": {
+      "speaker": "Thon",
+      "text": "He is young. He looks at everything.",
+      "next": "h1"
+    },
+    "h1": {
+      "speaker": "Heng",
+      "text": "Then teach him to look at his hands."
+    }
+  }
+}

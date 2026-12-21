@@ -1,0 +1,19 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 3 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 3; contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. wall_state = guarded_repaired: the attack at the landing fails; the fleet must land downstream, which buys the city an hour.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[The rams strike, the stones hold, Khim's archers fire from the top of the bank. The lead boats turn back. Far downstream, torches move.]",
+      "next": "k"
+    },
+    "k": {
+      "speaker": "Captain Khim",
+      "text": "[They'll come by land now. It'll take them an hour. An hour is a long time to a city that's awake.]",
+      "next": "t"
+    },
+    "t": {
+      "speaker": "Master Thon",
+      "text": "[(quietly, to Kosal) An hour. We bought them an hour with stone.]"
+    }
+  }
+}

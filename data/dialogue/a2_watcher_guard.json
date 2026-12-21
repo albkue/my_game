@@ -1,0 +1,10 @@
+{
+  "_note": "Accepted 2026-12-20 (vault: Act 2/Drafted Lines). `watched` shown through people (decision O1): watcher_guard",
+  "nodes": {
+    "start": {
+      "speaker": "Bopha",
+      "inner": true,
+      "text": "A guard stands at the end of the covered walk. He was not there before."
+    }
+  }
+}

@@ -1,0 +1,384 @@
+{
+ "_note": "River district (Act 0). Zones are named places (tile coordinates, radius in tiles) that data/tutorial/act0.json uses; 'light' gives a zone a lamp the tutorial can pulse, 'prop' a small prop. Hazards are things that cross the path (the dog).",
+ "people": [
+  {
+   "name": "Basket",
+   "tile": [
+    9,
+    9
+   ],
+   "kind": "object",
+   "dialogue": "a0_basket",
+   "show_if": "beat == b3a_basket"
+  },
+  {
+   "name": "Mae Srey",
+   "tile": [
+    13,
+    7
+   ],
+   "kind": "person",
+   "dialogue": "a0_mae_srey",
+   "show_if": "beat >= b2a_move and beat <= b3a_basket"
+  },
+  {
+   "name": "Mae Srey",
+   "tile": [
+    34,
+    23
+   ],
+   "kind": "person",
+   "dialogue": "a0_mae_srey",
+   "show_if": "beat >= b4a_putdown and beat <= b5d_servant"
+  },
+  {
+   "name": "Mae Srey",
+   "tile": [
+    9,
+    6
+   ],
+   "kind": "person",
+   "dialogue": "a0_mae_errand",
+   "show_if": "beat >= b6a_bopha and beat <= b7a_bundle"
+  },
+  {
+   "name": "Fish",
+   "tile": [
+    26,
+    7
+   ],
+   "kind": "object",
+   "dialogue": "a0_fish",
+   "show_if": "has.fish_loose == true",
+   "carry_ok": true
+  },
+  {
+   "name": "Stall mat",
+   "tile": [
+    36,
+    23
+   ],
+   "kind": "object",
+   "dialogue": "a0_mat_basket",
+   "show_if": "beat >= b3b_carry and beat <= b4a_putdown",
+   "carry_ok": true
+  },
+  {
+   "name": "Yay Mom",
+   "tile": [
+    37,
+    23
+   ],
+   "kind": "person",
+   "dialogue": "a0_yay_mom",
+   "show_if": "beat == b5a_yay_mom"
+  },
+  {
+   "name": "Haggler",
+   "tile": [
+    37,
+    23
+   ],
+   "kind": "person",
+   "dialogue": "a0_haggler",
+   "show_if": "beat == b5b_haggler"
+  },
+  {
+   "name": "Rith",
+   "tile": [
+    37,
+    23
+   ],
+   "kind": "person",
+   "dialogue": "a0_rith",
+   "show_if": "beat == b5c_rith"
+  },
+  {
+   "name": "Estate servant",
+   "tile": [
+    37,
+    23
+   ],
+   "kind": "person",
+   "dialogue": "a0_servant",
+   "show_if": "beat == b5d_servant"
+  },
+  {
+   "name": "Bopha",
+   "tile": [
+    8,
+    7
+   ],
+   "kind": "person",
+   "dialogue": "a0_bopha_meal",
+   "show_if": "beat == b6a_bopha"
+  },
+  {
+   "name": "Captain Khim",
+   "tile": [
+    59,
+    16
+   ],
+   "kind": "person",
+   "dialogue": "a0_khim",
+   "show_if": "beat >= b7b_errand and beat <= b7c_khim",
+   "carry_ok": true
+  },
+  {
+   "name": "Young carver",
+   "tile": [
+    56,
+    21
+   ],
+   "kind": "person",
+   "dialogue": "a0_carver",
+   "show_if": "beat >= b7b_errand and beat <= b8a_reeds"
+  },
+  {
+   "name": "Indra",
+   "tile": [
+    57,
+    25
+   ],
+   "kind": "person",
+   "dialogue": "a0_indra_reeds",
+   "show_if": "beat == b8b_indra"
+  },
+  {
+   "name": "Rice pot",
+   "tile": [
+    7,
+    10
+   ],
+   "kind": "object",
+   "dialogue": "a0_rice_pot",
+   "show_if": "beat == b9a_collect and has.rice == false"
+  },
+  {
+   "name": "Water jar",
+   "tile": [
+    9,
+    10
+   ],
+   "kind": "object",
+   "dialogue": "a0_water_jar",
+   "show_if": "beat == b9a_collect and has.water == false"
+  },
+  {
+   "name": "Folded cloth",
+   "tile": [
+    5,
+    10
+   ],
+   "kind": "object",
+   "dialogue": "a0_folded_cloth",
+   "show_if": "beat == b9a_collect and has.cloth == false"
+  },
+  {
+   "name": "Indra",
+   "tile": [
+    49,
+    23
+   ],
+   "kind": "person",
+   "dialogue": "a0_net_shed",
+   "show_if": "beat == b9c_shed"
+  },
+  {
+   "name": "Sleeping mat",
+   "tile": [
+    4,
+    9
+   ],
+   "kind": "object",
+   "dialogue": "a0_mat",
+   "show_if": "beat == b10a_sleep",
+   "badge": {
+    "kind": "sleep"
+   }
+  },
+  {
+   "name": "Board",
+   "tile": [
+    4,
+    6
+   ],
+   "kind": "object",
+   "action": "board",
+   "show_if": "beat >= b10b_morning"
+  }
+ ],
+ "zones": {
+  "home": {
+   "pos": [
+    5.5,
+    8.5
+   ],
+   "radius": 3
+  },
+  "door": {
+   "pos": [
+    11.5,
+    8.0
+   ],
+   "radius": 1.6,
+   "light": true
+  },
+  "landing_arrive": {
+   "pos": [
+    40.0,
+    21.5
+   ],
+   "radius": 2.5,
+   "light": true
+  },
+  "landing": {
+   "pos": [
+    36.5,
+    22.5
+   ],
+   "radius": 3.5
+  },
+  "steps": {
+   "pos": [
+    40.0,
+    25.5
+   ],
+   "radius": 1.0
+  },
+  "heron": {
+   "pos": [
+    30.0,
+    26.5
+   ],
+   "radius": 1.0,
+   "prop": "heron"
+  },
+  "dog_trigger": {
+   "pos": [
+    22.0,
+    7.5
+   ],
+   "radius": 2.5
+  },
+  "r_walk1": {
+   "pos": [
+    16.0,
+    7.5
+   ],
+   "radius": 7
+  },
+  "r_walk2": {
+   "pos": [
+    30.0,
+    7.5
+   ],
+   "radius": 7
+  },
+  "r_col": {
+   "pos": [
+    39.5,
+    15.0
+   ],
+   "radius": 8
+  },
+  "r_land": {
+   "pos": [
+    40.0,
+    22.5
+   ],
+   "radius": 8
+  },
+  "r_east": {
+   "pos": [
+    50.0,
+    22.5
+   ],
+   "radius": 6
+  },
+  "r_detour": {
+   "pos": [
+    53.0,
+    15.0
+   ],
+   "radius": 8
+  },
+  "r_gate": {
+   "pos": [
+    58.0,
+    17.0
+   ],
+   "radius": 7
+  },
+  "embankment": {
+   "pos": [
+    56.5,
+    21.5
+   ],
+   "radius": 3.5
+  },
+  "khim_post": {
+   "pos": [
+    59.0,
+    16.5
+   ],
+   "radius": 2.5
+  },
+  "gate_lamp": {
+   "pos": [
+    61.5,
+    12.0
+   ],
+   "radius": 1.5,
+   "prop": "lamp",
+   "light": true
+  },
+  "reeds_edge": {
+   "pos": [
+    55.0,
+    22.5
+   ],
+   "radius": 2.8
+  },
+  "shed": {
+   "pos": [
+    49.0,
+    23.0
+   ],
+   "radius": 2.5,
+   "light": true
+  }
+ },
+ "hazards": [
+  {
+   "id": "dog",
+   "trigger": "dog_trigger",
+   "when": "beat == b3b_carry",
+   "from": [
+    26.5,
+    5.5
+   ],
+   "to": [
+    26.5,
+    9.6
+   ],
+   "seconds": 2.4,
+   "radius": 0.9,
+   "hit": {
+    "set": [
+     "has.fish_loose = true"
+    ],
+    "caption": {
+     "speaker": "Mae Srey",
+     "text": "That was a dog's fault."
+    }
+   },
+   "miss": {
+    "caption": {
+     "speaker": "Mae Srey",
+     "text": "Not one fish. Good."
+    }
+   }
+  }
+ ]
+}

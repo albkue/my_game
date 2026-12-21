@@ -1,0 +1,15 @@
+{
+  "_note": "DRAFT 2026-12-21: this scene has no script. Drafted from 'The city is calm; lamps are lit for the new moon' and 'At the palace, summoned by Virendra'. Listed in Act 4/Drafted Lines.md.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "A quiet corridor in Lord Virendra's colours. Lamps are lit for the new moon. The palace is calm.",
+      "next": "i1"
+    },
+    "i1": {
+      "speaker": "Bopha",
+      "text": "He asked me to stay near tonight. I said yes.",
+      "inner": true
+    }
+  }
+}

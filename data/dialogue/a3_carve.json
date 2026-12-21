@@ -1,0 +1,190 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. The carving choice used for every section of the relief. Entries by relief_phases 0..5, each node two tagged choices: Glory (carving_theme -= 1) and People (+= 1), both relief_phases += 1. No time on the choices: the carve action's cost is computed by code. Section 1 uses the script's choice texts and inner lines. DRAFT 2026-12-20: sections 2 to 6 have no script; each pair is drafted from the sentence of 'Act 3 - The Crack.md' (Carving theme): 'Glory: the king, armies, gods in triumph. People: workers, farmers, boatmen, dancers, hidden at the edges of the grand scene.' Sections 2 to 6 have no inner line in the script, so the choice ends the dialogue with none. The prompt lines ('Carve. The first section of the panel.' is the script's tutorial prompt; the others copy it), the 'dark' node (Evening or Night) and the 'done' node (relief finished) are also DRAFT 2026-12-20 (one stage line each, from the carving rule in 'Stone Reading and Carving.md' section 2).",
+  "entries": [
+    {
+      "if": "phase == Evening or phase == Night",
+      "node": "dark"
+    },
+    {
+      "if": "relief_phases == 0",
+      "node": "s1"
+    },
+    {
+      "if": "relief_phases == 1",
+      "node": "s2"
+    },
+    {
+      "if": "relief_phases == 2",
+      "node": "s3"
+    },
+    {
+      "if": "relief_phases == 3",
+      "node": "s4"
+    },
+    {
+      "if": "relief_phases == 4",
+      "node": "s5"
+    },
+    {
+      "if": "relief_phases == 5",
+      "node": "s6"
+    },
+    {
+      "node": "done"
+    }
+  ],
+  "nodes": {
+    "dark": {
+      "speaker": "",
+      "text": "No light is left to carve by."
+    },
+    "done": {
+      "speaker": "",
+      "text": "The relief is finished. There is nothing left to carve."
+    },
+    "s1g": {
+      "speaker": "Kosal",
+      "text": "This is what kings want to see. Themselves, winning.",
+      "inner": true
+    },
+    "s1p": {
+      "speaker": "Kosal",
+      "text": "Someone carried the rice for that army. Nobody ever carves them.",
+      "inner": true
+    },
+    "s1": {
+      "speaker": "",
+      "text": "Carve. The first section of the panel.",
+      "choices": [
+        {
+          "text": "The king's army marching, banners high.",
+          "tag": "Glory",
+          "set": [
+            "carving_theme -= 1",
+            "relief_phases += 1"
+          ],
+          "next": "s1g"
+        },
+        {
+          "text": "At the edge of the procession, the porters carrying the king's food.",
+          "tag": "People",
+          "set": [
+            "carving_theme += 1",
+            "relief_phases += 1"
+          ],
+          "next": "s1p"
+        }
+      ]
+    },
+    "s2": {
+      "speaker": "",
+      "text": "Carve. The second section of the panel.",
+      "choices": [
+        {
+          "text": "The king at the head of his army.",
+          "tag": "Glory",
+          "set": [
+            "carving_theme -= 1",
+            "relief_phases += 1"
+          ]
+        },
+        {
+          "text": "Farmers watching the army pass, at the edge of the scene.",
+          "tag": "People",
+          "set": [
+            "carving_theme += 1",
+            "relief_phases += 1"
+          ]
+        }
+      ]
+    },
+    "s3": {
+      "speaker": "",
+      "text": "Carve. The third section of the panel.",
+      "choices": [
+        {
+          "text": "The gods in triumph over their enemies.",
+          "tag": "Glory",
+          "set": [
+            "carving_theme -= 1",
+            "relief_phases += 1"
+          ]
+        },
+        {
+          "text": "Boatmen poling their boats along the edge of the scene.",
+          "tag": "People",
+          "set": [
+            "carving_theme += 1",
+            "relief_phases += 1"
+          ]
+        }
+      ]
+    },
+    "s4": {
+      "speaker": "",
+      "text": "Carve. The fourth section of the panel.",
+      "choices": [
+        {
+          "text": "The king among his armies, larger than all of them.",
+          "tag": "Glory",
+          "set": [
+            "carving_theme -= 1",
+            "relief_phases += 1"
+          ]
+        },
+        {
+          "text": "Dancers waiting at the edge of the grand scene.",
+          "tag": "People",
+          "set": [
+            "carving_theme += 1",
+            "relief_phases += 1"
+          ]
+        }
+      ]
+    },
+    "s5": {
+      "speaker": "",
+      "text": "Carve. The fifth section of the panel.",
+      "choices": [
+        {
+          "text": "A god in triumph above the king's army.",
+          "tag": "Glory",
+          "set": [
+            "carving_theme -= 1",
+            "relief_phases += 1"
+          ]
+        },
+        {
+          "text": "Workers with ropes and poles, hidden at the edge of the grand scene.",
+          "tag": "People",
+          "set": [
+            "carving_theme += 1",
+            "relief_phases += 1"
+          ]
+        }
+      ]
+    },
+    "s6": {
+      "speaker": "",
+      "text": "Carve. The sixth section of the panel.",
+      "choices": [
+        {
+          "text": "The king, victorious, at the centre of the panel.",
+          "tag": "Glory",
+          "set": [
+            "carving_theme -= 1",
+            "relief_phases += 1"
+          ]
+        },
+        {
+          "text": "A farmer and a boatman, small, in the last corner of the panel.",
+          "tag": "People",
+          "set": [
+            "carving_theme += 1",
+            "relief_phases += 1"
+          ]
+        }
+      ]
+    }
+  }
+}

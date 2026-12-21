@@ -1,0 +1,50 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 4 Dialogue.md, segment 1. name_state = carried_home. The bird token line shows only when Chenda has it; Bopha's inner line about the guard's belt only when she found B5.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "The family house. Mae Srey braids Bopha's hair by lamplight, as she did when Bopha was small. Chenda sits close.",
+      "next": "m1"
+    },
+    "m1": {
+      "speaker": "Mae Srey",
+      "text": "You ran all the way here. In those temple sandals. You'll ruin your feet.",
+      "next": "b1"
+    },
+    "b1": {
+      "speaker": "Bopha",
+      "text": "Ma, listen to me. Pack the boat. Tonight. Don't ask why.",
+      "next": "m2"
+    },
+    "m2": {
+      "speaker": "Mae Srey",
+      "text": "I've packed it already. When my daughter runs home in temple sandals, I don't need to ask.",
+      "branch": [
+        {
+          "if": "chenda_has_token == true",
+          "next": "c1"
+        }
+      ]
+    },
+    "c1": {
+      "speaker": "Chenda",
+      "text": "A boy gave me this. Weeks ago. He said it was for luck.",
+      "next": "b2"
+    },
+    "b2": {
+      "speaker": "Bopha",
+      "text": "It's pretty. Keep it close tonight.",
+      "branch": [
+        {
+          "if": "card.b5_bird_token == true",
+          "next": "b3"
+        }
+      ]
+    },
+    "b3": {
+      "speaker": "Bopha",
+      "text": "A bird. Like the one on that guard's belt. No. Lots of people carve birds.",
+      "inner": true
+    }
+  }
+}

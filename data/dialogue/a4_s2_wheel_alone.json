@@ -1,0 +1,30 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 2 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 2; contract: 09-Game/Act 4/Segment 2 Dialogue Spec.md. At the wheel with no crew (trust_crew < 2). 'Try anyway' records choice.s2_pick (the wheel is turned by holding the use key; then a4_s2_done_alone_try); 'leave the gate' records the route at once.",
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "text": "[Choice: close it alone, or run to warn the river district.]",
+      "inner": true,
+      "choices": [
+        {
+          "text": "[Try anyway.]",
+          "set": [
+            "choice.s2_pick = alone_try"
+          ]
+        },
+        {
+          "text": "[Leave the gate and warn the river district.]",
+          "set": [
+            "choice.s2_route = alone_leave"
+          ],
+          "next": "leave"
+        }
+      ]
+    },
+    "leave": {
+      "speaker": "Rith",
+      "text": "['I can save a gate or I can save them. I can't save both.']",
+      "inner": true
+    }
+  }
+}

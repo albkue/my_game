@@ -1,0 +1,9 @@
+{
+ "_note": "Source: vault 09-Game/Storyline/Prologue Dialogue.md (prologue script) and 09-Game/Act 0/Act 0 Beats.md.",
+ "nodes": {
+  "start": {
+   "speaker": "Guard",
+   "text": "Chenda? Past dark. Home."
+  }
+ }
+}

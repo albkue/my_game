@@ -1,0 +1,79 @@
+{
+ "_note": "Source: vault 09-Game/Storyline/Prologue Dialogue.md (prologue script) and 09-Game/Act 0/Act 0 Beats.md.",
+ "nodes": {
+  "start": {
+   "speaker": "Haggler",
+   "text": "These fish are thin.",
+   "next": "ask"
+  },
+  "ask": {
+   "speaker": "Chenda",
+   "text": "He is looking at the fish, not at me.",
+   "inner": true,
+   "choices": [
+    {
+     "text": "They were fat yesterday. They lost weight in the night.",
+     "tag": "Joke",
+     "next": "price"
+    },
+    {
+     "text": "Thin? Then catch your own.",
+     "tag": "Snap",
+     "set": [
+      "chenda_anger += 1"
+     ],
+     "next": "snap"
+    }
+   ]
+  },
+  "snap": {
+   "speaker": "Chenda",
+   "text": "I should not have said that.",
+   "inner": true,
+   "next": "price"
+  },
+  "price": {
+   "speaker": "Haggler",
+   "text": "Half a measure of rice for three.",
+   "choices": [
+    {
+     "text": "A full measure. They are worth it.",
+     "next": "c1"
+    },
+    {
+     "text": "Half a measure and you carry the basket home for me.",
+     "next": "c2"
+    },
+    {
+     "text": "Fine. Half.",
+     "next": "c3"
+    }
+   ]
+  },
+  "c1": {
+   "speaker": "",
+   "text": "He grumbles and pays.",
+   "set": [
+    "has.rice = true"
+   ],
+   "next": "mae"
+  },
+  "c2": {
+   "speaker": "",
+   "text": "He laughs and agrees. Mae Srey smiles.",
+   "next": "mae"
+  },
+  "c3": {
+   "speaker": "",
+   "text": "Mae Srey sighs behind her. He pays less.",
+   "set": [
+    "has.rice = true"
+   ],
+   "next": "mae"
+  },
+  "mae": {
+   "speaker": "Mae Srey",
+   "text": "You will either be rich or very poor. I have not decided which."
+  }
+ }
+}

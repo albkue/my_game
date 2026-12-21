@@ -1,0 +1,56 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 5 night, watching Thon (K5). The 'seen' rule (wall_watch +1) is code. Card K5 is given with Kosal's thought, as in the script.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Near the embankment, after dark. Thon waits by the stones. A man arrives with a lantern and a small heavy bundle: Steward Heng, in the colours of Lord Virendra's household.",
+      "next": "h1"
+    },
+    "h1": {
+      "speaker": "Heng",
+      "text": "The band will be finished?",
+      "next": "t1"
+    },
+    "t1": {
+      "speaker": "Thon",
+      "text": "By the new moon.",
+      "next": "h2"
+    },
+    "h2": {
+      "speaker": "Heng",
+      "text": "Lord Virendra appreciates careful work.",
+      "next": "st"
+    },
+    "st": {
+      "speaker": "",
+      "text": "He hands over the bundle.",
+      "next": "h3"
+    },
+    "h3": {
+      "speaker": "Heng",
+      "text": "For your son's health.",
+      "next": "st2"
+    },
+    "st2": {
+      "speaker": "",
+      "text": "Thon does not take it at once.",
+      "next": "t2"
+    },
+    "t2": {
+      "speaker": "Thon",
+      "text": "You said this bank would never be tested.",
+      "next": "h4"
+    },
+    "h4": {
+      "speaker": "Heng",
+      "text": "And it won't. Unless someone is very foolish. Good night, master carver.",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "For your son's health. Vichet.",
+      "inner": true,
+      "card": "k5_heng_pays_thon"
+    }
+  }
+}

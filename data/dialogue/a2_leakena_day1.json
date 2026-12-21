@@ -1,0 +1,55 @@
+{
+  "_note": "Act 2 day 1, Leakena after rehearsal. The Honest reply opens 'The Rival' (no flag in the script).",
+  "nodes": {
+    "start": {
+      "speaker": "Leakena",
+      "text": "You had a visitor yesterday. At the outer gate.",
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Bopha",
+      "text": "My brother. Not my brother. A friend from home.",
+      "next": "c"
+    },
+    "c": {
+      "speaker": "Leakena",
+      "text": "A friend from home who brings bundles. How sweet.",
+      "read": {
+        "inner": "She isn't jealous. She's afraid. She's collecting things to tell someone."
+      },
+      "choices": [
+        {
+          "text": "Just food. My mother worries.",
+          "tag": "Pleasing",
+          "next": "p"
+        },
+        {
+          "text": "You notice a lot, Leakena.",
+          "tag": "Careful",
+          "next": "k"
+        },
+        {
+          "text": "Who do you tell, when you notice things?",
+          "tag": "Honest",
+          "needs": "read",
+          "set": [
+            "bopha_voice += 1"
+          ],
+          "next": "h"
+        }
+      ]
+    },
+    "p": {
+      "speaker": "Leakena",
+      "text": "Of course she does."
+    },
+    "k": {
+      "speaker": "Leakena",
+      "text": "Someone has to."
+    },
+    "h": {
+      "speaker": "Leakena",
+      "text": "Nobody. Who would I tell?"
+    }
+  }
+}

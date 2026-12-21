@@ -1,0 +1,25 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 1 afternoon, the announcement.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Overseer Prak, a tired, sharp man with a palm-leaf schedule, gathers the carvers.",
+      "next": "p1"
+    },
+    "p1": {
+      "speaker": "Prak",
+      "text": "The king will tour the galleries this season. The best new work will be shown to him. The worst will be shown to me. You will prefer the king.",
+      "next": "st"
+    },
+    "st": {
+      "speaker": "",
+      "text": "The carvers murmur. Kosal grips his chisel.",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "The king. My stone. My hands. My mother would have cried.",
+      "inner": true
+    }
+  }
+}

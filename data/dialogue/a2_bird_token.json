@@ -1,0 +1,10 @@
+{
+  "_note": "Act 2 day 3 (or 4): the optional notice of the bird token on a Cham guard's belt. Text is the card title; the script gives no other line.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "A bird token on a Cham guard's belt.",
+      "card": "b5_bird_token"
+    }
+  }
+}

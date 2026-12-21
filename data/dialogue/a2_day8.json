@@ -1,0 +1,136 @@
+{
+  "_note": "Act 2 day 8 afternoon, the choice. Choice 1 (Tell Minister Sankara) has no 'next': code starts a2_sankara_audience (scene change to the pavilion). Silent and run-home play inside this file. If B3 was missed the file starts at 'missed'.",
+  "entries": [
+    {
+      "if": "card.b3_gate_moon_governor == false",
+      "node": "missed"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "Bopha",
+      "text": "Tonight is the new moon. Everything I know is a handful of words and a few leaves. It has to be enough.",
+      "inner": true,
+      "choices": [
+        {
+          "text": "Tell Minister Sankara",
+          "if": "kanha_ally == true or neary_ally == true and watched <= 4 or public_route == true and watched <= 4",
+          "set": [
+            "told_sankara = true"
+          ]
+        },
+        {
+          "text": "Stay silent",
+          "next": "silent"
+        },
+        {
+          "text": "Run home",
+          "next": "home"
+        }
+      ]
+    },
+    "silent": {
+      "speaker": "",
+      "text": "Bopha sits in the rehearsal hall alone. The other dancers laugh outside.",
+      "next": "silent2"
+    },
+    "silent2": {
+      "speaker": "Bopha",
+      "text": "If I'm wrong, I lose everything. If I'm right, I lose everything anyway. Not yet. I'm still afraid. Not yet.",
+      "inner": true,
+      "set": [
+        "name_state = kept"
+      ]
+    },
+    "home": {
+      "speaker": "",
+      "text": "Dusk. Bopha gathers a small bundle.",
+      "branch": [
+        {
+          "if": "bopha_said_no == true",
+          "next": "kanha0"
+        }
+      ],
+      "next": "slip"
+    },
+    "slip": {
+      "speaker": "",
+      "text": "She slips away through the kitchen.",
+      "next": "run"
+    },
+    "kanha0": {
+      "speaker": "",
+      "text": "She goes to Kanha's room instead of slipping away.",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Bopha",
+      "text": "I'm going home tonight. My family lives by the river.",
+      "next": "k2"
+    },
+    "k2": {
+      "speaker": "Lady Kanha",
+      "text": "You know what happens to dancers who leave without permission.",
+      "next": "k3"
+    },
+    "k3": {
+      "speaker": "Bopha",
+      "text": "Yes.",
+      "next": "k4"
+    },
+    "k4": {
+      "speaker": "Lady Kanha",
+      "text": "Go by the kitchen path. Tell the gate guard Kanha sent you for medicine.",
+      "next": "k5"
+    },
+    "k5": {
+      "speaker": "Lady Kanha",
+      "text": "Bopha. You said no to me just now. Did you notice?",
+      "next": "k6"
+    },
+    "k6": {
+      "speaker": "Bopha",
+      "text": "I noticed.",
+      "next": "run"
+    },
+    "run": {
+      "speaker": "",
+      "text": "The river path at dusk. Bopha runs. Lamps in the river district ahead.",
+      "set": [
+        "name_state = carried_home"
+      ]
+    },
+    "missed": {
+      "speaker": "Bopha",
+      "text": "Everyone is smiling and I can't stop shaking. Something's wrong, and I don't know what.",
+      "inner": true,
+      "choices": [
+        {
+          "text": "Tell Kanha she's afraid.",
+          "next": "m1"
+        },
+        {
+          "text": "Say nothing.",
+          "next": "m2"
+        }
+      ]
+    },
+    "m1": {
+      "speaker": "Lady Kanha",
+      "text": "Fear is a kind of hearing. Stay close to me tonight.",
+      "set": [
+        "name_state = missed"
+      ]
+    },
+    "m2": {
+      "speaker": "",
+      "text": "She dances alone in the empty hall.",
+      "set": [
+        "name_state = missed"
+      ]
+    }
+  }
+}

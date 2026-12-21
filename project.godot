@@ -18,6 +18,8 @@ StoryDirector="*res://autoload/story_director.gd"
 Sfx="*res://autoload/sfx.gd"
 Journal="*res://autoload/journal.gd"
 SaveSystem="*res://autoload/save_system.gd"
+Carry="*res://autoload/carry.gd"
+Tutorial="*res://autoload/tutorial.gd"
 
 [gui]
 

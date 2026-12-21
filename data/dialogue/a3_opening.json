@@ -1,0 +1,55 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Act 3 opening at the workers' camp at dawn. The extra line depends on Act 1: ledger_state = hidden gives Mok's line and Kosal's thought; otherwise kosal_knows_water gives Kosal's thought about the water; otherwise nothing. If both hold, the hidden line comes first and the water thought follows it. Done as a branch on Mok's last line instead of entries, so the shared lines are not repeated.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "The workers' camp at dawn. Kosal sharpens a chisel. Mok, a broad labourer with a quick laugh, brings two bowls of rice.",
+      "next": "m1"
+    },
+    "m1": {
+      "speaker": "Mok",
+      "text": "You sharpen that chisel like it insulted your mother.",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "It did. It went blunt on a god's nose yesterday. Do you know how hard it is to fix a god's nose?",
+      "next": "m2"
+    },
+    "m2": {
+      "speaker": "Mok",
+      "text": "I've never fixed anything with a nose.",
+      "branch": [
+        {
+          "if": "ledger_state == hidden",
+          "next": "hid1"
+        },
+        {
+          "if": "kosal_knows_water == true",
+          "next": "water"
+        }
+      ]
+    },
+    "hid1": {
+      "speaker": "Mok",
+      "text": "Your friend the engineer. They say he was sent to the hills. Asked too many questions about the water.",
+      "next": "hid2"
+    },
+    "hid2": {
+      "speaker": "Kosal",
+      "text": "Rith never asks too many questions. Rith barely asks enough.",
+      "inner": true,
+      "branch": [
+        {
+          "if": "kosal_knows_water == true",
+          "next": "water"
+        }
+      ]
+    },
+    "water": {
+      "speaker": "Kosal",
+      "text": "Rith said someone is counting the water wrong. Every time I see a canal now, I look at it twice.",
+      "inner": true
+    }
+  }
+}

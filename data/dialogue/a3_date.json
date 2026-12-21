@@ -1,0 +1,15 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 3 afternoon. Script wording kept, including 'The eighth morning from today' (the viewing is the morning of day 8, five mornings after day 3; see the report).",
+  "nodes": {
+    "start": {
+      "speaker": "Prak",
+      "text": "The king's viewing is set. The eighth morning from today. Unfinished work will be covered with cloth. Do not make me cover yours.",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "Six more days of carving. And a riverbank that someone wants broken.",
+      "inner": true
+    }
+  }
+}

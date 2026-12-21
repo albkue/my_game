@@ -1,0 +1,10 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. DRAFT 2026-12-20: no script. One thought from 'Stone Reading and Carving.md' section 4: 'a royal clerk at the embankment at 2' (wall_watch 2).",
+  "nodes": {
+    "start": {
+      "speaker": "Kosal",
+      "text": "A royal clerk stands by the gate with a palm-leaf roll. He has been watching my hands.",
+      "inner": true
+    }
+  }
+}
