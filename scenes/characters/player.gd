@@ -55,15 +55,21 @@ func set_hero(who: String) -> void:
 	if not is_node_ready():
 		return
 	var old := _body
-	remove_child(old)
-	old.queue_free()
+	var body_script: Script = old.get_script() if old != null else null
+	if old != null:
+		remove_child(old)
+		old.queue_free()
 	_body = Node3D.new()
 	_body.name = "Body"
-	_body.set_script(old.get_script())
+	if body_script != null:
+		_body.set_script(body_script)
 	add_child(_body)
 	move_child(_body, 0)
-	_body.setup(hero)
-	$Name.text = hero
+	_body.rotation.y = _facing_yaw
+	if _body.has_method("setup"):
+		_body.setup(hero)
+	if has_node("Name"):
+		$Name.text = hero
 
 
 func _ready() -> void:

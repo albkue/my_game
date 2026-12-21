@@ -1,5 +1,5 @@
 {
-  "_note": "Survivors' camp at the old reservoir (Act 5: Chenda, Epilogue). Named people arrive with their dialogue in Slice 6 so no lines are invented here. 'sealed': the old-channel exit opens when knows_old_channels is true.",
+  "_note": "Survivors' camp at the old reservoir (Act 5: Chenda, Epilogue). 'sealed': the old-channel exit opens when knows_old_channels is true.",
   "people": [
     {
       "name": "Board",
@@ -33,6 +33,54 @@
       "badge": {
         "kind": "sleep"
       }
+    },
+    {
+      "name": "Rith",
+      "tile": [19, 9],
+      "kind": "person",
+      "dialogue": "a5_npc_rith",
+      "show_if": "rith_alive == true",
+      "acts": [5]
+    },
+    {
+      "name": "Bopha",
+      "tile": [14, 13],
+      "kind": "person",
+      "dialogue": "a5_npc_bopha",
+      "show_if": "bopha_alive == true",
+      "acts": [5]
+    },
+    {
+      "name": "Kosal",
+      "tile": [25, 10],
+      "kind": "person",
+      "dialogue": "a5_npc_kosal",
+      "show_if": "kosal_alive == true",
+      "acts": [5]
+    },
+    {
+      "name": "Mae Srey",
+      "tile": [17, 10],
+      "kind": "person",
+      "dialogue": "a5_npc_mae_srey",
+      "show_if": "mae_srey_alive == true",
+      "acts": [5]
+    },
+    {
+      "name": "Sankara",
+      "tile": [28, 12],
+      "kind": "person",
+      "dialogue": "a5_npc_sankara",
+      "show_if": "sankara_alive == true",
+      "acts": [5]
+    },
+    {
+      "name": "Pheap",
+      "tile": [12, 13],
+      "kind": "person",
+      "dialogue": "a5_npc_pheap",
+      "show_if": "trust_farmers >= 2",
+      "acts": [5]
     }
   ],
   "zones": {

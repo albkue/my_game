@@ -1,0 +1,12 @@
+{
+  "_note": "DRAFT: camp conversation with Bopha (Act 5, survivors' camp). Expand with full writer lines later.",
+  "nodes": {
+    "start": {
+      "speaker": "Bopha",
+      "text": "People listen when they feel heard. Give me a moment at the table if trust starts to slip.",
+      "choices": [
+        {"text": "Keep them together."}
+      ]
+    }
+  }
+}

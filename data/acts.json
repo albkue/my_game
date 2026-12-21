@@ -272,9 +272,6 @@
     },
     {
      "text": "Clues found: {clues_found} of {clues_total}"
-    },
-    {
-     "text": ""
     }
    ],
    "next_act": 4

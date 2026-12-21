@@ -26,21 +26,31 @@ func save_game(slot := 0) -> Error:
 	if file == null:
 		return FileAccess.get_open_error()
 	file.store_string(JSON.stringify({"version": SAVE_VERSION, "state": GameState.to_dict()}))
+	var write_err := file.get_error()
 	file.close()
+	if write_err != OK:
+		push_error("Could not write temp save %s: %s" % [tmp_path, error_string(write_err)])
+		DirAccess.remove_absolute(tmp_path)
+		return write_err
 	# Write to a temp file first so a crash mid-write never corrupts the existing save. The old save
 	# is moved to a .bak (not deleted) until the new one is in place, and put back if the rename fails.
 	var bak_path := path + ".bak"
 	var had_old := FileAccess.file_exists(path)
 	if had_old:
-		DirAccess.remove_absolute(bak_path)
-		DirAccess.rename_absolute(path, bak_path)
+		if FileAccess.file_exists(bak_path):
+			DirAccess.remove_absolute(bak_path)
+		var bak_err := DirAccess.rename_absolute(path, bak_path)
+		if bak_err != OK:
+			push_error("Could not back up save %s: %s" % [path, error_string(bak_err)])
+			return bak_err
 	var err := DirAccess.rename_absolute(tmp_path, path)
 	if err != OK:
 		push_error("Could not write save %s: %s" % [path, error_string(err)])
 		if had_old:
 			DirAccess.rename_absolute(bak_path, path)
 		return err
-	DirAccess.remove_absolute(bak_path)
+	if had_old:
+		DirAccess.remove_absolute(bak_path)
 	return OK
 
 
@@ -83,5 +93,7 @@ func has_save(slot := 0) -> bool:
 
 
 func delete_save(slot := 0) -> void:
-	if has_save(slot):
-		DirAccess.remove_absolute(SAVE_PATH % slot)
+	var path := SAVE_PATH % slot
+	for suffix in ["", ".tmp", ".bak"]:
+		if FileAccess.file_exists(path + suffix):
+			DirAccess.remove_absolute(path + suffix)

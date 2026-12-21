@@ -24,10 +24,38 @@ func _ready() -> void:
 	_check(_camp.zones.has("camp_table") and _camp.zones.has("lim_stall") and _camp.zones.has("road_in"), "utility camp zones exist")
 
 	var has_board := false
+	var has_camp_table := false
 	for child in _camp.get_children():
 		if child.get("action") == "board":
 			has_board = true
+		if child.get("action") == "camp":
+			has_camp_table = true
 	_check(has_board, "investigation board exists at camp")
+	_check(has_camp_table, "camp table interactable exists at camp")
+
+	# QA-05 companion visibility follows alive / trust_farmers flags
+	var companions := {
+		"Rith": ["rith_alive", true, false],
+		"Bopha": ["bopha_alive", true, false],
+		"Kosal": ["kosal_alive", true, false],
+		"Mae Srey": ["mae_srey_alive", true, false],
+		"Sankara": ["sankara_alive", true, false],
+		"Pheap": ["trust_farmers", 2, 0],
+	}
+	for npc_name: String in companions:
+		var spec: Array = companions[npc_name]
+		var flag_name: String = spec[0]
+		GameState.set_flag(flag_name, spec[1])
+		await get_tree().process_frame
+		var npc: Node3D = null
+		for child in _camp.get_children():
+			if child.get("display_name") == npc_name:
+				npc = child
+				break
+		_check(npc != null and npc.visible, "%s visible when %s is %s" % [npc_name, flag_name, str(spec[1])])
+		GameState.set_flag(flag_name, spec[2])
+		await get_tree().process_frame
+		_check(npc != null and not npc.visible, "%s hidden when %s is %s" % [npc_name, flag_name, str(spec[2])])
 
 	# Sealed old-channel gate responds to knows_old_channels
 	_check(not _camp.door_open("old_channel_0"), "old channel gate shut when knows_old_channels is false")
