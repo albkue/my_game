@@ -27,6 +27,7 @@ var _right_leg: Node3D
 var _left_arm: Node3D
 var _right_arm: Node3D
 var _torso_pivot: Node3D
+var _idle_arm_base := {}
 
 
 ## The look for a character name: {"cloth": Color, "hair": Color, "top": Color or null}.
@@ -34,10 +35,18 @@ static func look_for(character: String) -> Dictionary:
 	if _looks.is_empty():
 		_looks = JSON.parse_string(FileAccess.get_file_as_string(LOOKS_PATH))
 	var spec: Dictionary = _looks["characters"].get(character, _looks["default"])
+	var cloth := Color.html(spec["cloth"])
 	return {
-		"cloth": Color.html(spec["cloth"]),
+		"cloth": cloth,
 		"hair": Color.html(spec.get("hair", "#1A1714")),
 		"top": Color.html(spec["top"]) if spec.has("top") else null,
+		"height": float(spec["height"]) if spec.has("height") else 0.0,  # 0 = the body template's own
+		"width": float(spec["width"]) if spec.has("width") else 0.0,
+		"stoop": float(spec["stoop"]) if spec.has("stoop") else NAN,  # torso lean in radians; NAN = the template's own
+		"skin": Color.html(spec["skin"]) if spec.has("skin") else null,
+		"hair_style": String(spec.get("hair_style", "bun")),
+		"accent": Color.html(spec["accent"]) if spec.has("accent") else cloth.lightened(0.28),
+		"accessories": Array(spec.get("accessories", [])),
 	}
 
 
@@ -86,9 +95,15 @@ func setup(character: String) -> void:
 		height_scale = 0.96
 		width_scale = 0.90
 
+	if look["height"] > 0.0:
+		height_scale = look["height"]
+	if look["width"] > 0.0:
+		width_scale = look["width"]
 	scale = Vector3(width_scale, height_scale, width_scale)
 
 	var skin := _make_skin_material(false)
+	if look["skin"] != null:  # a darker or paler tone (sunburnt boatman, tanned soldier)
+		skin.albedo_color = look["skin"]
 	var mud_skin := _make_skin_material(true)
 	var hair := _mat(look["hair"], 0.68)
 
@@ -103,6 +118,8 @@ func setup(character: String) -> void:
 		_torso_pivot.rotation.x = 0.055
 	elif is_ta_som:
 		_torso_pivot.rotation.x = 0.14
+	if not is_nan(look["stoop"]):
+		_torso_pivot.rotation.x = look["stoop"]
 	add_child(_torso_pivot)
 
 	# Sculpted pleated Khmer sampot skirt (wavy vertical folds + waist tie knot + front drape panel).
@@ -157,6 +174,8 @@ func setup(character: String) -> void:
 	elif is_female:
 		face_key = "face_female"
 	var head_mat := _make_face_material(face_key)
+	if look["skin"] != null:
+		head_mat.albedo_color = look["skin"]
 	var head := MeshInstance3D.new()
 	var hm := SphereMesh.new()
 	hm.radius = 0.112
@@ -176,13 +195,18 @@ func setup(character: String) -> void:
 		_sphere(_torso_pivot, 0.022, 0.032, Vector3(sx * 0.104, 0.72, 0.0), skin)
 
 	# Layered hair knot (Khmer topknot bun + soft loose hair volume).
-	_sphere(_torso_pivot, 0.062, 0.056, Vector3(0, 0.875, -0.032), hair)
-	_sphere(_torso_pivot, 0.044, 0.038, Vector3(0, 0.845, -0.075), hair)
+	if look["hair_style"] == "short":  # cropped hair: a close cap, no knot
+		_sphere(_torso_pivot, 0.108, 0.085, Vector3(0, 0.79, -0.014), hair)
+	else:
+		_sphere(_torso_pivot, 0.062, 0.056, Vector3(0, 0.875, -0.032), hair)
+		_sphere(_torso_pivot, 0.044, 0.038, Vector3(0, 0.845, -0.075), hair)
 
 	# Articulated natural arms (angled slightly outward from shoulders with bent elbows).
 	var shoulder_x := 0.215 if not is_female else 0.185
 	_left_arm = _make_arm(_torso_pivot, Vector3(-shoulder_x, 0.495, 0), skin, -0.09)
 	_right_arm = _make_arm(_torso_pivot, Vector3(shoulder_x, 0.495, 0), skin, 0.09)
+
+	_add_accessories(look["accessories"], look["accent"], skin)
 
 	# Signature character props (Character Design & concept_*.png).
 	if is_rith:
@@ -326,6 +350,37 @@ func _make_arm(parent: Node3D, shoulder_pos: Vector3, skin: Material, outward_ti
 	return pivot
 
 
+## Small details that tell people apart at a glance, named in data/characters.json "accessories". `accent` is the
+## colour of the cloth ones. A cane, spear or basket takes the right or left hand like the signature props do.
+func _add_accessories(names: Array, accent: Color, _skin: Material) -> void:
+	if names.is_empty():
+		return
+	var cloth := _make_cloth_material(accent, false)
+	for accessory: String in names:
+		match accessory:
+			"headband":
+				_cyl(_torso_pivot, 0.113, 0.113, 0.034, Vector3(0, 0.79, 0.006), cloth, Vector3.ZERO, 16)
+			"rope_band":  # the coiled-rope body protection of the Bayon reliefs: a thick diagonal band of coils
+				var rope := _mat(accent, 0.95)
+				_box(_torso_pivot, Vector3(0.42, 0.085, 0.34), Vector3(0, 0.33, 0), rope, Vector3(0, 0, -0.68))
+				for coil in 5:
+					_sphere(_torso_pivot, 0.05, 0.05, Vector3(-0.14 + coil * 0.07, 0.43 - coil * 0.08, 0.17), rope)
+			"arm_cloth":  # an old cloth bound round the forearm
+				_cyl(_left_arm, 0.045, 0.041, 0.13, Vector3(0, -0.40, 0.03), cloth, Vector3(-0.18, 0, 0), 10)
+			"shoulder_cloth":  # a cloth thrown over one shoulder
+				_box(_torso_pivot, Vector3(0.10, 0.42, 0.24), Vector3(-0.13, 0.35, -0.005), cloth, Vector3(0.1, 0, 0.22))
+			"apron":
+				_box(_torso_pivot, Vector3(0.22, 0.40, 0.025), Vector3(0, -0.12, 0.205), cloth, Vector3(-0.04, 0, 0))
+			"gold_ornament":
+				_sphere(_torso_pivot, 0.034, 0.034, Vector3(0.05, 0.885, -0.01), _mat(GOLD, 0.3, 0.85))
+			"cane":
+				_add_cane(_right_arm, 1.0)
+			"spear":
+				_add_spear(_right_arm)
+			"basket":
+				_add_basket(_left_arm, false)
+
+
 func _add_rith_props() -> void:
 	# Tall marked measuring rod held in Rith's right hand (taller than his head: concept_rith.png).
 	var rod_mat := _mat(WOOD_ROD, 0.84)
@@ -373,6 +428,27 @@ func _add_spear(arm: Node3D) -> void:
 	arm.rotation.x = -0.26
 	_cyl(arm, 0.018, 0.020, 1.98, Vector3(0.02, -0.08, 0.14), _mat(Color(0.30, 0.20, 0.12), 0.88), Vector3(0.22, 0, 0), 6)
 	_cyl(arm, 0.004, 0.032, 0.24, Vector3(0.02, 0.96, -0.08), _mat(Color(0.62, 0.64, 0.68), 0.35, 0.80), Vector3(0.22, 0, 0), 6)
+
+
+## Standing still, alive: breathing, weight shifting, loose arms, and (talk 0..1) the nod and hand gesture of
+## someone speaking. `t` is a running clock (each person gets her own offset). Procedural figures only: a rigged
+## .glb plays its own idle clip.
+func idle(t: float, talk := 0.0) -> void:
+	if _glb_anim != null or _torso_pivot == null or _left_arm == null:
+		return
+	if _idle_arm_base.is_empty():  # props (a cane, a spear, a rod) set their arm's resting angle
+		_idle_arm_base = {"left": _left_arm.rotation.x, "right": _right_arm.rotation.x}
+	var shift := sin(t * 0.37)
+	_left_leg.rotation.x = 0.0
+	_right_leg.rotation.x = 0.0
+	_left_leg.rotation.z = shift * 0.025
+	_right_leg.rotation.z = shift * 0.025
+	_torso_pivot.position.y = 0.78 + sin(t * 1.7) * 0.006
+	_torso_pivot.position.x = shift * 0.012
+	_torso_pivot.rotation.z = -shift * 0.03
+	_torso_pivot.rotation.x = talk * 0.035 * sin(t * 3.7)
+	_left_arm.rotation.x = float(_idle_arm_base["left"]) + sin(t * 1.3 + 1.0) * 0.035 - talk * 0.15 * (0.5 + 0.5 * sin(t * 3.1))
+	_right_arm.rotation.x = float(_idle_arm_base["right"]) + sin(t * 1.1) * 0.035 - talk * (0.55 + 0.3 * sin(t * 4.3))
 
 
 ## Animates either a real rigged .glb AnimationPlayer (walk/idle clips) or procedural limbs.
