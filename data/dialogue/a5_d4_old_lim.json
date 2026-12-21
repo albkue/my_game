@@ -1,0 +1,37 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 4 (Old Lim & confession).",
+  "nodes": {
+    "start": {
+      "speaker": "Old Lim",
+      "text": "Salt for bronze. Rice for silk. Nothing for promises.",
+      "branch": [
+        {"if": "chenda_has_token == true", "next": "bird"}
+      ],
+      "next": "choice"
+    },
+    "bird": {
+      "speaker": "Old Lim",
+      "text": "A Cham boy. Their scouts carry them. Little birds, for the ones who help them cross water. Who did you help cross water, child?",
+      "set": ["chenda_anger += 2"],
+      "next": "choice"
+    },
+    "choice": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "I fed him. I tied his arm. I told him how deep the water was. I told him about the gate.",
+      "choices": [
+        {"text": "Tell the camp what I did.", "set": ["chenda_confessed = true"], "next": "told"},
+        {"text": "Keep it secret.", "next": "secret"}
+      ]
+    },
+    "told": {
+      "speaker": "Chenda",
+      "text": "I found a boy in the reeds. He was Cham. I told him about the river and the gate."
+    },
+    "secret": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "Nobody needs to know. Nobody would understand. I don't understand."
+    }
+  }
+}

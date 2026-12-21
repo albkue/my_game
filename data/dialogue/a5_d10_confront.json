@@ -1,0 +1,52 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 10 (The palace square confrontation).",
+  "entries": [
+    {"if": "final_path == fight", "node": "fight"},
+    {"if": "final_path == kill", "node": "kill"},
+    {"if": "final_path == leave", "node": "leave"},
+    {"node": "expose"}
+  ],
+  "nodes": {
+    "expose": {
+      "speaker": "Lord Virendra",
+      "text": "A crowd. How touching. Is this a market?",
+      "next": "expose_reply"
+    },
+    "expose_reply": {
+      "speaker": "Chenda",
+      "text": "It's a fish market. And you're the fish."
+    },
+    "fight": {
+      "speaker": "Chenda",
+      "text": "They have spears. We have the river district. Every alley, every ladder. Come on."
+    },
+    "kill": {
+      "speaker": "Lord Virendra",
+      "text": "The fish seller's daughter. I wondered who it would be. Go on. It won't change anything.",
+      "choices": [
+        {"text": "Kill him.", "next": "killed"},
+        {"text": "Put the knife away and leave.", "next": "spared"}
+      ]
+    },
+    "killed": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "He was right. It didn't change anything."
+    },
+    "spared": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "He calls the guards. I vanish into the dark."
+    },
+    "leave": {
+      "speaker": "Leader",
+      "text": "Don't look back.",
+      "next": "leave_inner"
+    },
+    "leave_inner": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "I am."
+    }
+  }
+}

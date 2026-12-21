@@ -76,7 +76,7 @@ var _busy := false  # a trigger, a sighting or a scene is running
 func load_map(path: String) -> Dictionary:
 	var rows: Array[String] = []
 	var labels := {}
-	for line in FileAccess.get_file_as_string(path).split("\n"):
+	for line in FileAccess.get_file_as_string(path).replace("\r\n", "\n").replace("\r", "\n").split("\n"):
 		if line.begins_with("# ") or line.is_empty():
 			continue
 		if line.length() > 1 and line[1] == "=":

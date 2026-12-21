@@ -17,7 +17,7 @@ DATA = ROOT / "data"
 FLAGS = json.loads((DATA / "flags.json").read_text(encoding="utf-8"))["flags"]
 WALKABLE = set(".=fPrcs,;hqgve")  # ground, planks, field, start, reeds (wading), a crawl gap, steps; palace: temple ground, servants' ground, halls, garden, pond pavilion
 MAX_CHOICES = 3
-SCENES = ("dance", "to_garden", "belief", "audience", "end_search", "to_far_shrine", "repair")  # and "go:<zone>"  # scenes a district's run_scene knows
+SCENES = ("dance", "to_garden", "belief", "audience", "end_search", "to_far_shrine", "repair", "camp", "capture", "end_resolve")  # and "go:<zone>"  # scenes a district's run_scene knows
 ACTIONS = ("gates", "measure", "water_log", "board", "boat", "tap", "look", "carve", "wheel", "channel", "stone_take", "stone_place")
 PHASES = ("Morning", "Midday", "Afternoon", "Evening", "Night")  # must match GameState.PHASE_NAMES
 ITEMS = json.loads((DATA / "items.json").read_text(encoding="utf-8"))["items"]

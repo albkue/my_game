@@ -1,0 +1,24 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 2 (Morning: camp tutorial).",
+  "nodes": {
+    "start": {
+      "speaker": "Leader",
+      "text": "We have water from the reservoir, but it's dirty. Rice for three days, maybe four. No roofs worth calling roofs. And every hour more people come.",
+      "next": "scout"
+    },
+    "scout": {
+      "speaker": "Leader",
+      "text": "You know the river paths, Chenda. Better than anyone. We need someone who can go in and come back.",
+      "next": "chenda"
+    },
+    "chenda": {
+      "speaker": "Chenda",
+      "text": "You want me to steal food from a burning city.",
+      "next": "reply"
+    },
+    "reply": {
+      "speaker": "Leader",
+      "text": "I want you to find food in a burning city. Stealing is a matter of who it belongs to. Most of it belongs to the dead now."
+    }
+  }
+}
