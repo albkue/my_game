@@ -1,0 +1,49 @@
+{
+  "_note": "Act 5 journal goals and tips (vault: Storyline/Act 5 - Ashes). Non-spoiler wording matching the Guidance switch policy.",
+  "goals": [
+    {
+      "id": "a5_find_camp",
+      "text": "Find your mother's house and follow the survivors to the old reservoir.",
+      "hint": "Follow the ruined river road west toward the smoke.",
+      "show_if": "day == 1",
+      "done_if": "day >= 2"
+    },
+    {
+      "id": "a5_gather_proof",
+      "text": "Gather physical proof against Lord Virendra.",
+      "hint": "Check the places named by survivors: Ta Som's house, the record office, the water gate, and the embankment ruins.",
+      "show_if": "day >= 3 and day <= 8",
+      "done_if": "day >= 9"
+    },
+    {
+      "id": "a5_find_indra",
+      "text": "Search the collapsed temple shrine.",
+      "hint": "A wounded stranger is hiding inside the occupied city.",
+      "show_if": "day == 7 and indra_state == not_found",
+      "done_if": "indra_state != not_found"
+    },
+    {
+      "id": "a5_day9_choice",
+      "text": "Decide how to face Lord Virendra before the fleet leaves.",
+      "hint": "Speak to the camp leader on day 9 to choose your path.",
+      "show_if": "day >= 9 and final_path == none",
+      "done_if": "final_path != none"
+    },
+    {
+      "id": "a5_tip_camp",
+      "text": "Camp roles: each morning assign surviving companions to food, water, shelter, or trust.",
+      "hint": "The camp is one decision per day."
+    },
+    {
+      "id": "a5_tip_capture",
+      "text": "Losing a fight or being caught never ends your story. Escape costs a day.",
+      "hint": "Use hidden paths and crawl gaps under houses to avoid patrols."
+    },
+    {
+      "id": "a5_tip_anger_high",
+      "text": "Grief sits hot behind your eyes. Burying the dead calms what burns.",
+      "hint": "Anger shapes how Chenda speaks.",
+      "show_if": "chenda_anger >= 4"
+    }
+  ]
+}

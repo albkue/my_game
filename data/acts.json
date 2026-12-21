@@ -291,7 +291,42 @@
    "name": "Ashes",
    "days": 10,
    "hero": "Chenda",
-   "systems": []
+   "systems": [],
+   "wrong_link": "That doesn't fit. Look at what proves who burned the city.",
+   "risk_meter": {
+    "flag": "chenda_anger",
+    "label": "Anger",
+    "show": false
+   },
+   "summary": [
+    {
+     "text": "Ending: {ending}"
+    },
+    {
+     "text": "Path chosen: {final_path}"
+    },
+    {
+     "text": "Camp size: {camp_size}"
+    },
+    {
+     "text": "Exposure score: {exposure_score}"
+    },
+    {
+     "text": "You warned the Cham garrison.",
+     "if": "warned_jayasena == true"
+    },
+    {
+     "text": "You told the camp about the boy in the reeds.",
+     "if": "chenda_confessed == true"
+    },
+    {
+     "text": "The camp lived under Lord Virendra's protection.",
+     "if": "camp_under_virendra == true"
+    },
+    {
+     "text": "Clues found: {clues_found} of {clues_total}"
+    }
+   ]
   }
  }
 }
