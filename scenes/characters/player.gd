@@ -46,6 +46,26 @@ var _focus := Vector3.ZERO  # the point the camera looks at; eases towards Rith
 @onready var _body: Node3D = $Body
 
 
+## Switches the character in the same scene (Act 4 hands the night from one hero to the next): the 3D
+## body and the name above the head are built in `_ready`, so they are rebuilt here.
+func set_hero(who: String) -> void:
+	if who == hero:
+		return
+	hero = who
+	if not is_node_ready():
+		return
+	var old := _body
+	remove_child(old)
+	old.queue_free()
+	_body = Node3D.new()
+	_body.name = "Body"
+	_body.set_script(old.get_script())
+	add_child(_body)
+	move_child(_body, 0)
+	_body.setup(hero)
+	$Name.text = hero
+
+
 func _ready() -> void:
 	_body.setup(hero)
 	$Name.text = hero

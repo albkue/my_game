@@ -12,6 +12,16 @@
       "acts": [5]
     },
     {
+      "name": "Camp table",
+      "tile": [
+        22,
+        11
+      ],
+      "kind": "object",
+      "action": "camp",
+      "acts": [5]
+    },
+    {
       "name": "Chenda's mat",
       "tile": [
         12,
