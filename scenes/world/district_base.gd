@@ -18,6 +18,7 @@ const DayHud := preload("res://scenes/ui/day_hud.gd")
 const BoardPanel := preload("res://scenes/ui/board_panel.gd")
 const JournalPanel := preload("res://scenes/ui/journal_panel.gd")
 const PausePanel := preload("res://scenes/ui/pause_panel.gd")
+const GraphicsQuality := preload("res://scenes/world/graphics_quality.gd")
 const WATER_DEPTH := 0.18
 const DOOR_HEIGHT := 2.2
 const DOOR_WOOD := Color(0.24, 0.15, 0.08)
@@ -553,6 +554,8 @@ func _add_sky_and_sun() -> void:
 	environment.fog_light_color = PHASE_FOG[0]
 	environment.fog_density = 0.0038
 	environment.fog_sky_affect = 0.35
+	GraphicsQuality.apply(environment)
+	add_to_group("graphics_listeners")
 
 	var world := WorldEnvironment.new()
 	world.environment = environment
@@ -563,6 +566,11 @@ func _add_sky_and_sun() -> void:
 	light.shadow_blur = 1.6
 	light.directional_shadow_max_distance = 75.0
 	add_child(light)
+
+
+## Called by the pause menu when the graphics level changes.
+func apply_graphics() -> void:
+	GraphicsQuality.apply(environment)
 
 
 func _material(color: Color) -> StandardMaterial3D:

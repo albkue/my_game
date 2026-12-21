@@ -6,6 +6,7 @@ extends CanvasLayer
 signal quit_to_title
 signal closed
 
+const GraphicsQuality := preload("res://scenes/world/graphics_quality.gd")
 const REBINDABLE := {"interact": "Interact / talk", "journal": "Journal", "run": "Run (hold)", "read_face": "Read face"}
 const FROM_ACT_2 := ["run", "read_face"]  # keys of the court, listed once the game has reached Act 2
 
@@ -16,6 +17,7 @@ static var any_open := false
 var active := false
 var resume_button: Button
 var hints_button: Button
+var graphics_button: Button
 var title_button: Button
 var rebind_buttons := {}  # action -> Button
 var _panel: PanelContainer
@@ -45,6 +47,9 @@ func _ready() -> void:
 	hints_button = Button.new()
 	hints_button.pressed.connect(_toggle_hints)
 	column.add_child(hints_button)
+	graphics_button = Button.new()
+	graphics_button.pressed.connect(_cycle_graphics)
+	column.add_child(graphics_button)
 	for action: String in REBINDABLE:
 		if FROM_ACT_2.has(action) and GameState.act < 2:
 			continue
@@ -82,8 +87,15 @@ func _exit_tree() -> void:
 
 func _refresh() -> void:
 	hints_button.text = tr("Hints: on") if Tutorial.hints_enabled else tr("Hints: off")
+	graphics_button.text = tr("Graphics: %s") % tr(GraphicsQuality.level_name())
 	for action: String in rebind_buttons:
 		rebind_buttons[action].text = "%s: %s" % [tr(REBINDABLE[action]), tr("press a key...") if _waiting == action else Controls.glyph(action)]
+
+
+func _cycle_graphics() -> void:
+	GraphicsQuality.cycle()
+	get_tree().call_group("graphics_listeners", "apply_graphics")
+	_refresh()
 
 
 func _toggle_hints() -> void:
