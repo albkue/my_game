@@ -9,6 +9,18 @@
       ],
       "kind": "object",
       "action": "board"
+    },
+    {
+      "name": "Chenda's mat",
+      "tile": [
+        12,
+        10
+      ],
+      "kind": "object",
+      "dialogue": "a5_mat",
+      "badge": {
+        "kind": "sleep"
+      }
     }
   ],
   "zones": {

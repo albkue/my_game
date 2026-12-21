@@ -8,6 +8,7 @@ const PEOPLE_PATH := "res://data/maps/survivors_camp_people.json"
 const WATCHMEN_PATH := "res://data/maps/survivors_camp_watchmen.json"
 const WATER_SHADER := preload("res://scenes/world/water.gdshader")
 const Camp := preload("res://scenes/systems/act5_camp.gd")
+const EndRules := preload("res://scenes/systems/act5_end_rules.gd")
 const CampPanel := preload("res://scenes/ui/camp_panel.gd")
 const HEIGHT := {"#": 1.6, "H": 1.9, "k": 0.7, "X": DOOR_HEIGHT}
 const GROUND := Color(0.62, 0.54, 0.39)
@@ -135,6 +136,20 @@ func run_scene(id: String) -> void:
 		"capture":
 			Camp.record_capture()
 			hud.toast(tr("Captured. Escaped before dawn — a day is lost."))
+		"end_resolve":
+			var s := Camp.state()
+			s["proof_ledger"] = s["proof_ledger"] or GameState.has_card("a5_ledger_copy")
+			s["proof_dara"] = s["proof_dara"] or GameState.has_card("a5_dara_copies")
+			s["proof_order"] = s["proof_order"] or GameState.has_card("a5_sealed_order")
+			s["proof_breach"] = s["proof_breach"] or GameState.has_card("a5_breach_stone")
+			s["has_plan"] = s["has_plan"] or GameState.has_card("a5_virendra_plan")
+			var flags := {}
+			for key: String in ["virendra_exposed", "sankara_alive", "bopha_alive", "bopha_said_no", "rith_alive", "kosal_alive", "khim_alive", "workers_saved", "camp_size", "chenda_confessed", "camp_under_virendra", "final_path", "warned_jayasena", "chenda_has_token", "indra_state", "refugees", "truth_count"]:
+				flags[key] = GameState.get_flag(key)
+			var res := EndRules.resolve_ending(flags, s)
+			GameState.set_flag("exposure_score", int(res["exposure_score"]))
+			GameState.set_flag("ending", str(res["ending"]))
+			s["last_ending"] = res
 		_:
 			push_error("Unknown scene: %s" % id)
 
