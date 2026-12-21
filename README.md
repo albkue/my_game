@@ -32,16 +32,17 @@ The city always falls, as it did in history. Your choices decide **who survives 
 
 ---
 
-## Playable Right Now: Act 1 (*Low Water*)
+## Playable Right Now: Prologue through Act 5 (Grey-Box Complete)
 
-The entire **10-day Act 1 vertical slice** is playable from title screen to act ending, featuring:
+All **six chapters** are implemented and merged on `feature/act0-act2`:
 
-- **Explorable 3D Canal District** with Khmer stilt houses, thatched sluice gate house, Lord Virendra's yellow-tile terrace hall (marked with his household crimson), Pheap's rice paddies, wooden ox cart, water buffalo, sugar palms, reflective canal water shader, and dynamic 5-phase day/night lighting.
-- **Morning Water Puzzle & World Clues:** Set three reservoir gates each morning, measure actual arrival at notched gauge posts, spot shortfalls in the palm-leaf water log, and uncover night cart ruts and hidden side drains.
-- **Investigation Board:** Collect clues across days and link them into insights and the **Water Ledger** truth piece (strong or weak, depending on what you proved).
-- **Night Stealth & Consequences:** Slip past lantern-carrying watchmen after dark; rising suspicion triggers room searches or early transfer.
-- **Side Quests & Autosave:** *Pheap's Field*, *The Measuring Rod*, *Over the Wall*, *Short Rations*, dynamic journal goals, synthesized time-of-day ambience, and versioned JSON autosave.
-- **298 Automated Checks Passing** across 12 Godot test suites plus flag/dialogue validators.
+- **Prologue — Act 0 (*The Boy in the Reeds*, Chenda):** 3D river district, 22-beat silent-first tutorial with L1–L4 nudge ladder, carrying, replay skip card, hints toggle, and keyboard/gamepad prompt switching.
+- **Act 1 (*Low Water*, Rith):** 10-day 3D canal district with morning water-gate puzzle (6→4 units/day drought), notched gauge posts, dry-canal wading/hidden culvert, night lantern stealth, investigation board (`Water Ledger`), side quests, and versioned JSON autosave.
+- **Act 2 (*The Dance for the Envoy*, Bopha):** 8-day palace & temple grounds with court walk etiquette (running draws day guards), face reading (`F`/`X`), tone tags, banquet dance gaze mechanic, garden stealth, servants' doors, and pure Day 8 belief/ledger-search rules.
+- **Act 3 (*The Crack*, Kosal):** 8-day work site & embankment with tap-and-listen stone reading (`thud` vs. `ring`), 6-slot visual relief wall (*Glory* vs. *People*), crew-assisted phase budget, night repair sequence, and wall-watch dismissal gate.
+- **Act 4 (*The Night of Fire*, Rith / Bopha / Kosal):** Segment-based continuous night (`SegmentRunner`) across reused districts with timed water-gate puzzle, boat/breach choices, fire escape routes, evidence cards, and pure `act4_rules.gd` resolving every fate and `virendra_exposed`.
+- **Act 5 (*Ashes*, Chenda):** 10-day survivors' camp (`survivors_camp.tscn`), one-decision-per-day camp panel (`Food`, `Water`, `Shelter`, `Trust` + surviving companion roles), under-house cutaway helper, zero-death capture rule, choice-based light combat, pure start/exposure/ending rules, and all **four endings** (*Ashes*, *Ember*, *Dawn*, *Two Rivers*) with epilogue & `"Years later"` card.
+- **Validated & Tested:** `97` registered flags (`0` problems), `221` dialogue files (`0` problems), `33` automated Godot test scripts, and `4` playthrough bots.
 
 ---
 
@@ -73,7 +74,9 @@ The entire **10-day Act 1 vertical slice** is playable from title screen to act 
 | **M9** | Full 3D port with turnable/zoomable telephoto camera, dry canals, waded fords, river canoes & Khmer text shaping | Done |
 | **Visual & UX Pass** | 21 PBR texture sets, Khmer architecture & props, pleated character figures, action-cost badges & drop-in `.glb` asset loader | Done |
 | **M10** | **Beauty Corner** — 24 m × 24 m sculpted-terrain vertical slice (`scenes/world/beauty_corner.tscn`), terrain splatmap shader & `test_m10_beauty_corner.tscn` (21 checks) | Done |
-| **M8** | Play-test Act 1 with testers and tune pacing | Next |
+| **Acts 0, 2, 3** | Prologue (Chenda), Palace & Court Etiquette (Bopha), Work Site & Stone Reading (Kosal) with pure rules & bots | Done |
+| **Acts 4 & 5** | Night of Fire segment runner (`act4_rules.gd`, `bot_act4.tscn`) and Ashes survivors' camp, camp panel, 4 endings & epilogue (`act5_*_rules.gd`) | Done (grey-box) |
+| **M8 / Fire Check** | Play-test tuning, draft dialogue review, side-quest polish, export templates & final pre-release QA | Next |
 
 ---
 
@@ -96,18 +99,20 @@ Open the project folder in Godot 4.8 and press **F5**, or launch from PowerShell
 | Action | Input |
 |---|---|
 | Walk (camera-relative) | `WASD`, Arrow keys, or Left Stick |
+| Run (Act 2+ court etiquette) | Hold `Shift` or `B` |
+| Read face (Act 2) | `F` or `X` |
 | Rotate camera | `Q` / `R`, Right-mouse drag, or Right Stick |
 | Zoom camera | Mouse wheel or Right Stick |
-| Interact / Talk / Advance | `E` |
-| Dialogue choices | `1`, `2`, `3` |
-| Journal (goals & tips) | `J` |
-| Close panel | `Esc` |
+| Interact / Talk / Advance | `E` or `A` |
+| Dialogue choices | `1`, `2`, `3`, arrows + Enter, or mouse |
+| Journal (goals & tips) | `J` or `Y` |
+| Pause / Close panel | `Esc` |
 
 ---
 
 ## Automated Tests & Validators
 
-Every system and story branch is backed by headless tests (`298` checks across `12` suites):
+Every system and story branch is backed by headless tests (`33` test scripts and `4` bots):
 
 ```powershell
 $godot = "<path-to-godot>\Godot_v4.8-stable_win64_console.exe"
@@ -132,12 +137,12 @@ python tools\check_dialogue.py  # checks dialogue links, flags, and walkable spa
 ## Architecture & Drop-In 3D Pipeline
 
 ```text
-autoload/   Single-source-of-truth systems: GameState, StoryDirector, Water, Board, Journal, SaveSystem, Sfx
-data/       Pure JSON story data: dialogue, events, clues, flags registry, characters, drop-in model map, text maps
-scenes/     3D world (Canal District, Khmer props, water shader, watchmen), sculpted characters, systems & 2D UI
+autoload/   Single-source-of-truth systems: GameState, StoryDirector, Water, Board, Journal, SaveSystem, Sfx, Controls, Carry, Tutorial
+data/       Pure JSON story data: acts, dialogue (221 files), events, clues, journal, segments, tutorial, flags (97), characters, items, models, text maps
+scenes/     3D worlds (river, canal, palace, work_site, survivors_camp, beauty_corner), characters, pure rule modules (act2-act5), runners & 2D UI
 art/        PBR texture sets (art/textures/), drop-in .glb models (art/models/), concepts & placeholder portraits (Git LFS)
-tests/      11 automated Godot test suites
-tools/      Flag/dialogue validators, PBR texture generator, and automated screenshot capture scenes
+tests/      33 automated Godot test scripts
+tools/      Flag/dialogue validators, 4 playthrough bots, PBR texture generator, and screenshot capture scenes
 ```
 
 **Core engineering rules:**
