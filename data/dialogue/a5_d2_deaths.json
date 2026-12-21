@@ -1,0 +1,78 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 2 (Evening: how they died).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Around the fire, companions talk about the night.",
+      "branch": [
+        {"if": "rith_alive == false", "next": "rith"},
+        {"if": "kosal_alive == false", "next": "kosal"},
+        {"if": "bopha_alive == false", "next": "bopha"},
+        {"if": "mae_srey_alive == false", "next": "mae_srey"},
+        {"if": "thon_alive == false", "next": "thon"},
+        {"if": "ta_som_alive == false", "next": "ta_som"}
+      ],
+      "next": "end"
+    },
+    "rith": {
+      "speaker": "Sambath",
+      "text": "He closed the gate. Alone. We found the wheel turned all the way. Someone made sure he didn't walk away from it.",
+      "branch": [
+        {"if": "kosal_alive == false", "next": "kosal"},
+        {"if": "bopha_alive == false", "next": "bopha"},
+        {"if": "mae_srey_alive == false", "next": "mae_srey"},
+        {"if": "thon_alive == false", "next": "thon"},
+        {"if": "ta_som_alive == false", "next": "ta_som"}
+      ],
+      "next": "end"
+    },
+    "kosal": {
+      "speaker": "Mok",
+      "text": "He stood in the gap with his hands. Like he could carve the river shut.",
+      "branch": [
+        {"if": "bopha_alive == false", "next": "bopha"},
+        {"if": "mae_srey_alive == false", "next": "mae_srey"},
+        {"if": "thon_alive == false", "next": "thon"},
+        {"if": "ta_som_alive == false", "next": "ta_som"}
+      ],
+      "next": "end"
+    },
+    "bopha": {
+      "speaker": "Lady Kanha",
+      "text": "She said no to him. Or she said yes and then tried to take it back. Either way, he doesn't forgive.",
+      "branch": [
+        {"if": "mae_srey_alive == false", "next": "mae_srey"},
+        {"if": "thon_alive == false", "next": "thon"},
+        {"if": "ta_som_alive == false", "next": "ta_som"}
+      ],
+      "next": "end"
+    },
+    "mae_srey": {
+      "speaker": "",
+      "text": "No one speaks. Pheap puts a bowl of rice in front of Chenda and sits beside her.",
+      "branch": [
+        {"if": "thon_alive == false", "next": "thon"},
+        {"if": "ta_som_alive == false", "next": "ta_som"}
+      ],
+      "next": "end"
+    },
+    "thon": {
+      "speaker": "Mok",
+      "text": "He pulled Kosal out from under the stone. Then the stone had nobody else to fall on.",
+      "branch": [
+        {"if": "ta_som_alive == false", "next": "ta_som"}
+      ],
+      "next": "end"
+    },
+    "ta_som": {
+      "speaker": "Rith",
+      "text": "He closed the channel behind us. He said he knew where the pin was. He put it there forty years ago.",
+      "next": "end"
+    },
+    "end": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "Everyone has a story about how someone died. Nobody has a story about why."
+    }
+  }
+}

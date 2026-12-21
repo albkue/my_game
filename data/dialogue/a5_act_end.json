@@ -1,0 +1,62 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Endings + Epilogue + Years later.",
+  "entries": [
+    {"if": "ending == two_rivers", "node": "two_rivers"},
+    {"if": "ending == dawn", "node": "dawn"},
+    {"if": "ending == ember", "node": "ember"},
+    {"node": "ashes"}
+  ],
+  "nodes": {
+    "two_rivers": {
+      "speaker": "Chenda",
+      "text": "No. Let them see him. That's worse.",
+      "next": "two_rivers_boat"
+    },
+    "two_rivers_boat": {
+      "speaker": "Indra",
+      "text": "You crossed the water now. Both of us did.",
+      "next": "years_later"
+    },
+    "dawn": {
+      "speaker": "Chenda",
+      "text": "I wanted to burn him. Instead everyone saw him. I think that's better. I think that's harder.",
+      "next": "years_later"
+    },
+    "ember": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "We're alive. Everyone who walked out with me is alive. Nobody knows why the city fell.",
+      "next": "years_later"
+    },
+    "ashes": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "I wanted it to burn the way the river burned. It did. Now I have nothing left to burn.",
+      "next": "years_later"
+    },
+    "years_later": {
+      "speaker": "",
+      "text": "Years later, a new king drove the Cham from the city and raised walls around a new one.",
+      "branch": [
+        {"if": "ending == dawn or ending == two_rivers", "next": "last_dawn"},
+        {"if": "ending == ember", "next": "last_ember"}
+      ],
+      "next": "last_ashes"
+    },
+    "last_dawn": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "The water's high this year. Ma would say the river isn't tired anymore."
+    },
+    "last_ember": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "We left. The water stayed. One day we'll go back and ask it what happened."
+    },
+    "last_ashes": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "The river always comes back. I don't know if I will."
+    }
+  }
+}

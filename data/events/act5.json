@@ -1,0 +1,89 @@
+{
+  "_note": "Act 5 fixed story events (vault: Storyline/Act 5 - Ashes, Day by day; Act 5/Ashes Mechanics, section 3). All 10 days wired to dialogue files and camp/end_resolve scenes.",
+  "events": [
+    {
+      "id": "a5_d1_opening",
+      "day": 1,
+      "phase": "Morning",
+      "steps": [
+        {"dialogue": "a5_d1_reeds"},
+        {"if": "mae_srey_alive == true", "dialogue": "a5_d1_house_alive"},
+        {"if": "mae_srey_alive == false", "dialogue": "a5_d1_house_dead"},
+        {"dialogue": "a5_d1_reunions"}
+      ]
+    },
+    {
+      "id": "a5_d2_camp",
+      "day": 2,
+      "phase": "Morning",
+      "steps": [
+        {"dialogue": "a5_d2_camp_tutorial"},
+        {"scene": "camp"}
+      ]
+    },
+    {
+      "id": "a5_d2_deaths",
+      "day": 2,
+      "phase": "Evening",
+      "dialogue": "a5_d2_deaths"
+    },
+    {
+      "id": "a5_d3_scouting",
+      "day": 3,
+      "phase": "Morning",
+      "steps": [
+        {"dialogue": "a5_d3_looter"},
+        {"if": "rith_alive == false", "dialogue": "a5_d3_rith_body"}
+      ]
+    },
+    {
+      "id": "a5_d4_token",
+      "day": 4,
+      "phase": "Midday",
+      "dialogue": "a5_d4_old_lim"
+    },
+    {
+      "id": "a5_d5_virendra",
+      "day": 5,
+      "phase": "Midday",
+      "steps": [
+        {"if": "virendra_exposed != accused", "dialogue": "a5_d5_virendra_visit"},
+        {"if": "virendra_exposed == accused", "dialogue": "a5_d5_raid"}
+      ]
+    },
+    {
+      "id": "a5_d6_proof",
+      "day": 6,
+      "phase": "Morning",
+      "dialogue": "a5_d6_proof"
+    },
+    {
+      "id": "a5_d7_indra",
+      "day": 7,
+      "phase": "Afternoon",
+      "dialogue": "a5_d7_indra"
+    },
+    {
+      "id": "a5_d8_plan",
+      "day": 8,
+      "phase": "Afternoon",
+      "dialogue": "a5_d8_plan"
+    },
+    {
+      "id": "a5_d9_prep",
+      "day": 9,
+      "phase": "Morning",
+      "dialogue": "a5_d9_prep"
+    },
+    {
+      "id": "a5_d10_finale",
+      "day": 10,
+      "phase": "Morning",
+      "ends_act": true,
+      "steps": [
+        {"dialogue": "a5_d10_confront"},
+        {"scene": "end_resolve"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 5 (Virendra visits).",
+  "nodes": {
+    "start": {
+      "speaker": "Lord Virendra",
+      "text": "My friends. My neighbours. I grieve with you. My house is safe. Its walls stand. Come inside them. Rice, roofs, guards.",
+      "choices": [
+        {"text": "Accept. We're starving. Take the rice.", "set": ["camp_under_virendra = true"], "next": "accept"},
+        {"text": "Refuse. We'll stay here.", "next": "refuse"}
+      ]
+    },
+    "accept": {
+      "speaker": "Chenda",
+      "text": "We're starving. Take the rice."
+    },
+    "refuse": {
+      "speaker": "Lord Virendra",
+      "text": "The rice stays. A gift. Eat it and think of me."
+    }
+  }
+}

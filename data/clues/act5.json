@@ -1,0 +1,41 @@
+{
+  "_note": "Act 5 clue cards (vault: Storyline/Act 5 - Ashes and Act 5/Ashes Mechanics, D7/D8). Cross-act Act 4 card links wait until feature/act4 merges so no card IDs are duplicated.",
+  "cards": {
+    "a5_ledger_copy": {
+      "kind": "clue",
+      "title": "The Water ledger copy",
+      "text": "A physical copy of Rith's water ledger showing the stolen reservoir water and falsified records."
+    },
+    "a5_dara_copies": {
+      "kind": "clue",
+      "title": "Dara's palm-leaf copies",
+      "text": "Every false number Dara ever wrote, copied twice and hidden beneath the record office floor."
+    },
+    "a5_sealed_order": {
+      "kind": "clue",
+      "title": "Virendra's sealed order",
+      "text": "A palm leaf bearing Lord Virendra's seal: open the main water gate fully on the new moon."
+    },
+    "a5_breach_stone": {
+      "kind": "clue",
+      "title": "The prepared breach stone",
+      "text": "A thin-cut embankment stone with empty iron clamp holes packed with soil."
+    },
+    "a5_virendra_plan": {
+      "kind": "clue",
+      "title": "Virendra's plan",
+      "text": "When the Cham fleet leaves at dawn on day 10, Virendra's guard will attack the garrison and claim the throne."
+    },
+    "a5_heng_testimony": {
+      "kind": "clue",
+      "title": "Steward Heng's confession",
+      "text": "Captured inside Virendra's compound, Steward Heng confirms his master's coronation plot."
+    },
+    "a5_house_untouched": {
+      "kind": "clue",
+      "title": "Virendra's house untouched",
+      "text": "Every house on the street burned except Lord Virendra's compound, guarded by his own men while Cham patrols pass by."
+    }
+  },
+  "links": []
+}
