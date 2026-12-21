@@ -1,0 +1,14 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 3 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 3; contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. The gap is filled with the workers' help (workers_trust >= 2): the breach is held long enough for the river district to start fleeing; Kosal survives wounded. Plays when the last stone is set.",
+  "nodes": {
+    "start": {
+      "speaker": "Mok",
+      "text": "[(dragging a block with his bad leg) You're mad. I love it.]",
+      "next": "s"
+    },
+    "s": {
+      "speaker": "",
+      "text": "[They hold long enough. A spear grazes Kosal's arm. The workers fall back only when the river district's lamps begin to move.]"
+    }
+  }
+}

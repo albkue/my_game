@@ -1,0 +1,51 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 4 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 4; contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md. Bopha at the palace summoned by Virendra (bopha_informant, not bopha_said_no): the steward says she is no longer needed; she runs. The file branches on the allies (Neary, then Leakena, then Kanha); with none she reaches a dead end and dies (quiet, the camera rests on the carved dancers). The rules decide the death; this file only shows it.",
+  "nodes": {
+    "start": {
+      "speaker": "Virendra's steward",
+      "text": "[Lord Virendra thanks you for your help. He says you are no longer needed.]",
+      "next": "run"
+    },
+    "run": {
+      "speaker": "",
+      "text": "[Two men step out behind him. Bopha runs.]",
+      "branch": [
+        {
+          "if": "neary_ally == true",
+          "next": "neary"
+        },
+        {
+          "if": "leakena_ally == true",
+          "next": "leakena"
+        },
+        {
+          "if": "kanha_ally == true",
+          "next": "kanha"
+        }
+      ],
+      "next": "dead"
+    },
+    "neary": {
+      "speaker": "Neary",
+      "text": "[A door opens in the wall. 'In! Now!']"
+    },
+    "leakena": {
+      "speaker": "Leakena",
+      "text": "[A scream down the corridor draws the men away. 'Go! I'll catch up!']"
+    },
+    "kanha": {
+      "speaker": "Lady Kanha",
+      "text": "['This way, girl. I know corridors older than his house.']"
+    },
+    "dead": {
+      "speaker": "",
+      "text": "[A dead end. A carved wall of dancing apsaras. Bopha turns to face the footsteps.]",
+      "next": "last"
+    },
+    "last": {
+      "speaker": "Bopha",
+      "text": "[Last line, inner: I said yes. All my life, I said yes. I wish I'd said no just once to someone who mattered.]",
+      "inner": true
+    }
+  }
+}

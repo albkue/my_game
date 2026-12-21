@@ -16,6 +16,7 @@ var runner: Node  # the act runner of the district
 var world: Node  # the district scene
 var part_id := ""
 var timer_left := -1.0  # seconds left of the countdown, -1 when there is none
+var wait_left := -1.0  # seconds of free walking left in a part whose goal is `{"wait": seconds}` (Chenda's minute)
 var _timer_late := false
 var _timer_label: Label
 
@@ -74,12 +75,14 @@ static func current_scene() -> String:
 
 
 ## What Act4Rules says now: written to the flags (provisional until the last part) and kept for the cards.
-static func settle() -> Dictionary:
+static func settle(upto_segment := 5) -> Dictionary:
 	var n := night()
-	var result := Act4Rules.resolve(n["flags"], n["choices"])
+	var result := Act4Rules.resolve(n["flags"], n["choices"], upto_segment)
 	for key: String in result["flags"]:
 		GameState.set_flag(key, result["flags"][key])
 	n["cards"] = result["cards"]
+	for card_id: String in result["cards"]:  # the evidence on the board (data/clues/act4.json), once its segment is over
+		GameState.add_card("a4_" + card_id)
 	return result
 
 
@@ -119,6 +122,7 @@ func _play(part: Dictionary, spec: Dictionary) -> void:
 		timer_left = float(spec["timer"]["seconds"])
 		_timer_late = false
 		_make_timer_label()
+	wait_left = float(goal["wait"]) if goal.has("wait") else -1.0
 	player.frozen = false
 	while true:
 		await get_tree().process_frame
@@ -127,14 +131,19 @@ func _play(part: Dictionary, spec: Dictionary) -> void:
 		if _goal_reached(goal, player):
 			break
 		_tick(spec)
+		if wait_left > 0.0:
+			wait_left = maxf(wait_left - get_process_delta_time(), 0.0)
 	_clear_timer()
 	player.frozen = true
+	await runner.play_steps(spec.get("after", []))  # what follows the goal (the last line after Chenda's minute)
 	await _finish_part()
 
 
 func _goal_reached(goal: Dictionary, player: Node3D) -> bool:
 	if goal.has("when"):  # a condition on the flags and the choices: the part ends when it holds
 		return GameState.check(goal["when"])
+	if goal.has("wait"):
+		return wait_left <= 0.0
 	if not goal.has("reach"):
 		return true
 	var zone: Dictionary = world.zones[goal["reach"]]
@@ -179,7 +188,7 @@ func _clear_timer() -> void:
 func _finish_part() -> void:
 	var n := night()
 	n["done"].append(part_id)
-	settle()
+	settle(int(part_by_id(part_id)["segment"]))
 	n["part"] = next_part_id()
 	GameState.systems.erase("player")  # every part starts at its own zone
 	part_finished.emit(n["part"])

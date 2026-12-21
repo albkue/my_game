@@ -1,0 +1,49 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 4 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 4; contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md. Bopha at home in the river district (name_state = carried_home): Mae Srey pushes the boat out. The choice sets choice.s4_home to stay or back (back for the neighbours is a refugee group).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[The river district. Fire on the far side of the landing. Mae Srey pushes the boat into the water.]",
+      "next": "m"
+    },
+    "m": {
+      "speaker": "Mae Srey",
+      "text": "[In. Chenda, in.]",
+      "next": "c1"
+    },
+    "c1": {
+      "speaker": "Chenda",
+      "text": "[The neighbours. Yay Mom. She can't walk fast.]",
+      "next": "c"
+    },
+    "c": {
+      "speaker": "Bopha",
+      "text": "[Choice: stay together, or go back for the neighbours.]",
+      "inner": true,
+      "choices": [
+        {
+          "text": "[Stay together.]",
+          "set": [
+            "choice.s4_home = stay"
+          ],
+          "next": "stay"
+        },
+        {
+          "text": "[Go back for the neighbours.]",
+          "set": [
+            "choice.s4_home = back"
+          ],
+          "next": "back"
+        }
+      ]
+    },
+    "stay": {
+      "speaker": "Bopha",
+      "text": "[We go together. All three.]"
+    },
+    "back": {
+      "speaker": "Bopha",
+      "text": "[Ma, take Chenda. I'll bring Yay Mom and the others. ... No.]"
+    }
+  }
+}

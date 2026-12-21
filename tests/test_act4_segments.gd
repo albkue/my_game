@@ -86,7 +86,7 @@ func _test_data() -> void:
 	# Every position of every character has a place in each part of that character.
 	var missing := 0
 	for part: Dictionary in parts:
-		if part["at"].has("*"):
+		if part["at"].has("*") or part["id"] == "s4_sankara":  # the choice about Sankara exists only for the palace's own start
 			continue
 		for position: String in POSITIONS.get(part["who"], []):
 			if not part["at"].has(position):
@@ -159,9 +159,20 @@ func _open_part() -> bool:
 
 ## Waits until the part is over (its id is in the done list); false after 120 frames.
 func _wait_done() -> bool:
-	for i in 120:
+	for i in 240:
 		if Seg.night()["done"].has(_part_id):
 			return true
+		if _scene.dialogue_box.active:  # a part may talk after its goal (Chenda's last scene)
+			if _scene.dialogue_box._runner.choices.is_empty():
+				var action := InputEventAction.new()
+				action.action = "interact"
+				action.pressed = true
+				get_tree().root.push_input(action)
+			else:
+				var key := InputEventKey.new()
+				key.keycode = KEY_1
+				key.pressed = true
+				get_tree().root.push_input(key)
 		await get_tree().process_frame
 	return false
 
@@ -188,9 +199,14 @@ func _walk(flags: Array, plan: Dictionary, saves: bool) -> Array[String]:
 			GameState.apply(action)
 		var spec: Dictionary = Seg.spec_of(Seg.part_by_id(id))
 		if not Seg.night()["done"].has(id):
-			_check(_scene.player.position.distance_to(_scene.zone_of(spec["zone"])) < 3.0, "part %s: the player starts at the part's zone" % id)
+			var at_start: bool = _scene.player.position.distance_to(_scene.zone_of(spec["zone"])) < 3.0
+			if id == "s3_kosal" and spec["zone"] == "camp":  # a weak wall: the first ram sends him from the camp to the embankment
+				at_start = at_start or _scene.player.position.distance_to(_scene.zone_of("embankment_west")) < 4.0
+			_check(at_start, "part %s: the player starts at the part's zone" % id)
 		if spec["goal"].has("reach"):
 			_scene.player.position = _scene.zone_of(spec["goal"]["reach"])
+		if spec["goal"].has("wait"):  # Chenda's minute of free walking: shortened
+			_scene.segments.wait_left = 0.2
 		_check(await _wait_done(), "part %s: reaching the goal (or finishing the steps) ends the part" % id)
 		played.append(id)
 		var next_id: String = Seg.night()["part"]
@@ -228,8 +244,8 @@ func _test_walk_all() -> void:
 	# A careful night: Ta Som's channels, the crew, a repaired and guarded wall, the name delivered.
 	var careful := ["ledger_state = passed", "name_state = delivered", "wall_state = guarded_repaired", "knows_old_channels = true", "trust_crew = 3", "bopha_voice = 3"]
 	var played := await _walk(careful, {"s2_rith": ["choice.s2_route = channels"]}, true)
-	_check(played == ["s1_rith", "s1_bopha", "s1_kosal", "s2_rith", "s3_kosal", "s4_bopha", "s5_rith", "s5_bopha", "s5_kosal", "s5_chenda"],
-		"careful night: ten parts in order, no Khim visit (%s)" % ", ".join(played))
+	_check(played == ["s1_rith", "s1_bopha", "s1_kosal", "s2_rith", "s3_kosal", "s3_cross", "s4_bopha", "s4_sankara", "s4_moat", "s4_mae_srey", "s5_rith", "s5_bopha", "s5_kosal", "s5_virendra", "s5_chenda"],
+		"careful night: fifteen parts in order (the crossing, the choice about Sankara, the moat, the family, Virendra at dawn), no Khim visit (%s)" % ", ".join(played))
 	_check(GameState.get_flag("water_gate") == "closed" and GameState.get_flag("embankment") == "held" and GameState.get_flag("truth_count") == 3,
 		"careful night: the rules' flags are in the game (gate closed, embankment held, truth 3)")
 	for i in 30:
@@ -237,7 +253,7 @@ func _test_walk_all() -> void:
 	_check(GameState.is_act_over(), "the last part ends the act (the clock moves to the end of the one day)")
 	_check(GameState.systems["act4"]["part"] == "" and _scene.player.frozen, "no part is left and the player is held at the end screen")
 	# Khim's visit: a kept ledger taken to the river gate adds a part between the dusk scenes.
-	played = await _walk(["ledger_state = kept", "ledger_hidden_with = ta_som", "name_state = delivered"], {"s1_rith": ["choice.dusk_khim = true"]}, false)
+	played = await _walk(["ledger_state = kept", "ledger_hidden_with = ta_som", "name_state = delivered"], {"s1_rith": ["choice.dusk_khim = true"], "s3_kosal": ["choice.s3_kosal = lead_away"]}, false)
 	_check(played.size() >= 3 and played[1] == "s1_rith_khim", "the Khim visit is a part of its own, on the river district map (%s)" % ", ".join(played.slice(0, 3)))
 	_check(GameState.get_flag("water_gate") == "closed" and GameState.get_flag("ledger_hidden_with") == "khim", "the guarded gate and Khim's ledger come from the rules, not from a scene")
 
@@ -246,8 +262,8 @@ func _test_walk_deaths() -> void:
 	# Bopha an informant with no ally: dead after the first settle, so she has no later parts. A weak wall held
 	# alone: Kosal dead after the third part, so no dawn part for him. Rith closing the gate alone: dead.
 	var flags := ["bopha_informant = true", "wall_state = weak", "workers_trust = 0"]
-	var played := await _walk(flags, {"s3_kosal": ["choice.s3_kosal = hold"], "s2_rith": ["choice.s2_route = alone_try"]}, false)
-	_check(not played.has("s4_bopha") and not played.has("s5_bopha"), "a dead Bopha has no segment 4 or dawn part (%s)" % ", ".join(played))
+	var played := await _walk(flags, {"s3_kosal": ["choice.s3_kosal = hold", "choice.s3_hold = done"], "s2_rith": ["choice.s2_route = alone_try"]}, false)
+	_check(played.has("s4_bopha") and not played.has("s4_sankara") and not played.has("s5_bopha"), "Bopha dies in her own segment-4 scene and has no later part (%s)" % ", ".join(played))
 	_check(not played.has("s5_kosal") and not played.has("s5_rith"), "a dead Kosal and a dead Rith have no dawn part")
 	_check(played[played.size() - 1] == "s5_chenda" and not GameState.get_flag("kosal_alive") and not GameState.get_flag("rith_alive") and not GameState.get_flag("bopha_alive"),
 		"the night ends on Chenda with the three deaths in the flags")
@@ -259,7 +275,7 @@ func _test_walk_far() -> void:
 	var flags := ["virendra_suspicion = 5", "name_state = carried_home", "wall_state = weak", "kosal_famous = true"]
 	var played := await _walk(flags, {}, false)
 	_check(Seg.night()["start"]["positions"] == {"rith": "reservoir_far", "bopha": "home", "kosal": "feast"}, "the stored start has the three positions")
-	_check(played.size() == 10 and played[3] == "s2_rith", "all ten parts play for the transferred run (%d)" % played.size())
+	_check(played.size() == 16 and played[3] == "s2_rith" and played.has("s3_cross") and played.has("s4_cross"), "all sixteen parts play for the transferred run, with both crossings (%d)" % played.size())
 	_check(GameState.get_flag("water_gate") == "open" and GameState.get_flag("refugees") >= 0 and GameState.get_flag("mae_srey_alive"), "transferred run: the gate stays open and Mae Srey lives (name carried home)")
 
 

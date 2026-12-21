@@ -241,6 +241,7 @@ func apply(action: String) -> void:
 	if parts[0].begins_with("choice."):  # "choice.s2_route = crew_stay": a decision of the night, not a flag
 		assert(parts[1] == "=", "Bad choice action: %s" % action)
 		systems.get_or_add("act4", {}).get_or_add("choices", {})[parts[0].substr(7)] = value
+		flag_changed.emit(parts[0], value)  # people shown "if choice..." follow it
 		return
 	match parts[1]:
 		"=": set_flag(parts[0], value)

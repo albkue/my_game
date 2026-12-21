@@ -1,0 +1,22 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 4 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 4; contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md. Bopha at the far shrine (watched >= 3): the footsteps return; men with no torches. The node sets choice.s4_shrine = on: the stealth sequence is on (the player must reach the exit; seen at watched 3 or 4 sends her back to the start, seen at 5 is the end). At watched 5 a voice speaks.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[The footsteps return. Men with no torches.]",
+      "set": [
+        "choice.s4_shrine = on"
+      ],
+      "branch": [
+        {
+          "if": "watched >= 5",
+          "next": "voice"
+        }
+      ]
+    },
+    "voice": {
+      "speaker": "Man",
+      "text": "[The dancer. Lord Virendra wants it quiet.]"
+    }
+  }
+}

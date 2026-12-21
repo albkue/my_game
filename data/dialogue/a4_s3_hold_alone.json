@@ -1,0 +1,15 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 3 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 3; contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. Holding without enough allies: Kosal dies. Quiet, the camera turns away; the last line is an inner thought. Plays when the one stone is set.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[Kosal alone in the gap, pushing stone with his hands as the bank gives way. Mok shouts his name from far away. The stones fall.]",
+      "next": "last"
+    },
+    "last": {
+      "speaker": "Kosal",
+      "text": "[Last line, inner: I should have carved them. The ones who carry. All of them.]",
+      "inner": true
+    }
+  }
+}

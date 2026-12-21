@@ -1,0 +1,15 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 3 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 3; contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. Indra on the lead boat (told_indra_gate = full): the boats go straight to the weakest point. The card 'A boy guided the boats' is awarded by the rules after the part.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[On the lead boat a young man without a helmet stands at the bow, pointing toward the embankment. His arm is bound with an old cloth.]",
+      "next": "k"
+    },
+    "k": {
+      "speaker": "Kosal",
+      "text": "[That boy. He's pointing at our wall. He knows where it's weak.]",
+      "inner": true
+    }
+  }
+}

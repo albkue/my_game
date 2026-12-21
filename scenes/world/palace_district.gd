@@ -183,7 +183,10 @@ func _is_running() -> bool:
 
 func _on_watchman_made(watchman: Node3D, spec: Dictionary) -> void:
 	watchman.set_meta("kind", spec.get("kind", "night"))
-	if spec.get("kind", "night") == "day":
+	if spec.get("kind", "night") == "shrine":  # Act 4: the men who follow her to the far shrine
+		watchman.watch_when = _sees_at_shrine
+		watchman.spotted.connect(_on_shrine_seen)
+	elif spec.get("kind", "night") == "day":
 		watchman.view_distance = DAY_VIEW_DISTANCE
 		watchman.view_half_angle = DAY_VIEW_HALF_ANGLE
 		watchman.watch_when = _is_running
@@ -393,3 +396,32 @@ func _update_world_story_details() -> void:
 
 func _water_materials() -> Array[ShaderMaterial]:
 	return [pond_water]
+
+
+# ---------------------------------------------------------------- Act 4, segment 4: the far shrine
+
+## The men at the shrine look for her only while the sequence runs (`choice.s4_shrine_ok == pending`), and not at
+## all when Leakena draws them away.
+func _sees_at_shrine() -> bool:
+	if player == null or _busy or player.frozen or GameState.get_flag("leakena_ally"):
+		return false
+	var choices: Dictionary = GameState.systems.get("act4", {}).get("choices", {})
+	return choices.get("s4_shrine", "") == "on" and not choices.has("s4_shrine_ok")
+
+
+## Seen: at `watched` 5 the men are Virendra's and it is the end (the rules say she dies); at 3 or 4 she is
+## sent back to the start of the shrine and tries again (decision D8).
+func _on_shrine_seen() -> void:
+	if player.frozen or _busy:
+		return
+	_busy = true
+	player.frozen = true
+	Sfx.play("caught")
+	if int(GameState.get_flag("watched")) >= 5:
+		GameState.apply("choice.s4_shrine_ok = false")
+		await dialogue_box.play("a4_s4_shrine_dead")
+	else:
+		await dialogue_box.play("a4_s4_shrine_caught")
+		await _teleport_to(zones["far_shrine"]["pos"])
+	_busy = false
+	player.frozen = false

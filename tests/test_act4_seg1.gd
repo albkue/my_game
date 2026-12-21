@@ -261,8 +261,9 @@ func _test_segment_walk() -> void:
 		await _finish()
 	_check(played == ["s1_rith", "s1_rith_khim", "s1_bopha", "s1_kosal"], "segment 1 plays four parts in order (%s)" % ", ".join(played))
 	_check(Seg.night()["part"] == "s2_rith", "and hands over to segment 2, Rith at the gate")
-	_check(GameState.get_flag("water_gate") == "closed" and GameState.get_flag("ledger_hidden_with") == "khim" and GameState.get_flag("palace_warned") == true,
-		"after the dusk the rules' flags show Khim's guard on the gate, the ledger with Khim and the palace warned")
+	_check(GameState.get_flag("ledger_hidden_with") == "khim" and GameState.get_flag("palace_warned") == true and GameState.get_flag("water_gate") == "open",
+		"after the dusk the ledger is with Khim and the palace is warned; the gate flag is not settled before segment 2")
+	_check(Seg.settle(2)["flags"]["water_gate"] == "closed", "and the rules close the gate in segment 2 (Khim's guard)")
 
 
 func _open_current() -> void:

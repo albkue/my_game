@@ -18,7 +18,7 @@ FLAGS = json.loads((DATA / "flags.json").read_text(encoding="utf-8"))["flags"]
 WALKABLE = set(".=fPrcs,;hqgve")  # ground, planks, field, start, reeds (wading), a crawl gap, steps; palace: temple ground, servants' ground, halls, garden, pond pavilion
 MAX_CHOICES = 3
 SCENES = ("dance", "to_garden", "belief", "audience", "end_search", "to_far_shrine", "repair")  # and "go:<zone>"  # scenes a district's run_scene knows
-ACTIONS = ("gates", "measure", "water_log", "board", "boat", "tap", "look", "carve", "wheel", "channel")
+ACTIONS = ("gates", "measure", "water_log", "board", "boat", "tap", "look", "carve", "wheel", "channel", "stone_take", "stone_place")
 PHASES = ("Morning", "Midday", "Afternoon", "Evening", "Night")  # must match GameState.PHASE_NAMES
 ITEMS = json.loads((DATA / "items.json").read_text(encoding="utf-8"))["items"]
 TUTORIAL = json.loads((DATA / "tutorial" / "act0.json").read_text(encoding="utf-8"))["beats"]
@@ -30,7 +30,7 @@ WATER_POINTS = ("town", "field", "moat")  # must match Water.POINTS
 SYSTEMS = ("water",)  # systems an act can list in acts.json
 # Act 4: the decisions of the night (choice.<key> = value, not flags) and the start positions; must match
 # Act4Rules.CHOICES and Act4Rules.start() in scenes/systems/act4_rules.gd.
-CHOICE_KEYS = ("s2_pick", "dusk_khim", "dusk_warn", "s2_order", "s2_route", "s2_timer_ok", "s3_kosal", "s3_destination", "s3_cross",
+CHOICE_KEYS = ("s4_shrine", "s3_hold", "s2_pick", "dusk_khim", "dusk_warn", "s2_order", "s2_route", "s2_timer_ok", "s3_kosal", "s3_destination", "s3_cross",
                "s4_sankara", "s4_quarters", "s4_home", "s4_cross", "s4_shrine_ok")
 POSITIONS = {
     "rith": ("reservoir_far", "gate_house", "canal"),
@@ -417,7 +417,9 @@ def check_segments(problems: list[str]) -> None:
                     problems.append(f"{here}: title is [name, place]")
                 for action in spec.get("timer", {}).get("on_fail", []):
                     check_expr(action, True, f"{here} timer", problems)
-                for i, step in enumerate(spec.get("steps", []), 1):
+                if spec.get("goal", {}).get("wait") is not None and not isinstance(spec["goal"]["wait"], (int, float)):
+                    problems.append(f"{here}: goal wait must be a number of seconds")
+                for i, step in enumerate([*spec.get("steps", []), *spec.get("after", [])], 1):
                     if "dialogue" in step and not (DATA / "dialogue" / f"{step['dialogue']}.json").exists():
                         problems.append(f"{here} step {i}: dialogue '{step['dialogue']}' does not exist")
                     if not ({"dialogue", "scene", "set"} & set(step)):

@@ -1,0 +1,19 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 3 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 3; contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. wall_state = guarded: Khim's guards hold the landing gate; the boats turn toward the softer banks.",
+  "nodes": {
+    "start": {
+      "speaker": "Captain Khim",
+      "text": "[Shields at the gate! Let them break their boats on us!]",
+      "next": "s"
+    },
+    "s": {
+      "speaker": "",
+      "text": "[The guards hold. The boats turn toward the softer banks downstream. Kosal carries wounded guards to the back.]",
+      "next": "k"
+    },
+    "k": {
+      "speaker": "Captain Khim",
+      "text": "[Carver! You were right. Remind me to apologise, if we're alive in the morning.]"
+    }
+  }
+}
