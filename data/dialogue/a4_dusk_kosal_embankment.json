@@ -1,0 +1,29 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 4 Dialogue.md, segment 1. wall_state repaired, guarded or guarded_repaired.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Workers sit on the stones sharing rice. Mok's leg is bound.",
+      "next": "m1"
+    },
+    "m1": {
+      "speaker": "Mok",
+      "text": "If the king could see us now. Eating on a riverbank at night. He'd put us on a wall.",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "He'd put you on a wall as a warning.",
+      "next": "m2"
+    },
+    "m2": {
+      "speaker": "Mok",
+      "text": "Warning against what?",
+      "next": "k2"
+    },
+    "k2": {
+      "speaker": "Kosal",
+      "text": "Eating."
+    }
+  }
+}

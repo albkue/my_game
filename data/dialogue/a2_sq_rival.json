@@ -1,0 +1,48 @@
+{
+  "_note": "Side quest 'The Rival': the confrontation as the script gives it. The opening line '...' is a placeholder (no lead-in in the script) and the read text is reused from day 1. The only choice is gated by 'needs: read'; without a read the talk ends. Accepted 2026-12-20 (vault: Act 2/Drafted Lines).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Leakena sits alone with a costume across her knees. She does not look up.",
+      "read": {
+        "inner": "She isn't jealous. She's afraid. She's collecting things to tell someone."
+      },
+      "choices": [
+        {
+          "text": "You're not doing this because you hate me. You're doing it because you're afraid.",
+          "tag": "Honest",
+          "needs": "read",
+          "set": [
+            "bopha_voice += 1"
+          ],
+          "next": "a"
+        },
+        {
+          "text": "Leave her be."
+        }
+      ]
+    },
+    "a": {
+      "speaker": "Leakena",
+      "text": "My father borrowed from Lord Virendra's household three years ago. Every season, the debt grows. Every season, they ask me for something small. A name. A visitor. A bundle.",
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Bopha",
+      "text": "Then stop.",
+      "next": "c"
+    },
+    "c": {
+      "speaker": "Leakena",
+      "text": "And my father?",
+      "next": "d"
+    },
+    "d": {
+      "speaker": "Bopha",
+      "text": "I don't know. But you can stop telling them about me.",
+      "set": [
+        "leakena_ally = true"
+      ]
+    }
+  }
+}

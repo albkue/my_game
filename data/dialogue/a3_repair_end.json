@@ -1,0 +1,28 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. After the repair sequence, by wall_option: strengthen sets wall_state = repaired, both sets wall_state = guarded_repaired. The script gives the flags but no line; the stage line is built from its repair-sequence direction ('replacing the worst stones, refitting joints, setting new iron clamps').",
+  "entries": [
+    {
+      "if": "wall_option == both",
+      "node": "both"
+    },
+    {
+      "node": "strengthen"
+    }
+  ],
+  "nodes": {
+    "strengthen": {
+      "speaker": "",
+      "text": "The worst stones are replaced, the joints refitted, the new iron clamps set.",
+      "set": [
+        "wall_state = repaired"
+      ]
+    },
+    "both": {
+      "speaker": "",
+      "text": "The worst stones are replaced, the joints refitted, the new iron clamps set.",
+      "set": [
+        "wall_state = guarded_repaired"
+      ]
+    }
+  }
+}

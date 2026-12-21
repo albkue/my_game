@@ -1,0 +1,15 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 3 optional (if Rith died at the gate).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "The gate house. Rith's body lies by the wheel, a torn strip of cloth in Virendra's colours in his hand.",
+      "next": "inner"
+    },
+    "inner": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "You always said you were probably wrong. You weren't. You were never wrong. You were just too polite."
+    }
+  }
+}

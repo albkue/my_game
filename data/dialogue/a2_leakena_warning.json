@@ -1,0 +1,19 @@
+{
+  "_note": "Act 2 day 7 late night, only if leakena_ally (event condition). The script has a stage pause before 'They know about the garden'.",
+  "nodes": {
+    "start": {
+      "speaker": "Leakena",
+      "text": "I told them about your bundle. On the first day. I'm sorry. My father owes Lord Virendra's household more than we'll ever earn.",
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Bopha",
+      "text": "And now?",
+      "next": "c"
+    },
+    "c": {
+      "speaker": "Leakena",
+      "text": "Now they asked me where you were on the night of the banquet. I said asleep. They know about the garden, Bopha. Or they guess."
+    }
+  }
+}

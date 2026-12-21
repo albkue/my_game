@@ -226,6 +226,69 @@
       "kind": "person",
       "dialogue": "clerk_watching",
       "show_if": "virendra_suspicion >= 3"
+    },
+    {
+      "name": "Gate wheel",
+      "tile": [
+        6,
+        7
+      ],
+      "kind": "object",
+      "action": "wheel",
+      "acts": [
+        4
+      ],
+      "show_if": "phase == Night"
+    },
+    {
+      "name": "Old channel",
+      "tile": [
+        10,
+        8
+      ],
+      "kind": "object",
+      "action": "channel",
+      "acts": [
+        4
+      ],
+      "show_if": "knows_old_channels == true and phase == Night"
     }
-  ]
+  ],
+  "zones": {
+    "gate_house": {
+      "pos": [
+        4.5,
+        7.5
+      ],
+      "radius": 2.5
+    },
+    "rith_house": {
+      "pos": [
+        4.5,
+        14.5
+      ],
+      "radius": 2.5
+    },
+    "market": {
+      "pos": [
+        14.5,
+        13.5
+      ],
+      "radius": 2.5
+    },
+    "channel_mouth": {
+      "pos": [
+        9.5,
+        8.5
+      ],
+      "radius": 2.0
+    },
+    "virendra_gate": {
+      "pos": [
+        43.5,
+        9.5
+      ],
+      "radius": 3.0
+    }
+  }
 }

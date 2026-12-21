@@ -148,12 +148,12 @@ func _test_world() -> void:
 	GameState.add_card("c1_dry_field")
 	# Evening nudge in the real scene: C1 and C2 fit, it is evening, the board was not opened today.
 	GameState.phase = 3
-	district._run_story()  # a coroutine; the thought is a dialogue, so press through it
+	district.runner.run_story()  # a coroutine; the thought is a dialogue, so press through it
 	await _frames(2)
 	_check(box.active and box._text.text.contains("fit together"), "the evening nudge appears as a thought")
 	await _press_through(box)
 	_check(not player.frozen and GameState.systems["board"]["nudged_day"] == GameState.day, "the nudge frees Rith and is recorded for today")
-	district._run_story()
+	district.runner.run_story()
 	await _frames(2)
 	_check(not box.active, "the nudge does not come twice on the same day")
 	await _use(district, player, "Board")

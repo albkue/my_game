@@ -1,0 +1,745 @@
+{
+ "_note": "Act 0 beats (vault 09-Game/Act 0/Act 0 Beats.md). Each entry is one step; 'group' is the beat number in the note. success: the world event that ends it (moved_distance, reached_zone, interacted, dialogue_finished, choice_made, carried, target_seen, board_linked, slept, wait, condition). optional: events that run effects once. nudges l1-l4 and 'after' (seconds): the ladder when the player is stuck ('stuck': elapsed, idle or off_path). Effects: caption, think, set, card, toast, pulse, glyph, phase, teleport, fade, dialogue, end_act, skip, sound; 'if' makes an effect conditional.",
+ "beats": [
+  {
+   "id": "b1_waking",
+   "group": "b1",
+   "restart": "home",
+   "frozen": true,
+   "enter": [
+    {
+     "phase": 0
+    },
+    {
+     "sound": "water"
+    }
+   ],
+   "success": {
+    "type": "wait",
+    "seconds": 20
+   }
+  },
+  {
+   "id": "b2a_move",
+   "group": "b2",
+   "restart": "home",
+   "stuck": "idle",
+   "success": {
+    "type": "moved_distance",
+    "meters": 2
+   },
+   "exit": [
+    {
+     "caption": {
+      "speaker": "Mae Srey",
+      "text": "There she is."
+     }
+    },
+    {
+     "pulse": "door"
+    }
+   ],
+   "nudges": {
+    "l1": {
+     "think": "Ma is waiting."
+    },
+    "l2": [
+     {
+      "pulse": "door"
+     },
+     {
+      "caption": {
+       "speaker": "Mae Srey",
+       "text": "Chenda! The fish!"
+      }
+     }
+    ],
+    "l3": {
+     "glyph": "move"
+    },
+    "l4": [
+     {
+      "caption": {
+       "speaker": "Mae Srey",
+       "text": "Come, come. I will wait at the door."
+      }
+     },
+     {
+      "skip": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2b_door",
+   "group": "b2",
+   "restart": "home",
+   "stuck": "idle",
+   "success": {
+    "type": "reached_zone",
+    "id": "door"
+   },
+   "nudges": {
+    "l1": {
+     "think": "Ma is waiting."
+    },
+    "l2": {
+     "pulse": "door"
+    }
+   }
+  },
+  {
+   "id": "b3a_basket",
+   "group": "b3",
+   "restart": "home",
+   "allow_glyph": [
+    "interact"
+   ],
+   "enter": [
+    {
+     "caption": {
+      "speaker": "Mae Srey",
+      "text": "Both hands."
+     }
+    }
+   ],
+   "success": {
+    "type": "condition",
+    "if": "has.basket == true"
+   },
+   "nudges": {
+    "l1": {
+     "caption": {
+      "speaker": "Mae Srey",
+      "text": "Both hands, Chenda."
+     }
+    },
+    "l2": {
+     "pulse": "Basket"
+    },
+    "l3": {
+     "glyph": "interact"
+    },
+    "l4": [
+     {
+      "caption": {
+       "speaker": "Mae Srey",
+       "text": "Give it here. Follow me."
+      }
+     },
+     {
+      "set": [
+       "has.basket = true"
+      ]
+     },
+     {
+      "skip": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3b_carry",
+   "group": "b3",
+   "restart": "door",
+   "success": {
+    "type": "reached_zone",
+    "id": "landing_arrive"
+   },
+   "nudges": {
+    "l1": {
+     "caption": {
+      "speaker": "Mae Srey",
+      "text": "To the landing, Chenda."
+     }
+    },
+    "l2": {
+     "pulse": "landing_arrive"
+    }
+   }
+  },
+  {
+   "id": "b4a_putdown",
+   "group": "b4",
+   "restart": "landing",
+   "success": {
+    "type": "condition",
+    "if": "has.basket == false"
+   },
+   "optional": [
+    {
+     "id": "steps_seen",
+     "on": {
+      "type": "target_seen",
+      "id": "steps"
+     },
+     "do": [
+      {
+       "caption": {
+        "speaker": "Mae Srey",
+        "text": "When I was your age, the water reached the third step at this time of year. Now it barely touches the fifth."
+       }
+      },
+      {
+       "card": "a0_third_step"
+      }
+     ]
+    },
+    {
+     "id": "heron_seen",
+     "on": {
+      "type": "target_seen",
+      "id": "heron",
+      "angle": 40,
+      "range": 14
+     },
+     "do": [
+      {
+       "pulse": "heron"
+      }
+     ]
+    }
+   ],
+   "exit": [
+    {
+     "if": "card.a0_third_step == false",
+     "caption": {
+      "speaker": "Mae Srey",
+      "text": "When I was your age, the water reached the third step at this time of year. Now it barely touches the fifth."
+     },
+     "card": "a0_third_step"
+    }
+   ],
+   "nudges": {
+    "l1": {
+     "caption": {
+      "speaker": "Mae Srey",
+      "text": "Put it in the shade."
+     }
+    },
+    "l2": {
+     "pulse": "Stall mat"
+    },
+    "l3": {
+     "glyph": "interact"
+    },
+    "l4": [
+     {
+      "set": [
+       "has.basket = false"
+      ]
+     },
+     {
+      "skip": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5a_yay_mom",
+   "group": "b5",
+   "restart": "landing",
+   "enter": [
+    {
+     "phase": 1
+    }
+   ],
+   "success": {
+    "type": "dialogue_finished",
+    "id": "a0_yay_mom"
+   },
+   "nudges": {
+    "l1": {
+     "caption": {
+      "speaker": "Yay Mom",
+      "text": "Is that the little one?"
+     }
+    },
+    "l2": {
+     "pulse": "Yay Mom"
+    },
+    "l3": {
+     "glyph": "interact"
+    },
+    "l4": [
+     {
+      "dialogue": "a0_yay_mom"
+     },
+     {
+      "skip": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5b_haggler",
+   "group": "b5",
+   "restart": "landing",
+   "success": {
+    "type": "dialogue_finished",
+    "id": "a0_haggler"
+   },
+   "nudges": {
+    "l1": {
+     "caption": {
+      "speaker": "Haggler",
+      "text": "These fish are thin."
+     }
+    },
+    "l2": {
+     "pulse": "Haggler"
+    },
+    "l3": {
+     "glyph": "interact"
+    },
+    "l4": [
+     {
+      "dialogue": "a0_haggler"
+     },
+     {
+      "skip": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5c_rith",
+   "group": "b5",
+   "restart": "landing",
+   "success": {
+    "type": "dialogue_finished",
+    "id": "a0_rith"
+   },
+   "nudges": {
+    "l1": {
+     "caption": {
+      "speaker": "Rith",
+      "text": "Chenda?"
+     }
+    },
+    "l2": {
+     "pulse": "Rith"
+    },
+    "l3": {
+     "glyph": "interact"
+    },
+    "l4": [
+     {
+      "dialogue": "a0_rith"
+     },
+     {
+      "skip": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5d_servant",
+   "group": "b5",
+   "restart": "landing",
+   "success": {
+    "type": "dialogue_finished",
+    "id": "a0_servant"
+   },
+   "nudges": {
+    "l1": {
+     "caption": {
+      "speaker": "Servant",
+      "text": "The best of what you have."
+     }
+    },
+    "l2": {
+     "pulse": "Estate servant"
+    },
+    "l3": {
+     "glyph": "interact"
+    },
+    "l4": [
+     {
+      "dialogue": "a0_servant"
+     },
+     {
+      "skip": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6a_bopha",
+   "group": "b6",
+   "restart": "home",
+   "enter": [
+    {
+     "phase": 2
+    },
+    {
+     "set": [
+      "has.cloth = false"
+     ]
+    },
+    {
+     "teleport": "home",
+     "fade": true
+    }
+   ],
+   "success": {
+    "type": "dialogue_finished",
+    "id": "a0_bopha_meal"
+   },
+   "after": [
+    20,
+    40,
+    60,
+    120
+   ],
+   "nudges": {
+    "l1": {
+     "caption": {
+      "speaker": "Mae Srey",
+      "text": "Sit."
+     }
+    },
+    "l2": {
+     "pulse": "Bopha"
+    },
+    "l3": {
+     "glyph": "interact"
+    },
+    "l4": [
+     {
+      "dialogue": "a0_bopha_meal"
+     },
+     {
+      "skip": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7a_bundle",
+   "group": "b7",
+   "restart": "home",
+   "success": {
+    "type": "condition",
+    "if": "has.bundle == true"
+   },
+   "nudges": {
+    "l1": {
+     "caption": {
+      "speaker": "Mae Srey",
+      "text": "Take this to Captain Khim."
+     }
+    },
+    "l2": {
+     "pulse": "Mae Srey"
+    },
+    "l4": [
+     {
+      "set": [
+       "has.bundle = true"
+      ]
+     },
+     {
+      "skip": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7b_errand",
+   "group": "b7",
+   "restart": "door",
+   "stuck": "off_path",
+   "path": [
+    "r_walk1",
+    "r_walk2",
+    "r_col",
+    "r_land",
+    "r_east",
+    "r_detour",
+    "r_gate"
+   ],
+   "after": [
+    20,
+    45,
+    90,
+    150
+   ],
+   "goal": {
+    "text": "Take the dried fish to Captain Khim"
+   },
+   "success": {
+    "type": "reached_zone",
+    "id": "khim_post"
+   },
+   "optional": [
+    {
+     "id": "carvers",
+     "on": {
+      "type": "reached_zone",
+      "id": "embankment"
+     },
+     "do": [
+      {
+       "think": "Temple carvers, here?"
+      }
+     ]
+    }
+   ],
+   "nudges": {
+    "l1": {
+     "think": "Straight there and straight back."
+    },
+    "l2": [
+     {
+      "pulse": "gate_lamp"
+     }
+    ],
+    "l4": [
+     {
+      "caption": {
+       "speaker": "",
+       "text": "A child runs ahead on the path and waits."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7c_khim",
+   "group": "b7",
+   "restart": "khim_post",
+   "success": {
+    "type": "dialogue_finished",
+    "id": "a0_khim"
+   },
+   "nudges": {
+    "l1": {
+     "caption": {
+      "speaker": "Khim",
+      "text": "Over here, Mae Srey's girl."
+     }
+    },
+    "l2": {
+     "pulse": "Captain Khim"
+    }
+   }
+  },
+  {
+   "id": "b8a_reeds",
+   "group": "b8",
+   "restart": "khim_post",
+   "enter": [
+    {
+     "phase": 3
+    }
+   ],
+   "success": {
+    "type": "reached_zone",
+    "id": "reeds_edge"
+   },
+   "exit": [
+    {
+     "think": "A water buffalo? No. Too small."
+    }
+   ]
+  },
+  {
+   "id": "b8b_indra",
+   "group": "b8",
+   "restart": "reeds_edge",
+   "after": [
+    30,
+    60,
+    120,
+    9999
+   ],
+   "success": {
+    "type": "dialogue_finished",
+    "id": "a0_indra_reeds"
+   },
+   "exit": [
+    {
+     "phase": 4,
+     "teleport": "home",
+     "fade": true
+    }
+   ],
+   "next": [
+    {
+     "if": "prologue_helped_indra == true",
+     "to": "b9a_collect"
+    },
+    {
+     "to": "b10a_sleep"
+    }
+   ],
+   "nudges": {
+    "l1": {
+     "think": "Something is in there."
+    },
+    "l2": {
+     "pulse": "Indra"
+    }
+   }
+  },
+  {
+   "id": "b9a_collect",
+   "group": "b9",
+   "restart": "home",
+   "allow_glyph": [
+    "interact"
+   ],
+   "after": [
+    30,
+    60,
+    90,
+    9999
+   ],
+   "success": {
+    "type": "condition",
+    "if": "has.rice == true and has.water == true and has.cloth == true"
+   },
+   "optional": [
+    {
+     "id": "cloth_thought",
+     "on": {
+      "type": "interacted",
+      "id": "Folded cloth"
+     },
+     "do": [
+      {
+       "think": "If Ma finds out I took the good cloth..."
+      }
+     ]
+    }
+   ],
+   "nudges": {
+    "l1": {
+     "think": "He needs more than words."
+    },
+    "l2": [
+     {
+      "pulse": "Rice pot"
+     },
+     {
+      "pulse": "Water jar"
+     },
+     {
+      "pulse": "Folded cloth"
+     }
+    ],
+    "l3": {
+     "glyph": "interact"
+    }
+   }
+  },
+  {
+   "id": "b9b_cross",
+   "group": "b9",
+   "restart": "home",
+   "success": {
+    "type": "reached_zone",
+    "id": "shed"
+   },
+   "nudges": {
+    "l1": {
+     "think": "The lantern. Keep out of the light."
+    },
+    "l2": {
+     "pulse": "shed"
+    }
+   }
+  },
+  {
+   "id": "b9c_shed",
+   "group": "b9",
+   "restart": "shed",
+   "success": {
+    "type": "dialogue_finished",
+    "id": "a0_net_shed"
+   },
+   "exit": [
+    {
+     "teleport": "home",
+     "fade": true
+    }
+   ]
+  },
+  {
+   "id": "b10a_sleep",
+   "group": "b10",
+   "restart": "home",
+   "success": {
+    "type": "slept"
+   },
+   "nudges": {
+    "l1": {
+     "caption": {
+      "speaker": "Mae Srey",
+      "text": "Sleep, Chenda."
+     }
+    },
+    "l2": {
+     "pulse": "Sleeping mat"
+    }
+   }
+  },
+  {
+   "id": "b10b_morning",
+   "group": "b10",
+   "restart": "home",
+   "enter": [
+    {
+     "dialogue": "a0_morning"
+    }
+   ],
+   "success": {
+    "type": "dialogue_finished",
+    "id": "a0_morning"
+   }
+  },
+  {
+   "id": "b10c_leave",
+   "group": "b10",
+   "restart": "home",
+   "allow_glyph": [
+    "journal"
+   ],
+   "enter": [
+    {
+     "glyph": "journal"
+    },
+    {
+     "pulse": "Board"
+    }
+   ],
+   "after": [
+    60,
+    90,
+    120,
+    9999
+   ],
+   "success": {
+    "type": "reached_zone",
+    "id": "door"
+   },
+   "exit": [
+    {
+     "end_act": true
+    }
+   ],
+   "nudges": {
+    "l1": {
+     "caption": {
+      "speaker": "Mae Srey",
+      "text": "Chenda! The fish will not sell themselves!"
+     }
+    },
+    "l2": {
+     "pulse": "door"
+    }
+   }
+  }
+ ]
+}

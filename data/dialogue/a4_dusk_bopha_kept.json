@@ -1,0 +1,48 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 4 Dialogue.md, segment 1. name_state = kept: the last chance to pass the warning on through an ally. The choice sets choice.dusk_warn; Act4Rules turns it into palace_warned only when the ally exists.",
+  "nodes": {
+    "start": {
+      "speaker": "Bopha",
+      "text": "Tonight. It's tonight. I can't stay silent and I can't speak. But I can tell someone who can.",
+      "inner": true,
+      "choices": [
+        {
+          "text": "Tell Lady Kanha.",
+          "if": "kanha_ally == true",
+          "set": [
+            "choice.dusk_warn = kanha"
+          ],
+          "next": "kanha"
+        },
+        {
+          "text": "Tell Neary.",
+          "if": "neary_ally == true",
+          "set": [
+            "choice.dusk_warn = neary"
+          ],
+          "next": "neary"
+        },
+        {
+          "text": "Tell no one.",
+          "set": [
+            "choice.dusk_warn = none"
+          ],
+          "next": "none"
+        }
+      ]
+    },
+    "kanha": {
+      "speaker": "Lady Kanha",
+      "text": "Tonight? Then I'll make sure the palace kitchens hear it. Kitchens hear everything first."
+    },
+    "neary": {
+      "speaker": "Neary",
+      "text": "The guards eat in my kitchen. They'll hear it with their rice."
+    },
+    "none": {
+      "speaker": "Bopha",
+      "text": "Not yet.",
+      "inner": true
+    }
+  }
+}

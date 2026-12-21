@@ -1,0 +1,27 @@
+{
+  "_note": "Act 2 day 5 night, failed stealth. The script adds 'Virendra now knows her face' but names no flag (the mechanics note mentions virendra_knows_face, not registered).",
+  "nodes": {
+    "start": {
+      "speaker": "Lord Virendra",
+      "text": "Is someone there?",
+      "next": "b"
+    },
+    "b": {
+      "speaker": "",
+      "text": "Bopha freezes in the shadows. A frog jumps into the pond.",
+      "next": "c"
+    },
+    "c": {
+      "speaker": "Lord Virendra",
+      "text": "Frogs.",
+      "next": "d"
+    },
+    "d": {
+      "speaker": "",
+      "text": "But he looks at the spot a moment longer.",
+      "set": [
+        "watched += 2"
+      ]
+    }
+  }
+}

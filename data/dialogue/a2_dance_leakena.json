@@ -1,0 +1,10 @@
+{
+  "_note": "Act 2 dance, moment C: Leakena watches Bopha.",
+  "nodes": {
+    "start": {
+      "speaker": "Bopha",
+      "text": "She's watching me the way I'm watching them.",
+      "inner": true
+    }
+  }
+}

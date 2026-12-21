@@ -1,0 +1,119 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 7 evening. The condition (two clues, or one after Vichet's Medicine) is the event's, not here; the file is the confession itself. Script wording kept; delivery words ('breaking', 'after a long silence') that are actions are shown as short stage lines.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "The workshop yard after dark. Thon sits alone with a lamp.",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "Master. The stones on the riverbank. Cut thin. The clamps taken. Steward Heng with a bundle. Vichet's healer paid every day.",
+      "next": "st"
+    },
+    "st": {
+      "speaker": "",
+      "text": "Thon does not answer for a long time.",
+      "next": "t1"
+    },
+    "t1": {
+      "speaker": "Thon",
+      "text": "He said it was a private matter between lords. A quarrel about water rights. Weaken the bank a little, so that one lord's men could open the gate if they had to. He said it would never be tested.",
+      "next": "st2"
+    },
+    "st2": {
+      "speaker": "",
+      "text": "He looks at his hands.",
+      "next": "t2"
+    },
+    "t2": {
+      "speaker": "Thon",
+      "text": "I didn't believe him. I took the silver anyway.",
+      "next": "k2"
+    },
+    "k2": {
+      "speaker": "Kosal",
+      "text": "Why?",
+      "next": "t3"
+    },
+    "t3": {
+      "speaker": "Thon",
+      "text": "Vichet was dying. Do you understand? The healer wouldn't come without payment. I had nothing. I have carved gods for forty years and I had nothing.",
+      "next": "t4"
+    },
+    "t4": {
+      "speaker": "Thon",
+      "text": "I sold a wall to save my son. If you were a father, you would understand. If you were a son, you would forgive.",
+      "choices": [
+        {
+          "text": "You put the whole city at risk. For one boy.",
+          "tag": "Condemn",
+          "set": [
+            "thon_state = shamed"
+          ],
+          "next": "c1"
+        },
+        {
+          "text": "If you make it right, I'll look after Vichet. Whatever happens. Help me fix the bank. Tell Captain Khim the truth.",
+          "tag": "Promise",
+          "set": [
+            "thon_state = redeemed",
+            "vichet_safe = true"
+          ],
+          "next": "p1"
+        },
+        {
+          "text": "Say nothing.",
+          "tag": "Silent",
+          "set": [
+            "thon_state = silent"
+          ],
+          "next": "s1"
+        }
+      ]
+    },
+    "c1": {
+      "speaker": "Thon",
+      "text": "For my boy.",
+      "next": "c2"
+    },
+    "c2": {
+      "speaker": "",
+      "text": "He turns away. He will not speak to Kosal again before the night."
+    },
+    "p1": {
+      "speaker": "",
+      "text": "A long silence.",
+      "next": "p2"
+    },
+    "p2": {
+      "speaker": "Thon",
+      "text": "You'd do that. For his son. For my son.",
+      "next": "p3"
+    },
+    "p3": {
+      "speaker": "Kosal",
+      "text": "You taught me everything I know. You can teach me how to fix this too.",
+      "next": "p4"
+    },
+    "p4": {
+      "speaker": "",
+      "text": "Thon gives a short, broken laugh.",
+      "next": "p5"
+    },
+    "p5": {
+      "speaker": "Thon",
+      "text": "Stone remembers every cut. Let's give it something better to remember."
+    },
+    "s1": {
+      "speaker": "",
+      "text": "Kosal stands and leaves.",
+      "next": "s2"
+    },
+    "s2": {
+      "speaker": "Kosal",
+      "text": "I don't know what I am. A son or a carver or a fool.",
+      "inner": true
+    }
+  }
+}

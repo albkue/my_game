@@ -1,0 +1,95 @@
+{
+  "_note": "Act 2 day 6, Virendra's offer. The refusal is the choice text 'No.' (hidden unless bopha_voice >= 2); the script's 'greyed with a reason' is UI. The read line unlocks no reply in the script.",
+  "nodes": {
+    "start": {
+      "speaker": "Lord Virendra",
+      "text": "You danced beautifully. Everyone said so. The Cham envoy hasn't stopped talking about you.",
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Bopha",
+      "text": "You're very kind, my lord.",
+      "next": "c"
+    },
+    "c": {
+      "speaker": "Lord Virendra",
+      "text": "I am, actually. People don't believe it. You're from the river district. A fish seller's daughter. Clever enough to be here, and clever enough to know you'll never leave. The temple keeps its dancers until they are too old to dance, and then it keeps them anyway.",
+      "next": "d"
+    },
+    "d": {
+      "speaker": "Bopha",
+      "text": "How does he know about my mother?",
+      "inner": true,
+      "next": "e"
+    },
+    "e": {
+      "speaker": "Lord Virendra",
+      "text": "I could change that. A place at the royal court. Your own house. Your mother would never sell fish again. And all I would ask is that you keep your eyes open. Minister Sankara, for example. Who visits him. What he says. You are already good at listening. I saw it at the banquet.",
+      "read": {
+        "inner": "He isn't offering, he's testing. He already knows something about her: the garden, or Rith, or both."
+      },
+      "choices": [
+        {
+          "text": "My lord is generous. I would be honoured.",
+          "tag": "Pleasing",
+          "next": "acc"
+        },
+        {
+          "text": "I must ask Lady Kanha, my lord. I belong to the temple.",
+          "tag": "Careful",
+          "set": [
+            "watched += 1"
+          ],
+          "next": "del"
+        },
+        {
+          "text": "No.",
+          "tag": "Honest",
+          "if": "bopha_voice >= 2",
+          "set": [
+            "bopha_said_no = true",
+            "watched += 2"
+          ],
+          "next": "ref1"
+        }
+      ]
+    },
+    "acc": {
+      "speaker": "Lord Virendra",
+      "text": "Good girl. Someone will find you.",
+      "set": [
+        "bopha_informant = true"
+      ],
+      "next": "acc2"
+    },
+    "acc2": {
+      "speaker": "Bopha",
+      "text": "\"Good girl.\" Like a dog. And I said yes. I always say yes.",
+      "inner": true
+    },
+    "del": {
+      "speaker": "Lord Virendra",
+      "text": "Of course. Ask her. She'll say yes too. Everyone does, eventually."
+    },
+    "ref1": {
+      "speaker": "Lord Virendra",
+      "text": "I'm sorry?",
+      "next": "ref2"
+    },
+    "ref2": {
+      "speaker": "Bopha",
+      "text": "No, my lord. I won't spy on the minister. Not for a house. Not for my mother.",
+      "next": "ref3"
+    },
+    "ref3": {
+      "speaker": "Lord Virendra",
+      "text": "You know, I admire that. I truly do. It's very rare. Rare things break so easily.",
+      "next": "ref4"
+    },
+    "ref4": {
+      "speaker": "Bopha",
+      "text": "I have said yes to everyone my whole life. I did not know \"no\" was such a short word.",
+      "inner": true
+    }
+  }
+}

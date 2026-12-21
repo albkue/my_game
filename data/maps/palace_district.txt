@@ -1,0 +1,60 @@
+# Palace and temple grounds (Act 2: Bopha). Grey box. One character per tile = 1 m. Fictional layout (vault: Palace and Temple Grounds).
+# Solid: # outer wall, W walls and halls, Z shrine, ~ water, K guard post, B hedge, p pillar, d dais, k fire, j jar, X a sealed door
+# Walkable: temple ground , and hall floor h (temple manner); court . r f g v = q (court manner); servants' ; (servant manner); P start
+# X doors: the servants' two open once Neary is a friend (neary_ally), Ouk's only for the audience (told_sankara), the temple's east gate shuts at watched 5. Sight is blocked by # W Z K B d k j X; pillars and water do not block it.
+W=Walls and halls
+Z=Shrine
+K=Guard post
+B=Hedge
+d=Dais of the king
+X=Servants' door
+########################################################################
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWgggggggggggggggggggggggg.#
+#,,WWWWWWWW,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWgggggggggggggggggggggggg.#
+#,,WWWWWWWW,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWgggggggggggggggggggggggg.#
+#,,WWWWWWWW,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWggBBBBBggggggggggggBBBBg.#
+#,,WWWWWWWW,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWgggggggg~~~~~~~~~~gggggg.#
+#,,WWWWWWWW,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWgggggggg~~~pvvp~~~gggggg.#
+#,,WWWWWWWW,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWgggggggg~~~vvvv~~~gggggg.#
+#,,WWWWWWWW,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWgggggggg~~~vvvv~~~gggggg.#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWgggggggg~~~vvvv~~~gggggg.#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWgggggggg~~~pvvp~~~gggggg.#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWgggggggg~~~~==~~~~gggggg.#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWggKKgggggggggggggggggKKg.#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWggKKgggggggggggggggggKKg.#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWggggBBBBggggggggggBBBggg.#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWgggggggggggggggggggggggg.#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWWWgggggggggggggggggggggggg.#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.............WWWWWWWWWWWgggWWWWWWWWWWW.#
+#,,,,,,,,,,,,ZZZ,,,,,,,,,,,,#rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr#
+#,,,,,,,,,,,,ZZZ,,,,,,,,,,,,#rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr#
+#,,,,,,,,,,,,ZZZ,,,,,,,,,,,,#rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,Xrrr.............WW........................#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,Xrrr.WWWWWXWWWWWW;W.pffpffpffpffpffpffpf...#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,Xrrr.WqqqqqqqqqqW;W.ffffffffffffffffffff...#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.WqqqqqqqqqqW;W.ffffffffffffffffffff...#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.WqqqqqqqqqqW;W.pffffffffffffffffffp...#
+#,,,,~~~~,,,,,,,,,,,,,,,,,,,#rrr.WqqqqqqqqqqW;W.fffffffffffffffffddd...#
+#,,,,~~~~,,,,,,,,,,,,,,,,,,,#rrr.Wqqqqqqqqqqq;W.fffffffffffffffffddd...#
+#,,,,~~~~,,,,,,,,,,,,,,,,,,,#rrr.WqqqqqqqqqqW;W.pffffffffffffffffddd...#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.WqqqqqqqqqqW;W.fffffffffffffffffddd...#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.WqqqqqqqqqqW;W.fffffffffffffffffddd...#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.WqqqqqqqqqqW;W.pffffffffffffffffddd...#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.WWWWWWWWWWWW;W.ffffffffffffffffffff...#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr............W;W.ffffffffffffffffffff...#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr............W;W.ffffffffffffffffffff...#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr............W;W.pffpffpffpffpffpffpf...#
+#,,WWWWWWWWWhhWWWWWWWWW,,,,,#rrr.WWWWWWWWWWWWXWWWWWWWWWWWW.............#
+#,,WhhhhhhhhhhhhhhhhhhW,,,,,#rrr.W;;;;;;;;;;;;;;;;;;;;;;;W.............#
+#,,WhhhhhhhhhhhhhhhhhhW,,,,,#rrr.W;;;;;;;;;;;;;;;;;;;jj;;WWWWWWWWWWWWW.#
+#,,WhhhhhhhhhhhhhhhhhhW,,,,,#rrr.W;;;;;;;k;;;;;;;;;;;;;;;W;;;;;;;;;;;W.#
+#,,WhhhhhhhhhhhhhhhhhhW,,,,,#rrr.W;;;k;;;;;;;;;;;;k;;;;;;W;;;;;;;;;;;W.#
+#,,WhhhhhhhhhhhhhhhhhhW,,,,,#rrr.;;;;;;;;;;;;;;;;;;;;;;;;W;;;;;;;;;;;W.#
+#,,WhhhhhhhhhhhhhhhhhhW,,,,,#rrr.;;;;;;;;;;;;;;;;;;;;;;;;W;;;;;;;;;;;W.#
+#,,WhPhhhhhhhhhhhhhhhhW,,,,,#rrr.W;;;;;;;;;;;;;;;;;;;;;;;W;;;;;;;;;;;W.#
+#,,WhhhhhhhhhhhhhhhhhhW,,,,,#rrr.W;;;k;;;;;;;;;;;;;;;;;;;X;;;;;;;;;;;W.#
+#,,WWWWWWWWWWWWWWWWWWWW,,,,,#rrr.W;;;;;;;;;;;;;;;;k;;;;;;W;;;;;;;;;;;W.#
+#,,,,,,,,,,,,,,,,,,,,,,,,,,,#rrr.W;;;;;;;;;;;;;;;;;;;;;;;W;;;;;;;;;;;W.#
+#,,,,,ZZZ,,,,,,,,,,,,,,,,,,,#rrr.W;;jj;;j;;;;;;;;;;;;;;;;W;;;;;;;;;;;W.#
+#,,,,,ZZZ,,,,,,,,,,,,,,,,,,,#rrr.W;;;;;;;;;;;;;;;;;;;;;;;WWWWWWWWWWWWW.#
+########################################################################

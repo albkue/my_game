@@ -1,4 +1,6 @@
 extends CharacterBody3D
+signal hands_full  # interact pressed on something while both hands carry a thing
+
 ## Rith in 3D: sculpted Khmer water engineer with his faded indigo cloth, tall measuring rod,
 ## and shoulder bag. Walks on the ground relative to the telephoto three-quarter camera.
 ## Units are tiles (1 tile = 1 m); map x is world x, map row is world z.
@@ -19,6 +21,8 @@ const CAMERA_FOLLOW := 6.0  # smoothing; higher follows faster
 ## How far the camera's focus stays from the map edge, so little outside the map shows.
 const CAMERA_MARGIN := Vector2(3.0, 3.0)
 
+## Who the player is (acts.json "hero"); set before the player enters the tree.
+var hero := "Rith"
 ## Set while a dialogue is open: no walking, no new conversations.
 var frozen := false
 ## Camera heading in radians: 0 looks north (from the south), PI / 2 looks west (from the east).
@@ -27,6 +31,7 @@ var camera_yaw := 0.0
 var camera_zoom := CAMERA_START_ZOOM
 
 var _nearby: Array[Node3D] = []
+var _last_target: Node3D
 var _highlighted: Node3D
 var _walk_time := 0.0
 var _facing_yaw := 0.0
@@ -42,7 +47,8 @@ var _focus := Vector3.ZERO  # the point the camera looks at; eases towards Rith
 
 
 func _ready() -> void:
-	_body.setup("Rith")
+	_body.setup(hero)
+	$Name.text = hero
 	if camera:
 		camera.fov = CAMERA_FOV
 	$Name.position.y = 2.05
@@ -77,7 +83,7 @@ func _physics_process(delta: float) -> void:
 	# ui_* actions cover arrow keys and gamepad; WASD is added by the Controls autoload.
 	var input := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	var ground: Vector2 = ground_at.call(position)
-	velocity = Vector3(input.x, 0, input.y).rotated(Vector3.UP, camera_yaw) * SPEED * ground.y
+	velocity = Vector3(input.x, 0, input.y).rotated(Vector3.UP, camera_yaw) * SPEED * ground.y * Carry.speed_factor()
 	move_and_slide()
 	# Rith walks on the ground; he steps down into a canal bed or a ford and back up over a moment.
 	position.y = move_toward(position.y, ground.x, STEP_SPEED * delta)
@@ -88,7 +94,10 @@ func _process(delta: float) -> void:
 	prompt.visible = target != null and not frozen
 	if prompt.visible:
 		var badge: String = target.prompt_badge() if target.has_method("prompt_badge") else ""
-		prompt.text = "[E] %s%s" % [target.name_label.text, badge]
+		prompt.text = Tutorial.prompt_text(target.name_label.text, badge)
+		if target != _last_target and target.get("badge") != null and not target.badge.is_empty():
+			Tutorial.note_badge_sighting(target.badge["kind"])
+	_last_target = target if prompt.visible else null
 	$Name.visible = not prompt.visible  # the prompt takes the place above Rith's head
 	if target != _highlighted:  # light up whoever E would talk to; the prompt carries their name
 		if is_instance_valid(_highlighted):
@@ -136,6 +145,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	var target := nearest()
 	if target:
 		get_viewport().set_input_as_handled()
+		if Carry.held() != "" and not target.carry_ok:
+			hands_full.emit()  # both hands are full: only a place to put the thing down works
+			return
 		target.interact()
 
 

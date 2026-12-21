@@ -14,6 +14,8 @@
     "Kosal": {"cloth": "#A2452B", "hair": "#1A1714"},
     "Bopha": {"cloth": "#E9DFC8", "top": "#C98A86", "hair": "#1A1714"},
     "Lord Virendra": {"cloth": "#7A1E26", "hair": "#6E6A66"},
+    "Crimson guard": {"cloth": "#7A1E26", "hair": "#1A1714"},
+    "Cham guard": {"cloth": "#3F5A4A", "hair": "#1A1714"},
     "Steward Heng": {"cloth": "#7A1E26", "hair": "#1A1714"}
   }
 }

@@ -1,0 +1,30 @@
+{
+  "_note": "Accepted 2026-12-20 (vault: Act 2/Drafted Lines). Day 8: how Bopha reaches Sankara (Act 2 note: Kanha's audience, the public route, or Neary's servants' paths); Ouk stands aside, unhappy (Act 2 Dialogue, day 8).",
+  "entries": [
+    {
+      "if": "kanha_ally == true",
+      "node": "kanha"
+    },
+    {
+      "if": "neary_ally == true and watched <= 4",
+      "node": "neary"
+    },
+    {
+      "node": "public"
+    }
+  ],
+  "nodes": {
+    "kanha": {
+      "speaker": "",
+      "text": "Lady Kanha leads Bopha to the minister's pavilion. Steward Ouk stands aside, unhappy."
+    },
+    "neary": {
+      "speaker": "",
+      "text": "Neary's path ends at a plain side door. Steward Ouk stands aside, unhappy."
+    },
+    "public": {
+      "speaker": "",
+      "text": "One sentence at the banquet has opened the door. Steward Ouk stands aside, unhappy."
+    }
+  }
+}

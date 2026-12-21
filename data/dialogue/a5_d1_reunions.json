@@ -1,0 +1,43 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 1 (The camp reunions).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Survivors walk along the canal road toward the old reservoir. Shelters of mats and branches, smoke from small fires.",
+      "branch": [
+        {"if": "mae_srey_alive == true", "next": "mae_srey"},
+        {"if": "bopha_alive == true", "next": "bopha"},
+        {"if": "rith_alive == true", "next": "rith"},
+        {"if": "kosal_alive == true", "next": "kosal"}
+      ]
+    },
+    "mae_srey": {
+      "speaker": "Mae Srey",
+      "text": "You stupid girl. You stupid, stupid girl. Where were you?",
+      "branch": [
+        {"if": "bopha_alive == true", "next": "bopha"},
+        {"if": "rith_alive == true", "next": "rith"},
+        {"if": "kosal_alive == true", "next": "kosal"}
+      ]
+    },
+    "bopha": {
+      "speaker": "Bopha",
+      "text": "You're alive. Good. Good. Sit down before you fall down.",
+      "branch": [
+        {"if": "rith_alive == true", "next": "rith"},
+        {"if": "kosal_alive == true", "next": "kosal"}
+      ]
+    },
+    "rith": {
+      "speaker": "Rith",
+      "text": "There she is. The tree-climber.",
+      "branch": [
+        {"if": "kosal_alive == true", "next": "kosal"}
+      ]
+    },
+    "kosal": {
+      "speaker": "Kosal",
+      "text": "Little Chenda. The one who stares at carvers."
+    }
+  }
+}

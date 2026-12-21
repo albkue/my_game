@@ -1,0 +1,44 @@
+{
+ "_note": "Source: vault 09-Game/Storyline/Prologue Dialogue.md (prologue script) and 09-Game/Act 0/Act 0 Beats.md.",
+ "nodes": {
+  "s_2": {
+   "speaker": "Mae Srey",
+   "text": "All of it? That is a feast.",
+   "next": "s_3"
+  },
+  "s_3": {
+   "speaker": "Estate servant",
+   "text": "My lord's household eats well. Keep the rest.",
+   "set": [
+    "has.cloth = true"
+   ],
+   "card": "a0_estate_paid",
+   "next": "s_4"
+  },
+  "s_4": {
+   "speaker": "",
+   "text": "He hands over a bolt of cloth without looking at it. A porter carries the whole basket away.",
+   "next": "s_5"
+  },
+  "s_5": {
+   "speaker": "Chenda",
+   "text": "Ma, that cloth is worth ten baskets.",
+   "next": "s_6"
+  },
+  "s_6": {
+   "speaker": "Mae Srey",
+   "text": "Then we will not ask questions. Fold it carefully.",
+   "next": "s_7"
+  },
+  "s_7": {
+   "speaker": "Chenda",
+   "text": "The rich always pay without counting. I think that is how you can tell they are rich.",
+   "inner": true
+  },
+  "start": {
+   "speaker": "Estate servant",
+   "text": "The best of what you have. All of it.",
+   "next": "s_2"
+  }
+ }
+}

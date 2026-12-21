@@ -1,0 +1,52 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 6 (gathering physical proof) + Rith confession.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "The ruins hold what the fire could not erase. Where does Chenda search today?",
+      "choices": [
+        {"text": "Ta Som's house or the burned house (Water ledger)", "card": "a5_ledger_copy", "next": "ledger"},
+        {"text": "The half-burned record office (Dara's copies)", "card": "a5_dara_copies", "next": "dara"},
+        {"text": "The water gate and workers' camp (order & breach)", "card": "a5_breach_stone", "next": "gate"}
+      ]
+    },
+    "ledger": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "Old leaves keep each other company. Hello, old leaves.",
+      "branch": [{"if": "rith_complicit == true and rith_alive == true", "next": "rith"}]
+    },
+    "dara": {
+      "speaker": "Dara",
+      "text": "Every false number I ever wrote, I wrote twice. Maybe so someone would ask.",
+      "branch": [{"if": "rith_complicit == true and rith_alive == true", "next": "rith"}]
+    },
+    "gate": {
+      "speaker": "Mok",
+      "card": "a5_sealed_order",
+      "text": "Look. That's not war. That's work. Someone was paid for that.",
+      "branch": [{"if": "rith_complicit == true and rith_alive == true", "next": "rith"}]
+    },
+    "rith": {
+      "speaker": "Rith",
+      "text": "I opened it. The water gate. The water carried the boats, Chenda. I carried them.",
+      "choices": [
+        {"text": "Forgive him.", "next": "forgive"},
+        {"text": "Condemn him.", "set": ["chenda_anger += 1"], "next": "condemn"},
+        {"text": "Ask him to testify.", "next": "testify"}
+      ]
+    },
+    "forgive": {
+      "speaker": "Chenda",
+      "text": "You were scared. Everyone was scared."
+    },
+    "condemn": {
+      "speaker": "Chenda",
+      "text": "My mother's house burned."
+    },
+    "testify": {
+      "speaker": "Rith",
+      "text": "...Measure twice. Then once more."
+    }
+  }
+}

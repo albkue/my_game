@@ -1,0 +1,21 @@
+{
+  "_note": "Accepted 2026-12-20 (vault: Act 2/Drafted Lines). B2: the kitchens bake for more men than an envoy needs, his guards stand at the exits (Act 2 note, clues; Palace and Temple Grounds, 17).",
+  "nodes": {
+    "start": {
+      "speaker": "Embassy cook",
+      "text": "Peace embassy, they call it. I cook for more soldiers than I have ever seen at a peace table.",
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Embassy cook",
+      "text": "And their guards eat in turns, as if someone must stand at a door all night.",
+      "next": "c"
+    },
+    "c": {
+      "speaker": "Bopha",
+      "inner": true,
+      "text": "Too many soldiers for a peace embassy.",
+      "card": "b2_many_soldiers"
+    }
+  }
+}

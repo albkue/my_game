@@ -1,0 +1,30 @@
+{
+  "_note": "Act 2 night option, the Cham guest house via Neary's servants' paths (B4). Needs neary_ally (event condition).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Among the gifts stacked in a store room: a lacquered box sealed with wax.",
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Neary",
+      "text": "That one came from outside the palace this afternoon. Not from the king's stores.",
+      "next": "c"
+    },
+    "c": {
+      "speaker": "",
+      "text": "The seal is Lord Virendra's.",
+      "card": "b4_virendra_seal",
+      "next": "d"
+    },
+    "d": {
+      "speaker": "Neary",
+      "text": "Whatever you saw, I didn't bring you here.",
+      "next": "e"
+    },
+    "e": {
+      "speaker": "Bopha",
+      "text": "Whatever I saw, I didn't come."
+    }
+  }
+}

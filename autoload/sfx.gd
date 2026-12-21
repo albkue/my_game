@@ -1,6 +1,6 @@
 extends Node
 ## Small sound effects synthesized in code, so the grey box needs no audio files.
-## Sfx.play("blip" | "choice" | "clue" | "water" | "day" | "caught" | "goal")
+## Sfx.play("blip" | "choice" | "clue" | "water" | "day" | "caught" | "goal" | "thud" | "ring" | "chisel")
 
 const RATE := 22050
 
@@ -16,6 +16,9 @@ func _ready() -> void:
 	_streams["day"] = _tones([440.0, 554.0, 659.0], 0.14, 0.2)
 	_streams["caught"] = _tones([330.0, 220.0], 0.14, 0.3)
 	_streams["water"] = _noise(0.45, 0.16)
+	_streams["thud"] = _tones([110.0, 90.0], 0.07, 0.4)  # a sound stone under the mallet
+	_streams["ring"] = _tones([1480.0, 1500.0, 1480.0], 0.12, 0.25)  # a hollow one
+	_streams["chisel"] = _noise(0.14, 0.3)
 	for i in 4:
 		var player := AudioStreamPlayer.new()
 		add_child(player)

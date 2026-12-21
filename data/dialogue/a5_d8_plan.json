@@ -1,0 +1,16 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 8 (Virendra's plan).",
+  "nodes": {
+    "start": {
+      "speaker": "Leader",
+      "card": "a5_virendra_plan",
+      "text": "When the fleet leaves at dawn on day ten, he'll attack the garrison. The Cham will blame whoever is nearest. That's us.",
+      "next": "inner"
+    },
+    "inner": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "He burned the city to buy it. Now he'll burn us to pay for it."
+    }
+  }
+}

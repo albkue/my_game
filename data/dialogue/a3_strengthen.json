@@ -1,0 +1,29 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 8 night, option 3: Mok and the crew gather. Ends before the repair sequence (the repair is code; a3_repair_end follows it).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Night. Kosal gathers Mok, limping, and the workers who trust him.",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "I can't make anyone listen. But I can make the stones stronger. Who's with me?",
+      "next": "m1"
+    },
+    "m1": {
+      "speaker": "Mok",
+      "text": "You want us to work all night, for no pay, on a riverbank nobody asked us to fix?",
+      "next": "k2"
+    },
+    "k2": {
+      "speaker": "Kosal",
+      "text": "Yes.",
+      "next": "m2"
+    },
+    "m2": {
+      "speaker": "Mok",
+      "text": "Finally. Something worth doing."
+    }
+  }
+}

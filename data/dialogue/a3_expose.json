@@ -1,0 +1,122 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 8 evening, option 2: Captain Khim. After Kosal's accusation the file branches on khim_believes (set by code): not believed -> the refusal; believed with orders from Sankara (name_state == delivered), else with Thon's testimony (thon_state == redeemed), else with proof or Dara (wall_strength == strong or dara_state == witness). Believed sets wall_state = guarded; Thon is arrested unless redeemed. DRAFT 2026-12-20: the two bridge lines 'guarded' and 'arrest' have no script text; they come from 'Act 3 - The Crack.md', day 8: 'Khim posts extra guards at the river gate section ... If Thon was not redeemed, he is arrested.' The small stage lines 'Khim gives him a long look', 'He turns to his men' and 'Khim shakes his head' are the script's bracketed directions.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "The guard post at the river gate. Khim is tired, as in the prologue.",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Khim",
+      "text": "A carver. At this hour.",
+      "next": "k2"
+    },
+    "k2": {
+      "speaker": "Kosal",
+      "text": "The embankment by your gate. The stones are cut thin from behind, the clamps taken out. It was paid for. By Lord Virendra's household.",
+      "branch": [
+        {
+          "if": "khim_believes == false",
+          "next": "no1"
+        },
+        {
+          "if": "name_state == delivered",
+          "next": "s1"
+        },
+        {
+          "if": "thon_state == redeemed",
+          "next": "t1"
+        }
+      ],
+      "next": "pr1"
+    },
+    "s1": {
+      "speaker": "",
+      "text": "Khim stands at once.",
+      "next": "s2"
+    },
+    "s2": {
+      "speaker": "Khim",
+      "text": "The palace sent me every man I have this afternoon and wouldn't say why. Now I know. Show me.",
+      "next": "guarded"
+    },
+    "t1": {
+      "speaker": "",
+      "text": "Thon steps forward from the dark.",
+      "next": "t2"
+    },
+    "t2": {
+      "speaker": "Thon",
+      "text": "It's true, Captain. I did it. I was paid. Arrest me tomorrow. Tonight, guard that bank.",
+      "next": "t3"
+    },
+    "t3": {
+      "speaker": "",
+      "text": "Khim gives him a long look.",
+      "next": "t4"
+    },
+    "t4": {
+      "speaker": "Khim",
+      "text": "Tomorrow, then.",
+      "next": "guarded"
+    },
+    "pr1": {
+      "speaker": "",
+      "text": "Khim reads the evidence.",
+      "next": "pr2"
+    },
+    "pr2": {
+      "speaker": "Khim",
+      "text": "Virendra's steward. Hm. I've never liked the way that man smiles.",
+      "next": "pr3"
+    },
+    "pr3": {
+      "speaker": "",
+      "text": "He turns to his men.",
+      "next": "pr4"
+    },
+    "pr4": {
+      "speaker": "Khim",
+      "text": "The embankment. Now.",
+      "next": "guarded"
+    },
+    "guarded": {
+      "speaker": "",
+      "text": "Khim posts extra guards at the river gate section.",
+      "set": [
+        "wall_state = guarded"
+      ],
+      "branch": [
+        {
+          "if": "thon_state != redeemed",
+          "next": "arrest"
+        }
+      ]
+    },
+    "arrest": {
+      "speaker": "",
+      "text": "Khim sends men to arrest Thon.",
+      "set": [
+        "thon_state = arrested"
+      ]
+    },
+    "no1": {
+      "speaker": "",
+      "text": "Khim shakes his head.",
+      "next": "no2"
+    },
+    "no2": {
+      "speaker": "Khim",
+      "text": "An apprentice. Accusing a lord's household. On the night before nothing in particular. I'll question your master in the morning. Go home, boy.",
+      "next": "no3"
+    },
+    "no3": {
+      "speaker": "",
+      "text": "As Kosal leaves, a figure in Virendra's colours watches from the road.",
+      "set": [
+        "wall_state = weak",
+        "wall_watch = 5"
+      ]
+    }
+  }
+}

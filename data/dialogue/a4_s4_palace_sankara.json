@@ -1,0 +1,35 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 4 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 4; contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md. Bopha at the palace under Sankara's protection (name_state = delivered): the attack begins; she leads dancers and servants out through the servants' paths (faster with Neary, who opens the doors). The part ends when she reaches the outer gate.",
+  "nodes": {
+    "start": {
+      "speaker": "Sankara's guard",
+      "text": "[Minister! They're inside the walls!]",
+      "next": "s1"
+    },
+    "s1": {
+      "speaker": "Minister Sankara",
+      "text": "[(calm) Then it was true. (To Bopha) Dancer. Take the women and the servants out. The kitchen path.]",
+      "next": "s2"
+    },
+    "s2": {
+      "speaker": "",
+      "text": "[Bopha leads dancers and servants through the servants' passages.]",
+      "branch": [
+        {
+          "if": "neary_ally == true",
+          "next": "neary"
+        }
+      ],
+      "next": "gate"
+    },
+    "neary": {
+      "speaker": "Neary",
+      "text": "[Left! Then the well! Don't stop for anything!]",
+      "next": "gate"
+    },
+    "gate": {
+      "speaker": "",
+      "text": "[At the outer gate, Bopha looks back. Sankara walks toward the king's quarters.]"
+    }
+  }
+}

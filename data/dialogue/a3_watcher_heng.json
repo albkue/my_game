@@ -1,0 +1,10 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. DRAFT 2026-12-20: no script. One thought from 'Stone Reading and Carving.md' section 4: 'Heng seen near Thon at 3' (wall_watch 3).",
+  "nodes": {
+    "start": {
+      "speaker": "Kosal",
+      "text": "Steward Heng, standing close to Master Thon. They stop talking when I look.",
+      "inner": true
+    }
+  }
+}

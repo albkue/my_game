@@ -1,0 +1,15 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 1 (The reeds).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Dawn. Smoke on the water. Chenda lies among the reeds where she once found Indra.",
+      "next": "inner"
+    },
+    "inner": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "Yesterday the river was where we lived. Today it's where the boats came from."
+    }
+  }
+}

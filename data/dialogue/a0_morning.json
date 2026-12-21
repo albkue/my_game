@@ -1,0 +1,83 @@
+{
+ "_note": "Source: vault 09-Game/Storyline/Prologue Dialogue.md (prologue script) and 09-Game/Act 0/Act 0 Beats.md.",
+ "nodes": {
+  "c_1": {
+   "speaker": "Mae Srey",
+   "text": "Chenda! The fish will not sell themselves!",
+   "next": "c_2"
+  },
+  "c_2": {
+   "speaker": "Chenda",
+   "text": "To herself. The fish are dead.",
+   "next": "c_3"
+  },
+  "c_3": {
+   "speaker": "",
+   "text": "Fade to black."
+  },
+  "helped": {
+   "speaker": "",
+   "text": "Dawn. Chenda runs to the net shed with a bowl of rice. It is empty. The cloth she used for the bandage is folded neatly on the floor, washed. In the mud by the door: lines scratched with a stick. A river, a mark, another mark. Or nothing.",
+   "next": "h2"
+  },
+  "h2": {
+   "speaker": "Chenda",
+   "text": "A map? Or a child's drawing. I can't tell.",
+   "inner": true,
+   "next": "h3"
+  },
+  "h3": {
+   "speaker": "Chenda",
+   "text": "He left before I could ask where he was really from.",
+   "inner": true,
+   "card": "a0_boy_reeds",
+   "next": "c_1"
+  },
+  "reported": {
+   "speaker": "",
+   "text": "Morning at the family house. A guard stands at the bottom of the ladder, asking Mae Srey questions. Mae Srey answers politely, arms crossed.",
+   "next": "r2"
+  },
+  "r2": {
+   "speaker": "Mae Srey",
+   "text": "A boy in the reeds. And you ran to the guards.",
+   "next": "r3"
+  },
+  "r3": {
+   "speaker": "Chenda",
+   "text": "He talked strangely. I thought --",
+   "next": "r4"
+  },
+  "r4": {
+   "speaker": "Mae Srey",
+   "text": "You thought right. Probably. She sighs. But now our name is on a list, and lists do not forget.",
+   "card": "a0_boy_reeds",
+   "next": "c_1"
+  },
+  "start": {
+   "speaker": "",
+   "text": "Morning. Chenda carries the basket to the landing. She walks the long way, past the reeds. Nothing. The water moves. A heron lifts off.",
+   "next": "w2"
+  },
+  "w2": {
+   "speaker": "Chenda",
+   "text": "Nothing has changed. So why do I keep looking?",
+   "inner": true,
+   "card": "a0_empty_reeds",
+   "next": "c_1"
+  }
+ },
+ "entries": [
+  {
+   "if": "prologue_helped_indra == true",
+   "node": "helped"
+  },
+  {
+   "if": "prologue_reported_indra == true",
+   "node": "reported"
+  },
+  {
+   "node": "start"
+  }
+ ]
+}

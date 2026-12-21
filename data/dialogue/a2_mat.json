@@ -1,0 +1,48 @@
+{
+  "_note": "Bopha's sleeping place in the dancers' quarters (Act 2). The only way to pass time without an errand, since nothing else in Act 2 costs a phase: resting moves the day on by one phase, sleeping to the next morning. On the days of the banquet (4), the garden (5) and Kanha's visit (7) she cannot sleep through the evening or the night scene: the choice appears only once it has been played. At night there is no resting (a phase more would be the next morning).",
+  "entries": [
+    {
+      "if": "phase == Night",
+      "node": "night"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "Bopha",
+      "inner": true,
+      "text": "My place among the other mats. Nobody looks at a dancer's mat.",
+      "choices": [
+        {
+          "text": "Rest a while.",
+          "time": 1
+        },
+        {
+          "text": "Sleep until morning.",
+          "time": "sleep",
+          "if": "day != 4 and day != 5 and day != 7 or day == 4 and phase == Evening or day == 4 and phase == Night or day == 5 and phase == Night or day == 7 and phase == Evening or day == 7 and phase == Night"
+        },
+        {
+          "text": "Not yet."
+        }
+      ]
+    },
+    "night": {
+      "speaker": "Bopha",
+      "inner": true,
+      "text": "My place among the other mats. Nobody looks at a dancer's mat.",
+      "choices": [
+        {
+          "text": "Sleep until morning.",
+          "time": "sleep",
+          "if": "day != 4 and day != 5 and day != 7 or day == 4 and phase == Evening or day == 4 and phase == Night or day == 5 and phase == Night or day == 7 and phase == Evening or day == 7 and phase == Night"
+        },
+        {
+          "text": "Not yet."
+        }
+      ]
+    }
+  }
+}

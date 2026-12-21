@@ -1,0 +1,30 @@
+{
+  "_note": "DRAFT: the first line is drafted from the sentence 'If ledger_state = kept ... Rith can take the ledger to Captain Khim at the river gate'. The choice and the second option's line are from the script. Choice 1 sets choice.dusk_khim = true (the Khim scene is its own part); choice 2 sets it false.",
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "text": "The ledger is safe where it is. Or it could be safe with the captain of the river gate.",
+      "inner": true,
+      "choices": [
+        {
+          "text": "Take the ledger to Captain Khim.",
+          "set": [
+            "choice.dusk_khim = true"
+          ]
+        },
+        {
+          "text": "Keep it hidden one more night.",
+          "set": [
+            "choice.dusk_khim = false"
+          ],
+          "next": "keep"
+        }
+      ]
+    },
+    "keep": {
+      "speaker": "Rith",
+      "text": "Tomorrow. I'll know who to trust tomorrow.",
+      "inner": true
+    }
+  }
+}

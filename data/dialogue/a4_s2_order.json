@@ -1,0 +1,68 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 2 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 2; contract: 09-Game/Act 4/Segment 2 Dialogue Spec.md. Complicit Rith at the gate house (rith_signed). The three choices set choice.s2_order; the lines after each are the script's.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[The gate house. Heng arrives with two guards and a palm leaf with Virendra's seal.]",
+      "next": "h1"
+    },
+    "h1": {
+      "speaker": "Steward Heng",
+      "text": "[The order, chief engineer. The main gate. Open it fully.]",
+      "next": "r1"
+    },
+    "r1": {
+      "speaker": "Rith",
+      "text": "[Now? The river's already rising. If I open it now, the channel by the landing will be deep enough for -]",
+      "next": "h2"
+    },
+    "h2": {
+      "speaker": "Steward Heng",
+      "text": "[For whatever floats. Yes. You signed the record, chief engineer. You're one of us now. Open the gate.]",
+      "next": "c"
+    },
+    "c": {
+      "speaker": "Rith",
+      "text": "[Choice. Obey, refuse or pretend.]",
+      "inner": true,
+      "choices": [
+        {
+          "text": "[Obey.]",
+          "set": [
+            "choice.s2_order = obey"
+          ],
+          "next": "obey"
+        },
+        {
+          "text": "[Refuse.]",
+          "set": [
+            "choice.s2_order = refuse"
+          ],
+          "next": "refuse"
+        },
+        {
+          "text": "[Pretend to obey.]",
+          "set": [
+            "choice.s2_order = pretend"
+          ],
+          "next": "pretend"
+        }
+      ]
+    },
+    "obey": {
+      "speaker": "Rith",
+      "text": "[He turns the wheel. Water roars toward the river. 'It's only water.']",
+      "inner": true
+    },
+    "refuse": {
+      "speaker": "Rith",
+      "text": "['No.' Heng: 'Lock him in.' The guards open the gate themselves and bar the door.]",
+      "inner": true
+    },
+    "pretend": {
+      "speaker": "Rith",
+      "text": "[He turns the wheel halfway and jams a wedge in the gears. 'Old wood. I'll need daylight.' Heng: 'Then we'll make do with half.']",
+      "inner": true
+    }
+  }
+}

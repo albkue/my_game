@@ -1,0 +1,87 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 4 morning, the fall and the three-way choice. Helping uses a phase (time: 1 on the third choice). Prak's favour drops by 1 when Kosal stands with the workers (day 5 reads prak_favour < 0). The fallen stone is a3_fallen_stone.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "At the embankment. A crash. A facing stone slides from the bank and pins Mok's leg. Workers shout and heave it off.",
+      "next": "m1"
+    },
+    "m1": {
+      "speaker": "Mok",
+      "text": "I'm fine. I'm fine. My leg is not fine.",
+      "next": "a"
+    },
+    "a": {
+      "speaker": "",
+      "text": "Overseer Prak arrives, sent by the royal works.",
+      "next": "p1"
+    },
+    "p1": {
+      "speaker": "Prak",
+      "text": "What happened?",
+      "next": "w1"
+    },
+    "w1": {
+      "speaker": "Worker",
+      "text": "The stone slipped, Overseer.",
+      "next": "p2"
+    },
+    "p2": {
+      "speaker": "Prak",
+      "text": "Stones don't slip. Careless men drop them. Every man on this crew loses a day's pay.",
+      "choices": [
+        {
+          "text": "It wasn't carelessness. Look at the stone. It was cut thin. Someone made this bank dangerous.",
+          "set": [
+            "workers_trust += 2",
+            "prak_favour -= 1"
+          ],
+          "next": "stand1"
+        },
+        {
+          "text": "Stay quiet.",
+          "set": [
+            "workers_trust -= 1"
+          ],
+          "next": "quiet"
+        },
+        {
+          "text": "Carry Mok to the healer and pay from my own wages.",
+          "set": [
+            "workers_trust += 1"
+          ],
+          "time": 1,
+          "next": "help1"
+        }
+      ]
+    },
+    "stand1": {
+      "speaker": "Prak",
+      "text": "Someone. And who are you to say so? The carver who wants the king's eye?",
+      "next": "stand2"
+    },
+    "stand2": {
+      "speaker": "",
+      "text": "A long look.",
+      "next": "stand3"
+    },
+    "stand3": {
+      "speaker": "Prak",
+      "text": "Your work is good, boy. Your mouth is not."
+    },
+    "quiet": {
+      "speaker": "Kosal",
+      "text": "If I speak, the viewing is gone. If I don't, Mok's family eats less this week.",
+      "inner": true
+    },
+    "help1": {
+      "speaker": "",
+      "text": "Kosal carries Mok to the healer and pays from his own wages.",
+      "next": "help2"
+    },
+    "help2": {
+      "speaker": "Mok",
+      "text": "You're a fool. A good fool."
+    }
+  }
+}

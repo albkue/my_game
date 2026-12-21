@@ -1,0 +1,36 @@
+{
+  "_note": "Act 4 evidence cards (vault 09-Game/Storyline/Act 4 - The Night of Fire, 'Cards for Act 5'). Awarded by Act4Rules (the card ids there are these without the 'a4_' prefix). DRAFT 2026-12-21: the card texts are drafted from the card table's source column; the author may rewrite them. No links yet: Act 5 uses them as proof.",
+  "cards": {
+    "a4_order": {
+      "kind": "clue",
+      "title": "Virendra's order to open the gate",
+      "text": "A palm leaf with Lord Virendra's seal orders the chief engineer to open the main gate at night."
+    },
+    "a4_men_at_gate": {
+      "kind": "clue",
+      "title": "Virendra's men at the water gate",
+      "text": "Three of Lord Virendra's men were caught with their hands on the wheel of the main gate."
+    },
+    "a4_heng_gave_order": {
+      "kind": "clue",
+      "title": "Steward Heng gave the order",
+      "text": "Steward Heng was at the gate house when the water was released, and the order came from him."
+    },
+    "a4_boy_guided_boats": {
+      "kind": "clue",
+      "title": "A boy guided the boats",
+      "text": "On the lead boat of the Cham fleet a young man without a helmet stood at the bow and pointed at the weak part of the wall."
+    },
+    "a4_breach_prepared": {
+      "kind": "clue",
+      "title": "The breach was prepared",
+      "text": "The embankment broke where the facing stones had been cut thin from behind."
+    },
+    "a4_house_untouched": {
+      "kind": "clue",
+      "title": "Virendra's house untouched",
+      "text": "While the city burned, the Cham soldiers passed Lord Virendra's compound and his own guards stood at the gate."
+    }
+  },
+  "links": []
+}

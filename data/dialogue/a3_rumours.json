@@ -1,0 +1,38 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 8 afternoon. Entries by name_state (Act 2). The script says 'a worker or Mok'; the speaker is 'Worker'. With kept or missed there is no news: one stage line.",
+  "entries": [
+    {
+      "if": "name_state == delivered",
+      "node": "delivered"
+    },
+    {
+      "if": "name_state == wasted",
+      "node": "wasted"
+    },
+    {
+      "if": "name_state == carried_home",
+      "node": "carried_home"
+    },
+    {
+      "node": "quiet"
+    }
+  ],
+  "nodes": {
+    "delivered": {
+      "speaker": "Worker",
+      "text": "Captain Khim's men are all over the river gate. Someone at the palace gave orders. Quietly."
+    },
+    "wasted": {
+      "speaker": "Worker",
+      "text": "A steward from Lord Virendra's house was asking about the embankment crew. By name."
+    },
+    "carried_home": {
+      "speaker": "Worker",
+      "text": "A dancer ran out of the temple at dusk. They say she went toward the river."
+    },
+    "quiet": {
+      "speaker": "",
+      "text": "No news. The city is quiet. Too quiet."
+    }
+  }
+}

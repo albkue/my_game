@@ -1,0 +1,50 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 4 evening, only if Rith is in the city (decided by the event, not here). The water exchange is a branch on kosal_knows_water; without it the scene ends after Kosal's answer about Mok.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Rith finds Kosal at the camp.",
+      "next": "r1"
+    },
+    "r1": {
+      "speaker": "Rith",
+      "text": "I heard about Mok. How is he?",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "Alive. Angry. Hungry. So, Mok.",
+      "branch": [
+        {
+          "if": "kosal_knows_water == true",
+          "next": "k2"
+        }
+      ]
+    },
+    "k2": {
+      "speaker": "Kosal",
+      "text": "Rith. The water you said was disappearing. Did you find where it goes?",
+      "next": "r2"
+    },
+    "r2": {
+      "speaker": "Rith",
+      "text": "Somewhere it shouldn't. And you? You look like you found something too.",
+      "next": "k3"
+    },
+    "k3": {
+      "speaker": "Kosal",
+      "text": "Stones cut thin from behind. On the riverbank. On purpose.",
+      "next": "r3"
+    },
+    "r3": {
+      "speaker": "Rith",
+      "text": "Water and stone. On the same river.",
+      "next": "k4"
+    },
+    "k4": {
+      "speaker": "Kosal",
+      "text": "He looked at me the way Master Thon looks at a crack he doesn't want to see.",
+      "inner": true
+    }
+  }
+}

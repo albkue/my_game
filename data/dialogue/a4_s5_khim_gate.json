@@ -1,0 +1,9 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 5 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 5; contract: 09-Game/Act 4/Segment 5 Dialogue Spec.md. DRAFT scene (no script): dawn when Captain Khim died at the river gate (the wall was not guarded). Drafted from 'otherwise dies at the river gate.'",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[At the river gate, Captain Khim's helmet lies on the stones.]"
+    }
+  }
+}

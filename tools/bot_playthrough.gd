@@ -189,7 +189,7 @@ func _act(thing: Node3D, choice: int) -> void:
 			{"day": GameState.day, "phase": GameState.phase_name(), "used": thing.display_name})
 		await _story()
 		return
-	_district._on_activated(thing)  # a coroutine; not awaited, the bot presses the keys
+	_district.runner.activate(thing)  # a coroutine; not awaited, the bot presses the keys
 	await _pump(choice)
 
 
@@ -202,7 +202,7 @@ func _act_data(thing: Node3D) -> void:
 
 ## Run due events and the evening nudge; the nudge is a dialogue, so the bot presses the keys.
 func _story() -> void:
-	_district._run_story()  # a coroutine; not awaited
+	_district.runner.run_story()  # a coroutine; not awaited
 	await _pump(-1)
 
 

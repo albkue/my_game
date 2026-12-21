@@ -1,0 +1,15 @@
+{
+  "_note": "Act 2 day 1 morning, Lady Kanha: the lamp line, after the two reading tutorials.",
+  "nodes": {
+    "start": {
+      "speaker": "Lady Kanha",
+      "text": "A dancer's face is a lamp. Everyone sees it. That is why you never let them see what is behind it.",
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Bopha",
+      "text": "And that is how I can see what is behind everyone else's.",
+      "inner": true
+    }
+  }
+}

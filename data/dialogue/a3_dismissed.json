@@ -1,0 +1,19 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. DRAFT 2026-12-20: three lines. The script has none; source: 'Act 3 - The Crack.md' (Systems used): 'at 5, Kosal is dismissed from the embankment job'. Who dismisses him is not stated; Thon is chosen because he leads the job.",
+  "nodes": {
+    "start": {
+      "speaker": "Thon",
+      "text": "You are finished at the embankment, Kosal. Go back to the gallery.",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "Master, why?",
+      "next": "t1"
+    },
+    "t1": {
+      "speaker": "Thon",
+      "text": "Because I say so. Do not come to the river again."
+    }
+  }
+}

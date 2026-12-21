@@ -1,0 +1,26 @@
+{
+  "_note": "Accepted 2026-12-20 (vault: Act 2/Drafted Lines). The repair for 'The Broken Anklet' through the temple workshop; mending costs one phase.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "The temple workshop. A craftsman turns the broken cord over in his hands and nods.",
+      "choices": [
+        {
+          "text": "Wait while he mends it.",
+          "time": 1,
+          "next": "done",
+          "set": [
+            "anklet_state = repaired"
+          ]
+        },
+        {
+          "text": "Not now."
+        }
+      ]
+    },
+    "done": {
+      "speaker": "",
+      "text": "The bells ring true again."
+    }
+  }
+}

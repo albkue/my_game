@@ -1,0 +1,20 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 4 Dialogue.md, segment 1. Rith was transferred (or gave the ledger to Virendra) and is at the distant reservoir. The part is played at a stand-in place until the reservoir road exists.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "A hill above an empty reservoir. Far away, the city is a glow on the horizon.",
+      "next": "i1"
+    },
+    "i1": {
+      "speaker": "Rith",
+      "text": "Two days' walk. If I leave now and don't stop, one night. For what? To arrive and do what?",
+      "inner": true,
+      "next": "s2"
+    },
+    "s2": {
+      "speaker": "",
+      "text": "He starts walking."
+    }
+  }
+}

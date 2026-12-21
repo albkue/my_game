@@ -1,0 +1,99 @@
+{
+  "_note": "Act 2 day 8, Sankara's audience (any of the three routes). Believed or not is decided by code and exposed as the flag sankara_believes (not registered yet). The believed line is written twice so that the ledger can be handed over (ledger_hidden_with = sankara, from the Act 2 note) only when ledger_state == passed. The script's line about presenting the ledger and B4 is a stage direction and is not shown.",
+  "nodes": {
+    "start": {
+      "speaker": "Minister Sankara",
+      "text": "The dancer. Again. Lady Kanha says you have something to tell me. Lady Kanha has never asked me for anything in thirty years, so I am listening. Briefly.",
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Bopha",
+      "text": "Lord Virendra met the Cham envoy in the palace garden five nights ago. They spoke of the new moon, of the river gate being open, and of Lord Virendra becoming governor. Tonight is the new moon.",
+      "branch": [
+        {
+          "if": "sankara_believes == true and ledger_state == passed",
+          "next": "bel_ledger"
+        },
+        {
+          "if": "sankara_believes == true",
+          "next": "bel"
+        }
+      ],
+      "next": "no1"
+    },
+    "bel_ledger": {
+      "speaker": "Minister Sankara",
+      "text": "The gate. And the water is low.",
+      "set": [
+        "ledger_hidden_with = sankara"
+      ],
+      "next": "bel2"
+    },
+    "bel": {
+      "speaker": "Minister Sankara",
+      "text": "The gate. And the water is low.",
+      "next": "bel2"
+    },
+    "bel2": {
+      "speaker": "Minister Sankara",
+      "text": "Send to Captain Khim at the river gate. Every man he has. Now. Quietly. Not one word through Lord Virendra's office.",
+      "next": "bel3"
+    },
+    "bel3": {
+      "speaker": "Steward Ouk",
+      "text": "Minister, if Lord Virendra learns —",
+      "next": "bel4"
+    },
+    "bel4": {
+      "speaker": "Minister Sankara",
+      "text": "Then he learns that someone in this city still counts properly. Go.",
+      "next": "bel5"
+    },
+    "bel5": {
+      "speaker": "Minister Sankara",
+      "text": "You will stay in this pavilion tonight. Under my guard.",
+      "next": "bel6"
+    },
+    "bel6": {
+      "speaker": "Bopha",
+      "text": "And Lord Virendra?",
+      "next": "bel7"
+    },
+    "bel7": {
+      "speaker": "Minister Sankara",
+      "text": "I cannot arrest the keeper of the reservoirs on a dancer's word and a few leaves. Not today. Tomorrow, perhaps. If there is a tomorrow worth having.",
+      "set": [
+        "name_state = delivered"
+      ]
+    },
+    "no1": {
+      "speaker": "Minister Sankara",
+      "text": "A dancer who hears conspiracies in gardens. Do you know how many people come to me with stories about Lord Virendra? He is a powerful man. Powerful men collect stories the way dogs collect fleas.",
+      "next": "no2"
+    },
+    "no2": {
+      "speaker": "Bopha",
+      "text": "Minister, please —",
+      "next": "no3"
+    },
+    "no3": {
+      "speaker": "Minister Sankara",
+      "text": "Go back to your temple. And do not repeat this.",
+      "next": "no4"
+    },
+    "no4": {
+      "speaker": "",
+      "text": "As she leaves, she sees Ouk speaking quietly to a servant in Virendra's colours.",
+      "set": [
+        "name_state = wasted",
+        "watched += 2"
+      ],
+      "next": "no5"
+    },
+    "no5": {
+      "speaker": "Bopha",
+      "text": "I spoke. And the wrong people listened.",
+      "inner": true
+    }
+  }
+}

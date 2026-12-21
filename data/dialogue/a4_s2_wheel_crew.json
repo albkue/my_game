@@ -1,0 +1,44 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 2 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 2; contract: 09-Game/Act 4/Segment 2 Dialogue Spec.md. At the wheel with the crew (trust_crew >= 2). 'Stay and close it together' records choice.s2_pick (the wheel must still be turned: the player holds the use key); 'leave it to the crew' records the route at once.",
+  "nodes": {
+    "start": {
+      "speaker": "Sambath",
+      "text": "[Engineer! We heard the water. What do you need?]",
+      "next": "r1"
+    },
+    "r1": {
+      "speaker": "Rith",
+      "text": "[The main gate. Close it. All of you. Now.]",
+      "next": "s2"
+    },
+    "s2": {
+      "speaker": "Sambath",
+      "text": "[And you?]",
+      "next": "c"
+    },
+    "c": {
+      "speaker": "Rith",
+      "text": "[Choice.]",
+      "inner": true,
+      "choices": [
+        {
+          "text": "[Stay and close it together.]",
+          "set": [
+            "choice.s2_pick = crew_stay"
+          ]
+        },
+        {
+          "text": "[Leave it to the crew and run to the river district.]",
+          "set": [
+            "choice.s2_route = crew_run"
+          ],
+          "next": "run"
+        }
+      ]
+    },
+    "run": {
+      "speaker": "Sambath",
+      "text": "[Go. We'll close it if we have to hang from the wheel.]"
+    }
+  }
+}

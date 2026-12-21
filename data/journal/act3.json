@@ -1,0 +1,66 @@
+{
+  "_note": "Act 3 journal (Kosal). Goals appear when show_if is true and are done when done_if is true; entries without done_if are tips.",
+  "goals": [
+    {
+      "id": "carve",
+      "text": "Carve the king's relief",
+      "hint": "Six sections on the scaffold in the gallery before the king's viewing on the morning of day 8. The crew's help makes a section quicker.",
+      "show_if": "day >= 1",
+      "done_if": "relief_phases >= 6"
+    },
+    {
+      "id": "wall",
+      "text": "Find out what is wrong with the embankment",
+      "hint": "Tap the stones with your mallet. Compare a cut stone with a properly fitted one in the workshop yard.",
+      "show_if": "day >= 2",
+      "done_if": "card.t3_weak_wall == true"
+    },
+    {
+      "id": "thon",
+      "text": "Speak to Master Thon",
+      "hint": "When you know enough, he may tell you the truth in the evening.",
+      "show_if": "day >= 6",
+      "done_if": "day >= 8"
+    },
+    {
+      "id": "tip_keys",
+      "text": "Keys",
+      "hint": "WASD or arrows: walk. Q / R or right-mouse drag: turn the camera. Mouse wheel: zoom. E: talk or use. J: this journal. Carving, errands and the crew's work use up part of the day."
+    },
+    {
+      "id": "tip_days",
+      "text": "The working day",
+      "hint": "Thon takes you to the embankment every morning from day 2. The gallery and the errands are for midday and afternoon; the evening is for the camp."
+    },
+    {
+      "id": "watch_1",
+      "text": "At the wall",
+      "hint": "Someone has noticed who asks questions at the wall.",
+      "show_if": "wall_watch == 1"
+    },
+    {
+      "id": "watch_2",
+      "text": "At the wall",
+      "hint": "A royal clerk watches the embankment crew.",
+      "show_if": "wall_watch == 2"
+    },
+    {
+      "id": "watch_3",
+      "text": "At the wall",
+      "hint": "Steward Heng has spoken to Thon.",
+      "show_if": "wall_watch == 3"
+    },
+    {
+      "id": "watch_4",
+      "text": "At the wall",
+      "hint": "Virendra's men are never far from the wall now.",
+      "show_if": "wall_watch == 4"
+    },
+    {
+      "id": "watch_5",
+      "text": "At the wall",
+      "hint": "You have been dismissed from the embankment job.",
+      "show_if": "wall_watch == 5"
+    }
+  ]
+}

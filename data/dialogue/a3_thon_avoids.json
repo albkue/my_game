@@ -1,0 +1,15 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. DRAFT 2026-12-20: two lines. The script says only (Day 7): 'Otherwise Thon avoids Kosal all day.' The condition is fewer than two of K1-K5 (one, if Vichet's Medicine was done).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Thon is in the workshop yard, but he turns away as Kosal comes near and goes on sorting tools.",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "He will not meet my eyes. I don't know enough to ask him why.",
+      "inner": true
+    }
+  }
+}

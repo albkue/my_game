@@ -1,0 +1,50 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 4 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 4; contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md. At the outer gate (the part s4_sankara): go back for Sankara or follow the dancers. The choice sets choice.s4_sankara to back or follow. With back, the file branches on bopha_voice >= 2: he comes (the rules set sankara_alive) or he refuses.",
+  "nodes": {
+    "start": {
+      "speaker": "Bopha",
+      "text": "[Choice: go back for Sankara, or follow the dancers out.]",
+      "inner": true,
+      "choices": [
+        {
+          "text": "[Go back for Sankara.]",
+          "set": [
+            "choice.s4_sankara = back"
+          ],
+          "next": "back"
+        },
+        {
+          "text": "[Follow the dancers out.]",
+          "set": [
+            "choice.s4_sankara = follow"
+          ],
+          "next": "follow"
+        }
+      ]
+    },
+    "follow": {
+      "speaker": "Bopha",
+      "text": "['He chose. I'm choosing too.']",
+      "inner": true
+    },
+    "back": {
+      "speaker": "Bopha",
+      "text": "[Minister! Come with us! ... The king has a hundred guards. The city has one minister who listened.]",
+      "branch": [
+        {
+          "if": "bopha_voice >= 2",
+          "next": "yes"
+        }
+      ],
+      "next": "no"
+    },
+    "yes": {
+      "speaker": "Minister Sankara",
+      "text": "[(stopping) You've grown a sharp tongue, dancer. ... Lead, then.]"
+    },
+    "no": {
+      "speaker": "Minister Sankara",
+      "text": "[Go. That's an order. (He turns away.) Bopha barely escapes.]"
+    }
+  }
+}

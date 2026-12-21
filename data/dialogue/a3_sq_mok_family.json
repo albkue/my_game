@@ -1,0 +1,51 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Side quest 'Mok's Family'. The script has only Mok's wife's line, 'Twelve bowls...', for the rice choice (workers_trust +2). DRAFT 2026-12-20: the opening stage line and the other two options are drafted from 'Act 3 - The Crack.md' (Side quests): 'After the accident, Mok's wife and children have no income. Kosal can share his wages, ask the overseer for compensation (risk to the viewing), or ask the workers to collect rice together. Reward: workers_trust +1 to +2.' Sharing wages +1, asking the overseer +1 and prak_favour -1, the rice +2. Each choice sets mok_family_done and uses one phase.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "Since the accident, Mok's wife and children have no income.",
+      "choices": [
+        {
+          "text": "Share my wages with the family.",
+          "set": [
+            "workers_trust += 1",
+            "mok_family_done = true"
+          ],
+          "time": 1,
+          "next": "wages"
+        },
+        {
+          "text": "Ask the overseer for compensation.",
+          "set": [
+            "workers_trust += 1",
+            "prak_favour -= 1",
+            "mok_family_done = true"
+          ],
+          "time": 1,
+          "next": "prak"
+        },
+        {
+          "text": "Ask the workers to collect rice together.",
+          "set": [
+            "workers_trust += 2",
+            "mok_family_done = true"
+          ],
+          "time": 1,
+          "next": "rice"
+        }
+      ]
+    },
+    "wages": {
+      "speaker": "",
+      "text": "Kosal leaves part of his wages with Mok's wife."
+    },
+    "prak": {
+      "speaker": "",
+      "text": "Kosal asks Overseer Prak for compensation for Mok's family."
+    },
+    "rice": {
+      "speaker": "Mok's wife",
+      "text": "Twelve bowls. From twelve men who also have nothing."
+    }
+  }
+}

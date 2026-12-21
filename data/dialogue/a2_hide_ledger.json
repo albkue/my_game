@@ -1,0 +1,47 @@
+{
+  "_note": "Act 2 day 1 evening, only if ledger_state == passed (event condition). The prompt line '...' is a placeholder: the script has no question text. The search for the ledger is code (mat at watched >= 2, shrine and costume at >= 3). Accepted 2026-12-20 (vault: Act 2/Drafted Lines).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "The dancers are at their chores. Bopha is alone with the bundle.",
+      "choices": [
+        {
+          "text": "Under her sleeping mat.",
+          "set": [
+            "ledger_hidden_with = bopha_mat"
+          ],
+          "next": "mat"
+        },
+        {
+          "text": "Among Lady Kanha's shrine offerings.",
+          "set": [
+            "ledger_hidden_with = kanha_shrine"
+          ],
+          "next": "shrine"
+        },
+        {
+          "text": "Sewn into a costume.",
+          "set": [
+            "ledger_hidden_with = costume"
+          ],
+          "next": "costume"
+        }
+      ]
+    },
+    "mat": {
+      "speaker": "Bopha",
+      "text": "The first place anyone would look. But nobody looks at dancers' mats. Nobody looks at dancers at all, until they dance.",
+      "inner": true
+    },
+    "shrine": {
+      "speaker": "Bopha",
+      "text": "No one touches the goddess's flowers. Not even Leakena.",
+      "inner": true
+    },
+    "costume": {
+      "speaker": "Bopha",
+      "text": "I'll dance with the water on my back.",
+      "inner": true
+    }
+  }
+}

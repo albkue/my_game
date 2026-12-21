@@ -1,0 +1,171 @@
+{
+ "_note": "Source: vault 09-Game/Storyline/Prologue Dialogue.md (prologue script) and 09-Game/Act 0/Act 0 Beats.md.",
+ "nodes": {
+  "b_2": {
+   "speaker": "Bopha",
+   "text": "They feed us, Ma.",
+   "next": "b_3"
+  },
+  "b_3": {
+   "speaker": "Mae Srey",
+   "text": "They feed you like birds. Sit. Eat.",
+   "next": "b_4"
+  },
+  "b_4": {
+   "speaker": "Bopha",
+   "text": "And you. You have grown. Stop it.",
+   "next": "b_5"
+  },
+  "b_5": {
+   "speaker": "Chenda",
+   "text": "You have been gone a month. People grow.",
+   "next": "b_6"
+  },
+  "b_6": {
+   "speaker": "Bopha",
+   "text": "From the temple workshop. One of the carvers' apprentices made it. Don't ask how I got it.",
+   "set": [
+    "has.ornament = true"
+   ],
+   "next": "b_7"
+  },
+  "b_7": {
+   "speaker": "Chenda",
+   "text": "How did you get it?",
+   "next": "b_8"
+  },
+  "b_8": {
+   "speaker": "Bopha",
+   "text": "I said don't ask.",
+   "next": "b_9"
+  },
+  "b_9": {
+   "speaker": "",
+   "text": "The family eats. Bopha tells stories: the rehearsals, the strict Lady Kanha, the lamps in the great halls. She laughs, but her eyes are tired.",
+   "next": "b_10"
+  },
+  "b_10": {
+   "speaker": "Chenda",
+   "text": "She laughs like she is performing. Even here.",
+   "inner": true,
+   "next": "ask"
+  },
+  "start": {
+   "speaker": "Mae Srey",
+   "text": "Look at you. Look at you. Thin as a reed.",
+   "next": "b_2"
+  },
+  "ask": {
+   "speaker": "Chenda",
+   "text": "She is not telling us everything.",
+   "inner": true,
+   "choices": [
+    {
+     "text": "Are you happy there? Really?",
+     "tag": "Honest",
+     "set": [
+      "sisters_bond += 1"
+     ],
+     "next": "q_1"
+    },
+    {
+     "text": "The temple has made you proud. You eat with your little finger up.",
+     "tag": "Joke",
+     "next": "j1"
+    },
+    {
+     "text": "It's too quiet here. Even Rith says so.",
+     "tag": "Miss her",
+     "set": [
+      "sisters_bond += 1"
+     ],
+     "next": "m1"
+    }
+   ]
+  },
+  "q_1": {
+   "speaker": "",
+   "text": "Bopha stops smiling. Mae Srey goes out to fetch water, giving them a moment.",
+   "next": "q_2"
+  },
+  "q_2": {
+   "speaker": "Bopha",
+   "text": "Happy. I don't know. Everyone there tells me I am good. Lady Kanha tells me. The priests tell me. I say thank you. I say yes. I always say yes.",
+   "next": "q_3"
+  },
+  "q_3": {
+   "speaker": "Chenda",
+   "text": "Is that bad?",
+   "next": "q_4"
+  },
+  "q_4": {
+   "speaker": "Bopha",
+   "text": "I have never once said no to anyone at the temple. Not once. I don't think I know how.",
+   "next": "q_5"
+  },
+  "q_5": {
+   "speaker": "Chenda",
+   "text": "Say it to me. Practise.",
+   "next": "q_6"
+  },
+  "q_6": {
+   "speaker": "Bopha",
+   "text": "No. She is laughing.",
+   "next": "q_7"
+  },
+  "q_7": {
+   "speaker": "Chenda",
+   "text": "There. You know how.",
+   "next": "q_8"
+  },
+  "q_8": {
+   "speaker": "Bopha",
+   "text": "It's easy with you. You are not important.",
+   "next": "q_9"
+  },
+  "q_9": {
+   "speaker": "Chenda",
+   "text": "Thank you very much.",
+   "next": "q_10"
+  },
+  "q_10": {
+   "speaker": "Bopha",
+   "text": "You know what I mean. She says it softly.",
+   "next": "leave"
+  },
+  "j1": {
+   "speaker": "Bopha",
+   "text": "I do not! She checks her finger. Everyone laughs.",
+   "next": "leave"
+  },
+  "m1": {
+   "speaker": "Bopha",
+   "text": "Rith says many things. She squeezes Chenda's hand.",
+   "next": "leave"
+  },
+  "l_2": {
+   "speaker": "Mae Srey",
+   "text": "Then eat before you go.",
+   "next": "l_3"
+  },
+  "l_3": {
+   "speaker": "Bopha",
+   "text": "I have eaten three times, Ma.",
+   "next": "l_4"
+  },
+  "l_4": {
+   "speaker": "Mae Srey",
+   "text": "Then a fourth will not hurt.",
+   "next": "l_5"
+  },
+  "l_5": {
+   "speaker": "",
+   "text": "Bopha leaves. Mae Srey watches her go from the doorway for a long time. Chenda watches Mae Srey."
+  },
+  "leave": {
+   "speaker": "Bopha",
+   "text": "There are foreign guests coming to court soon. We are rehearsing every day. I won't be able to visit for a while.",
+   "next": "l_2"
+  }
+ }
+}

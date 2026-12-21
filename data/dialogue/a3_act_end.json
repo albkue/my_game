@@ -1,0 +1,80 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Act ending, Kosal's closing thought by result (the scene, the fade and the caption 'Act 4: The Night of Fire' belong to the act code, as in a2_act_end). Entries in the brief's order, then wall_state. DRAFT 2026-12-20: the script has no ending for a failed Expose (wall_state = weak after Khim did not believe him), the only case no other entry matches; the last node 'unheard' is one thought drafted as the opposite of the Guarded line ('For once, someone listened').",
+  "entries": [
+    {
+      "if": "wall_option == obey and card.k1_thin_stones == true",
+      "node": "obey"
+    },
+    {
+      "if": "card.k1_thin_stones == false",
+      "node": "missed"
+    },
+    {
+      "if": "wall_state == guarded_repaired",
+      "node": "both"
+    },
+    {
+      "if": "wall_state == repaired",
+      "node": "repaired"
+    },
+    {
+      "if": "wall_state == guarded",
+      "node": "guarded"
+    },
+    {
+      "node": "unheard"
+    }
+  ],
+  "nodes": {
+    "obey": {
+      "speaker": "Kosal",
+      "text": "It looks perfect. That's the worst thing about it.",
+      "inner": true
+    },
+    "missed": {
+      "speaker": "",
+      "text": "Kosal looks down at the dark water, thinking of the gallery.",
+      "next": "missed2"
+    },
+    "missed2": {
+      "speaker": "Kosal",
+      "text": "The king saw my work. Or he didn't. Tomorrow I'll know.",
+      "inner": true
+    },
+    "guarded": {
+      "speaker": "",
+      "text": "The guards' lamps along the bank.",
+      "next": "guarded2"
+    },
+    "guarded2": {
+      "speaker": "Kosal",
+      "text": "For once, someone listened.",
+      "inner": true
+    },
+    "repaired": {
+      "speaker": "",
+      "text": "The workers are asleep on the stones.",
+      "next": "repaired2"
+    },
+    "repaired2": {
+      "speaker": "Kosal",
+      "text": "No one will ever know what we did tonight. Good.",
+      "inner": true
+    },
+    "both": {
+      "speaker": "",
+      "text": "Thon is working in silence beside him.",
+      "next": "both2"
+    },
+    "both2": {
+      "speaker": "Kosal",
+      "text": "Stone remembers every cut. Let it remember this one.",
+      "inner": true
+    },
+    "unheard": {
+      "speaker": "Kosal",
+      "text": "I said it, and nobody listened.",
+      "inner": true
+    }
+  }
+}

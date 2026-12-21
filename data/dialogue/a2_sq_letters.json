@@ -1,0 +1,28 @@
+{
+  "_note": "Side quest 'Letters Home': the two letters. If ledger_state == kept, Bopha asks Rith to bring what he has; otherwise a letter to Ma (Chenda remembers it in Act 5, no flag in the script).",
+  "entries": [
+    {
+      "if": "ledger_state == kept",
+      "node": "kept"
+    },
+    {
+      "node": "home"
+    }
+  ],
+  "nodes": {
+    "kept": {
+      "speaker": "Bopha",
+      "text": "Rith — bring what you have to the temple gate before the new moon. Ask for me. — B.",
+      "set": [
+        "ledger_arrived = true"
+      ]
+    },
+    "home": {
+      "speaker": "Bopha",
+      "text": "Ma, I'm eating. Truly. Tell Chenda not to touch my hair ornament. — B.",
+      "set": [
+        "letter_home_sent = true"
+      ]
+    }
+  }
+}

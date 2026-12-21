@@ -1,0 +1,10 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. DRAFT 2026-12-20: the script only says 'If the player looks closely: a small carved bird on the guard's belt' and links no card (decision O8). One thought drafted from that sentence.",
+  "nodes": {
+    "start": {
+      "speaker": "Kosal",
+      "text": "A small carved bird on his belt. Fine work for a guard.",
+      "inner": true
+    }
+  }
+}

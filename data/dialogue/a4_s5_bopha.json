@@ -1,0 +1,20 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 5 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 5; contract: 09-Game/Act 4/Segment 5 Dialogue Spec.md. Dawn, Bopha alive: the temple steps, dancers and refugees; the king is dead.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[The temple steps, with dancers and refugees. A soldier runs past shouting.]",
+      "next": "s"
+    },
+    "s": {
+      "speaker": "Soldier",
+      "text": "[The king is dead! The king is dead!]",
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Bopha",
+      "text": "[The king I danced for last week. I never saw his face.]",
+      "inner": true
+    }
+  }
+}

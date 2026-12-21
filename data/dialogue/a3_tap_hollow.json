@@ -1,0 +1,11 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 3 Dialogue.md. Day 2, reading stone: the first three sentences of the script's thought. Gives K1. The sentence about the clamps is a3_look_joint.",
+  "nodes": {
+    "start": {
+      "speaker": "Kosal",
+      "text": "This block sounds hollow. And this one. Someone cut them thin from behind.",
+      "inner": true,
+      "card": "k1_thin_stones"
+    }
+  }
+}
