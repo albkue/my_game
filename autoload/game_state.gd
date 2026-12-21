@@ -24,7 +24,9 @@ var _acts: Dictionary = {}
 
 func _ready() -> void:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(REGISTRY_PATH))
-	assert(parsed is Dictionary and parsed.has("flags"), "Cannot read %s" % REGISTRY_PATH)
+	if not (parsed is Dictionary and parsed.has("flags")):  # not assert(): release builds strip it
+		push_error("Cannot read %s" % REGISTRY_PATH)
+		parsed = {"flags": {}}
 	_registry = parsed["flags"]
 	_acts = JSON.parse_string(FileAccess.get_file_as_string(ACTS_PATH))["acts"]
 	reset()
@@ -43,15 +45,21 @@ func reset() -> void:
 
 
 func get_flag(flag_name: String) -> Variant:
-	assert(_registry.has(flag_name), "Unknown flag: %s" % flag_name)
+	if not _registry.has(flag_name):
+		push_error("Unknown flag: %s" % flag_name)
+		return null
 	return _flags[flag_name]
 
 
 func set_flag(flag_name: String, value: Variant) -> void:
-	assert(_registry.has(flag_name), "Unknown flag: %s" % flag_name)
+	if not _registry.has(flag_name):
+		push_error("Unknown flag: %s" % flag_name)
+		return
 	var spec: Dictionary = _registry[flag_name]
 	if spec.has("values"):
-		assert(value in spec["values"], "Value %s not allowed for %s" % [value, flag_name])
+		if not value in spec["values"]:
+			push_error("Value %s not allowed for %s" % [value, flag_name])
+			return
 	if spec.has("min"):
 		value = clampi(int(value), int(spec["min"]), int(spec["max"]))
 	if _flags[flag_name] == value:
@@ -191,7 +199,9 @@ func check(condition: String) -> bool:
 				return false
 		return true
 	var parts := condition.split(" ", false)
-	assert(parts.size() == 3, "Bad condition: %s" % condition)
+	if parts.size() != 3:
+		push_error("Bad condition: %s" % condition)
+		return false
 	var have: Variant
 	if parts[0] == "day":
 		have = day
@@ -225,21 +235,27 @@ func check(condition: String) -> bool:
 		"<=": return have <= want
 		">": return have > want
 		"<": return have < want
-	assert(false, "Bad operator in condition: %s" % condition)
+	push_error("Bad operator in condition: %s" % condition)
 	return false
 
 
 ## Action such as "trust_farmers += 1", "watched -= 1" or "chenda_has_token = true".
 func apply(action: String) -> void:
 	var parts := action.split(" ", false)
-	assert(parts.size() == 3, "Bad action: %s" % action)
+	if parts.size() != 3:
+		push_error("Bad action: %s" % action)
+		return
 	var value: Variant = _parse_value(parts[2])
 	if parts[0].begins_with("has."):  # "has.cloth = true": give or take an item (autoload Carry)
-		assert(parts[1] == "=" and value is bool, "Bad item action: %s" % action)
+		if not (parts[1] == "=" and value is bool):
+			push_error("Bad item action: %s" % action)
+			return
 		Carry.set_has(parts[0].substr(4), value)
 		return
 	if parts[0].begins_with("choice."):  # "choice.s2_route = crew_stay": a decision of the night, not a flag
-		assert(parts[1] == "=", "Bad choice action: %s" % action)
+		if parts[1] != "=":
+			push_error("Bad choice action: %s" % action)
+			return
 		systems.get_or_add("act4", {}).get_or_add("choices", {})[parts[0].substr(7)] = value
 		flag_changed.emit(parts[0], value)  # people shown "if choice..." follow it
 		return
@@ -247,7 +263,7 @@ func apply(action: String) -> void:
 		"=": set_flag(parts[0], value)
 		"+=": add_to(parts[0], value)
 		"-=": add_to(parts[0], -value)
-		_: assert(false, "Bad operator in action: %s" % action)
+		_: push_error("Bad operator in action: %s" % action)
 
 
 func _parse_value(raw: String) -> Variant:

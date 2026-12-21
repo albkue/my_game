@@ -9,6 +9,10 @@ signal closed
 const REBINDABLE := {"interact": "Interact / talk", "journal": "Journal", "run": "Run (hold)", "read_face": "Read face"}
 const FROM_ACT_2 := ["run", "read_face"]  # keys of the court, listed once the game has reached Act 2
 
+## True while any pause menu is open. The tree is not paused (timers and tweens run on), so things that
+## move on their own (watchmen, the Act 0 dog) read this and stand still.
+static var any_open := false
+
 var active := false
 var resume_button: Button
 var hints_button: Button
@@ -58,6 +62,7 @@ func _ready() -> void:
 
 func open() -> void:
 	active = true
+	any_open = true
 	_refresh()
 	_panel.show()
 	resume_button.grab_focus()
@@ -65,9 +70,14 @@ func open() -> void:
 
 func close() -> void:
 	active = false
+	any_open = false
 	_waiting = ""
 	_panel.hide()
 	closed.emit()
+
+
+func _exit_tree() -> void:
+	any_open = false  # left to the title while open
 
 
 func _refresh() -> void:
