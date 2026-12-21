@@ -1,0 +1,17 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 5 (night raid when virendra_exposed == accused).",
+  "nodes": {
+    "start": {
+      "speaker": "Guard",
+      "text": "The minister! Where's the minister?",
+      "choices": [
+        {"text": "Lead the defence.", "tag": "Fight", "next": "after"},
+        {"text": "Lead people out through the old channels.", "if": "knows_old_channels == true", "tag": "Stealth", "next": "after"}
+      ]
+    },
+    "after": {
+      "speaker": "Leader",
+      "text": "They came for our witnesses. That means he's afraid of them. Good."
+    }
+  }
+}

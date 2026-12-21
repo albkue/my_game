@@ -1,0 +1,15 @@
+{
+  "_note": "DRAFT: sleeping mat at the survivors' camp (same pattern as a2_mat / a3_mat).",
+  "nodes": {
+    "start": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "Smoke on the reservoir. Rest, or sleep until morning.",
+      "choices": [
+        {"text": "Sleep until morning.", "time": "sleep"},
+        {"text": "Rest a while.", "if": "phase != Night", "time": 1},
+        {"text": "Not yet."}
+      ]
+    }
+  }
+}

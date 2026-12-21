@@ -1,0 +1,15 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 1 (The house, mae_srey_alive).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "The ruined river district. On the door post, a mark scratched into the wood: three lines and a circle.",
+      "next": "inner"
+    },
+    "inner": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "Three lines and a circle. She's alive. She's alive and she still remembered to leave a sign. Of course she did."
+    }
+  }
+}

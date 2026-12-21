@@ -1,0 +1,15 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 1 (The house, mae_srey died).",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "The house is empty. On the floor, the fish basket, burned at the edges. Her mother's knife by the cooking place.",
+      "next": "inner"
+    },
+    "inner": {
+      "speaker": "Chenda",
+      "inner": true,
+      "text": "Up. The fish won't sell themselves."
+    }
+  }
+}

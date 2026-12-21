@@ -293,6 +293,7 @@
    "hero": "Chenda",
    "systems": [],
    "scene": "res://scenes/world/survivors_camp.tscn",
+   "end_dialogue": "a5_act_end",
    "wrong_link": "That doesn't fit. Look at what proves who burned the city.",
    "risk_meter": {
     "flag": "chenda_anger",

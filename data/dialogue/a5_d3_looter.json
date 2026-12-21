@@ -1,0 +1,30 @@
+{
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 3 (looter & palace sight).",
+  "nodes": {
+    "start": {
+      "speaker": "Looter",
+      "text": "Out of the way, girl. This house is mine now.",
+      "choices": [
+        {"text": "The Cham are two streets away. They hang looters.", "tag": "Talk", "next": "talk"},
+        {"text": "Stand your ground with the knife.", "tag": "Fight", "next": "fight"},
+        {"text": "Slip past unseen.", "tag": "Stealth", "next": "palace"}
+      ]
+    },
+    "talk": {
+      "speaker": "Looter",
+      "text": "...Liar.",
+      "next": "palace"
+    },
+    "fight": {
+      "speaker": "",
+      "text": "Short struggle. He drops his bundle and runs into the smoke.",
+      "next": "palace"
+    },
+    "palace": {
+      "speaker": "Chenda",
+      "inner": true,
+      "card": "a5_house_untouched",
+      "text": "Every house on this street is burned except one. That's not luck. Luck doesn't have guards."
+    }
+  }
+}
