@@ -10,6 +10,7 @@ signal part_finished(next_id: String)  # "" when the night is over
 
 const Act4Rules := preload("res://scenes/systems/act4_rules.gd")
 const LIGHT := {"Evening": 3, "Night": 4, "Morning": 0}  # the phase whose light the part uses (no time passes)
+const FireEffects := preload("res://scenes/world/fire_effects.gd")
 const FALLBACK_SCENE := "res://scenes/world/river_district.tscn"  # the last part's place, when the night is over
 
 var runner: Node  # the act runner of the district
@@ -104,6 +105,21 @@ func start() -> void:
 	await _play(part, spec)
 
 
+## Burning places of the part (data/segments/act4.json "fire"); an empty list puts the fires out.
+func _set_fire(sources: Array) -> void:
+	var old := world.get_node_or_null("Fire")
+	if old != null:
+		world.remove_child(old)
+		old.queue_free()
+	if sources.is_empty():
+		return
+	var fire := Node3D.new()
+	fire.name = "Fire"
+	fire.set_script(FireEffects)
+	world.add_child(fire)
+	fire.setup(sources)
+
+
 func _play(part: Dictionary, spec: Dictionary) -> void:
 	var player: CharacterBody3D = world.player
 	player.frozen = true
@@ -111,6 +127,7 @@ func _play(part: Dictionary, spec: Dictionary) -> void:
 	player.set_hero(night()["hero"])
 	night()["last_scene"] = spec["scene"]
 	GameState.set_phase(LIGHT[spec.get("light", "Night")])
+	_set_fire(spec.get("fire", []))
 	player.position = world.zone_of(spec["zone"])
 	player.snap_camera()
 	var title: Array = spec["title"]
