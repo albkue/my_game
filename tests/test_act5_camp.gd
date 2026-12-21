@@ -91,6 +91,23 @@ func _test_camp_panel_ui() -> void:
 	_check(panel.active == false, "CampPanel closes on confirm")
 	_check(int(Camp.state()["water"]) > before_water, "confirming CampPanel applies companion tasks")
 
+	# QA-05 regression: on Day 5, the Camp table interactable reopens CampPanel and applies one assignment.
+	GameState.sleep()  # Day 5
+	var table: Node3D = null
+	for child in _camp.get_children():
+		if child.get("action") == "camp":
+			table = child
+			break
+	_check(table != null, "Day 5: Camp table interactable exists on map")
+	if table != null:
+		_check(Camp.can_assign_today(), "Day 5: can assign before opening Camp table")
+		_camp.runner.activate(table)
+		await get_tree().process_frame
+		_check(panel.active == true, "Day 5: activating Camp table opens CampPanel")
+		panel._confirm.pressed.emit()
+		await get_tree().process_frame
+		_check(not Camp.can_assign_today(), "Day 5: confirming Camp table locks today's assignment")
+
 
 func _test_cutaway_and_capture() -> void:
 	var roof := Node3D.new()

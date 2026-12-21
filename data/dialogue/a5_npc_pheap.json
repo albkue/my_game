@@ -1,0 +1,12 @@
+{
+  "_note": "DRAFT: camp conversation with Pheap (Act 5, survivors' camp). Expand with full writer lines later.",
+  "nodes": {
+    "start": {
+      "speaker": "Pheap",
+      "text": "We brought what grain we could carry. Assign me at the table and I will stretch it.",
+      "choices": [
+        {"text": "Thank you, Pheap."}
+      ]
+    }
+  }
+}

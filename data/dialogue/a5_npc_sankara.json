@@ -1,0 +1,12 @@
+{
+  "_note": "DRAFT: camp conversation with Sankara (Act 5, survivors' camp). Expand with full writer lines later.",
+  "nodes": {
+    "start": {
+      "speaker": "Sankara",
+      "text": "Words carry farther than spears if we speak with proof. Use the table when you want counsel.",
+      "choices": [
+        {"text": "We will speak when we are ready."}
+      ]
+    }
+  }
+}

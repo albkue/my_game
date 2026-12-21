@@ -1,0 +1,12 @@
+{
+  "_note": "DRAFT: camp conversation with Rith (Act 5, survivors' camp). Expand with full writer lines later.",
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "text": "The old reservoir still holds water, if we ration it. Tell me what you need done at the camp table.",
+      "choices": [
+        {"text": "Keep watching the water."}
+      ]
+    }
+  }
+}

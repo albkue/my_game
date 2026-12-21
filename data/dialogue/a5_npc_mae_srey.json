@@ -1,0 +1,12 @@
+{
+  "_note": "DRAFT: camp conversation with Mae Srey (Act 5, survivors' camp). Expand with full writer lines later.",
+  "nodes": {
+    "start": {
+      "speaker": "Mae Srey",
+      "text": "The pot is thin today, but everyone still eats together. Set my work at the table when dawn comes.",
+      "choices": [
+        {"text": "I will."}
+      ]
+    }
+  }
+}

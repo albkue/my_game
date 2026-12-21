@@ -1,0 +1,12 @@
+{
+  "_note": "DRAFT: camp conversation with Kosal (Act 5, survivors' camp). Expand with full writer lines later.",
+  "nodes": {
+    "start": {
+      "speaker": "Kosal",
+      "text": "The lean-tos will not stop rain forever, but I can brace them while we have timber.",
+      "choices": [
+        {"text": "Keep the shelters standing."}
+      ]
+    }
+  }
+}
