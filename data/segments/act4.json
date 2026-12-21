@@ -1,5 +1,5 @@
 {
- "_note": "Act 4: the parts of the night, in order (vault 09-Game/Act 4/Night of Fire Mechanics, section 2). A part: id, segment, who (rith, bopha, kosal, chenda), an optional 'if', and 'at': where it is played for the character's position at the start of the night (Act4Rules.start positions; '*' suits all): scene, zone (where the player begins), title (card: name and place), light (Evening, Night or Morning: the phase whose light is used; no time passes), goal ({'reach': zone} or none: the part ends when its steps are done), optional timer ({'seconds', 'on_fail'}), steps (as an event's: dialogue, scene, set, if). 'placeholder': true marks a place that stands in for a map that does not exist yet (the reservoir road). Segment 1 has its dialogue (slice 3); the other segments get theirs with their slice.",
+ "_note": "Act 4: the parts of the night, in order (vault 09-Game/Act 4/Night of Fire Mechanics, section 2). A part: id, segment, who (rith, bopha, kosal, chenda), an optional 'if', and 'at': where it is played for the character's position at the start of the night (Act4Rules.start positions; '*' suits all): scene, zone (where the player begins), title (card: name and place), light (Evening, Night or Morning: the phase whose light is used; no time passes), goal ({'reach': zone} or none: the part ends when its steps are done), optional timer ({'seconds', 'on_fail'}), steps (as an event's: dialogue, scene, set, if). 'placeholder': true marks a place that stands in for a map that does not exist yet (the reservoir road). Segment 1 has its dialogue (slice 3); segments 2 to 5 have skeleton dialogue for the author. A goal may be {'reach': zone}, {'when': condition} or {'wait': seconds}; 'after' steps play after the goal.",
  "parts": [
   {
    "id": "s1_rith",
@@ -330,7 +330,7 @@
      ],
      "light": "Night",
      "goal": {
-      "when": "choice.s2_order == obey or choice.s2_order == pretend or choice.s2_order == refuse and knows_old_channels == false and trust_crew < 1 or rith_signed == false and water_gate == closed or choice.s2_route == crew_stay or choice.s2_route == crew_run or choice.s2_route == channels or choice.s2_route == alone_try or choice.s2_route == alone_leave"
+      "when": "choice.s2_order == obey or choice.s2_order == pretend or choice.s2_order == refuse and knows_old_channels == false and trust_crew < 1 or rith_signed == false and ledger_hidden_with == khim or choice.s2_route == crew_stay or choice.s2_route == crew_run or choice.s2_route == channels or choice.s2_route == alone_try or choice.s2_route == alone_leave"
      },
      "steps": [
       {
@@ -351,7 +351,7 @@
       },
       {
        "dialogue": "a4_s2_guarded",
-       "if": "rith_signed == false and water_gate == closed"
+       "if": "rith_signed == false and ledger_hidden_with == khim"
       }
      ],
      "timer": {
@@ -370,7 +370,7 @@
      ],
      "light": "Night",
      "goal": {
-      "when": "water_gate == closed or choice.s2_route == crew_stay or choice.s2_route == crew_run or choice.s2_route == channels or choice.s2_route == alone_try or choice.s2_route == alone_leave"
+      "when": "ledger_hidden_with == khim and name_state == delivered or ledger_hidden_with == khim and wall_state == guarded or ledger_hidden_with == khim and wall_state == guarded_repaired or choice.s2_route == crew_stay or choice.s2_route == crew_run or choice.s2_route == channels or choice.s2_route == alone_try or choice.s2_route == alone_leave"
      },
      "steps": [
       {
@@ -378,7 +378,7 @@
       },
       {
        "dialogue": "a4_s2_guarded",
-       "if": "water_gate == closed"
+       "if": "ledger_hidden_with == khim and name_state == delivered or ledger_hidden_with == khim and wall_state == guarded or ledger_hidden_with == khim and wall_state == guarded_repaired"
       }
      ],
      "timer": {
@@ -404,10 +404,28 @@
       "The embankment, midnight"
      ],
      "light": "Night",
-     "goal": {
-      "reach": "weak_section"
-     },
-     "steps": []
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s3_boats"
+      },
+      {
+       "dialogue": "a4_s3_indra_full",
+       "if": "told_indra_gate == full"
+      },
+      {
+       "dialogue": "a4_s3_indra_vague",
+       "if": "told_indra_gate == vague"
+      },
+      {
+       "dialogue": "a4_s3_repaired",
+       "if": "wall_state == repaired"
+      },
+      {
+       "dialogue": "a4_s3_guarded_repaired",
+       "if": "wall_state == guarded_repaired"
+      }
+     ]
     },
     "embankment_guards": {
      "scene": "res://scenes/world/work_site.tscn",
@@ -417,10 +435,23 @@
       "The embankment, midnight"
      ],
      "light": "Night",
-     "goal": {
-      "reach": "weak_section"
-     },
-     "steps": []
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s3_boats"
+      },
+      {
+       "dialogue": "a4_s3_indra_full",
+       "if": "told_indra_gate == full"
+      },
+      {
+       "dialogue": "a4_s3_indra_vague",
+       "if": "told_indra_gate == vague"
+      },
+      {
+       "dialogue": "a4_s3_guarded"
+      }
+     ]
     },
     "feast": {
      "scene": "res://scenes/world/work_site.tscn",
@@ -430,10 +461,26 @@
       "The feast, midnight"
      ],
      "light": "Night",
-     "goal": {
-      "reach": "weak_section"
-     },
-     "steps": []
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s3_boats"
+      },
+      {
+       "dialogue": "a4_s3_indra_full",
+       "if": "told_indra_gate == full"
+      },
+      {
+       "dialogue": "a4_s3_indra_vague",
+       "if": "told_indra_gate == vague"
+      },
+      {
+       "dialogue": "a4_s3_feast"
+      },
+      {
+       "dialogue": "a4_s3_feast_search"
+      }
+     ]
     },
     "camp": {
      "scene": "res://scenes/world/work_site.tscn",
@@ -444,9 +491,80 @@
      ],
      "light": "Night",
      "goal": {
-      "reach": "weak_section"
+      "when": "choice.s3_kosal == lead_away or choice.s3_hold == done"
      },
-     "steps": []
+     "steps": [
+      {
+       "dialogue": "a4_s3_boats"
+      },
+      {
+       "dialogue": "a4_s3_indra_full",
+       "if": "told_indra_gate == full"
+      },
+      {
+       "dialogue": "a4_s3_indra_vague",
+       "if": "told_indra_gate == vague"
+      },
+      {
+       "dialogue": "a4_s3_camp_embankment"
+      },
+      {
+       "scene": "go:embankment_west"
+      },
+      {
+       "dialogue": "a4_s3_weak"
+      },
+      {
+       "dialogue": "a4_s3_camp",
+       "if": "choice.s3_kosal == lead_away"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s3_thon",
+   "segment": 3,
+   "who": "kosal",
+   "if": "kosal_alive == true and thon_state == redeemed and wall_state == weak or kosal_alive == true and thon_state == redeemed and wall_state == guarded",
+   "at": {
+    "*": {
+     "scene": "res://scenes/world/work_site.tscn",
+     "zone": "embankment_west",
+     "title": [
+      "Kosal",
+      "The embankment, midnight"
+     ],
+     "light": "Night",
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s3_thon"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s3_cross",
+   "segment": 3,
+   "who": "kosal",
+   "if": "rith_at_river == true and kosal_alive == true",
+   "at": {
+    "*": {
+     "scene": "res://scenes/world/work_site.tscn",
+     "zone": "river_gate",
+     "title": [
+      "Kosal",
+      "The burning landing, midnight"
+     ],
+     "light": "Night",
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s3_cross_rith"
+      }
+     ]
     }
    }
   },
@@ -464,10 +582,12 @@
       "The river district, the fire"
      ],
      "light": "Night",
-     "goal": {
-      "reach": "reeds_edge"
-     },
-     "steps": []
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s4_home"
+      }
+     ]
     },
     "palace_sankara": {
      "scene": "res://scenes/world/palace_district.tscn",
@@ -480,7 +600,11 @@
      "goal": {
       "reach": "town_gate"
      },
-     "steps": []
+     "steps": [
+      {
+       "dialogue": "a4_s4_palace_sankara"
+      }
+     ]
     },
     "palace_virendra": {
      "scene": "res://scenes/world/palace_district.tscn",
@@ -490,10 +614,16 @@
       "A quiet corridor, the fire"
      ],
      "light": "Night",
-     "goal": {
-      "reach": "town_gate"
-     },
-     "steps": []
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s4_informant"
+      },
+      {
+       "dialogue": "a4_s4_untouched",
+       "if": "neary_ally == true or leakena_ally == true or kanha_ally == true"
+      }
+     ]
     },
     "shrine": {
      "scene": "res://scenes/world/palace_district.tscn",
@@ -504,9 +634,17 @@
      ],
      "light": "Night",
      "goal": {
-      "reach": "town_gate"
+      "when": "choice.s4_shrine_ok == true or choice.s4_shrine_ok == false"
      },
-     "steps": []
+     "steps": [
+      {
+       "dialogue": "a4_s4_shrine"
+      },
+      {
+       "dialogue": "a4_s4_shrine_leakena",
+       "if": "leakena_ally == true"
+      }
+     ]
     },
     "quarters": {
      "scene": "res://scenes/world/palace_district.tscn",
@@ -516,10 +654,162 @@
       "The dancers' quarters, the fire"
      ],
      "light": "Night",
-     "goal": {
-      "reach": "town_gate"
-     },
-     "steps": []
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s4_quarters"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s4_sankara",
+   "segment": 4,
+   "who": "bopha",
+   "if": "bopha_alive == true",
+   "at": {
+    "palace_sankara": {
+     "scene": "res://scenes/world/palace_district.tscn",
+     "zone": "town_gate",
+     "title": [
+      "Bopha",
+      "The outer gate, the fire"
+     ],
+     "light": "Night",
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s4_sankara_choice"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s4_warned",
+   "segment": 4,
+   "who": "bopha",
+   "if": "palace_warned == true and bopha_alive == true",
+   "at": {
+    "*": {
+     "scene": "res://scenes/world/palace_district.tscn",
+     "zone": "temple_east_gate",
+     "title": [
+      "Bopha",
+      "The road to the temple, the fire"
+     ],
+     "light": "Night",
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s4_warned"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s4_cross",
+   "segment": 4,
+   "who": "bopha",
+   "if": "bopha_to_river == true and rith_at_river == true or bopha_to_river == true and kosal_at_river == true",
+   "at": {
+    "*": {
+     "scene": "res://scenes/world/river_district.tscn",
+     "zone": "landing",
+     "title": [
+      "Bopha",
+      "The river district, in the smoke"
+     ],
+     "light": "Night",
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s4_cross"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s4_chenda_lost",
+   "segment": 4,
+   "who": "bopha",
+   "if": "bopha_to_river == true",
+   "at": {
+    "*": {
+     "scene": "res://scenes/world/river_district.tscn",
+     "zone": "landing",
+     "title": [
+      "Bopha",
+      "The river district, in the smoke"
+     ],
+     "light": "Night",
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s4_chenda_lost"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s4_moat",
+   "segment": 4,
+   "who": "chenda",
+   "at": {
+    "*": {
+     "scene": "res://scenes/world/river_district.tscn",
+     "zone": "landing",
+     "title": [
+      "The moat",
+      "The attackers reach it"
+     ],
+     "light": "Night",
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s4_moat_low",
+       "if": "moat_night == low"
+      },
+      {
+       "dialogue": "a4_s4_moat_normal",
+       "if": "moat_night == normal"
+      },
+      {
+       "dialogue": "a4_s4_moat_high",
+       "if": "moat_night == high"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s4_mae_srey",
+   "segment": 4,
+   "who": "chenda",
+   "at": {
+    "*": {
+     "scene": "res://scenes/world/river_district.tscn",
+     "zone": "landing",
+     "title": [
+      "The river",
+      "The fire"
+     ],
+     "light": "Night",
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s4_mae_srey_alive",
+       "if": "mae_srey_alive == true"
+      },
+      {
+       "dialogue": "a4_s4_mae_srey_dead",
+       "if": "mae_srey_alive == false"
+      }
+     ]
     }
    }
   },
@@ -529,16 +819,72 @@
    "who": "rith",
    "if": "rith_alive == true",
    "at": {
-    "*": {
+    "reservoir_far": {
      "scene": "res://scenes/world/canal_district.tscn",
-     "zone": "gate_house",
+     "zone": "rith_house",
+     "title": [
+      "Rith",
+      "The reservoir road, dawn"
+     ],
+     "light": "Morning",
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s5_rith_reservoir"
+      },
+      {
+       "dialogue": "a4_s5_rith_complicit",
+       "if": "rith_complicit == true"
+      }
+     ]
+    },
+    "gate_house": {
+     "scene": "res://scenes/world/canal_district.tscn",
+     "zone": "channel_mouth",
      "title": [
       "Rith",
       "The old channel, dawn"
      ],
      "light": "Morning",
      "goal": {},
-     "steps": []
+     "steps": [
+      {
+       "dialogue": "a4_s5_rith_channels",
+       "if": "knows_old_channels == true"
+      },
+      {
+       "dialogue": "a4_s5_rith_plain",
+       "if": "knows_old_channels == false"
+      },
+      {
+       "dialogue": "a4_s5_rith_complicit",
+       "if": "rith_complicit == true"
+      }
+     ]
+    },
+    "canal": {
+     "scene": "res://scenes/world/canal_district.tscn",
+     "zone": "channel_mouth",
+     "title": [
+      "Rith",
+      "The old channel, dawn"
+     ],
+     "light": "Morning",
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s5_rith_channels",
+       "if": "knows_old_channels == true"
+      },
+      {
+       "dialogue": "a4_s5_rith_plain",
+       "if": "knows_old_channels == false"
+      },
+      {
+       "dialogue": "a4_s5_rith_complicit",
+       "if": "rith_complicit == true"
+      }
+     ]
     }
    }
   },
@@ -557,7 +903,11 @@
      ],
      "light": "Morning",
      "goal": {},
-     "steps": []
+     "steps": [
+      {
+       "dialogue": "a4_s5_bopha"
+      }
+     ]
     }
    }
   },
@@ -576,7 +926,88 @@
      ],
      "light": "Morning",
      "goal": {},
-     "steps": []
+     "steps": [
+      {
+       "dialogue": "a4_s5_kosal"
+      },
+      {
+       "dialogue": "a4_s5_kosal_vichet",
+       "if": "thon_alive == false and vichet_safe == true"
+      },
+      {
+       "dialogue": "a4_s5_khim_gate",
+       "if": "khim_alive == false"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s5_virendra",
+   "segment": 5,
+   "who": "bopha",
+   "if": "bopha_alive == true",
+   "at": {
+    "*": {
+     "scene": "res://scenes/world/canal_district.tscn",
+     "zone": "virendra_gate",
+     "title": [
+      "Bopha",
+      "Lord Virendra's gate, dawn"
+     ],
+     "light": "Morning",
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s5_virendra"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s5_virendra_kosal",
+   "segment": 5,
+   "who": "kosal",
+   "if": "bopha_alive == false and kosal_alive == true",
+   "at": {
+    "*": {
+     "scene": "res://scenes/world/canal_district.tscn",
+     "zone": "virendra_gate",
+     "title": [
+      "Kosal",
+      "Lord Virendra's gate, dawn"
+     ],
+     "light": "Morning",
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s5_virendra"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s5_virendra_rith",
+   "segment": 5,
+   "who": "rith",
+   "if": "bopha_alive == false and kosal_alive == false and rith_alive == true",
+   "at": {
+    "*": {
+     "scene": "res://scenes/world/canal_district.tscn",
+     "zone": "virendra_gate",
+     "title": [
+      "Rith",
+      "Lord Virendra's gate, dawn"
+     ],
+     "light": "Morning",
+     "goal": {},
+     "steps": [
+      {
+       "dialogue": "a4_s5_virendra"
+      }
+     ]
     }
    }
   },
@@ -593,8 +1024,19 @@
       "The river bank, dawn"
      ],
      "light": "Morning",
-     "goal": {},
-     "steps": []
+     "goal": {
+      "wait": 60
+     },
+     "steps": [
+      {
+       "dialogue": "a4_s5_chenda_open"
+      }
+     ],
+     "after": [
+      {
+       "dialogue": "a4_s5_chenda"
+      }
+     ]
     }
    }
   }

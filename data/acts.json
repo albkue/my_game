@@ -312,7 +312,8 @@
     {
      "text": "Lord Virendra: {virendra_exposed}."
     }
-   ]
+   ],
+   "end_dialogue": "a4_act_end"
   },
   "5": {
    "name": "Ashes",

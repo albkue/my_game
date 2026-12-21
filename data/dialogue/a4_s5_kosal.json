@@ -1,0 +1,19 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 5 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 5; contract: 09-Game/Act 4/Segment 5 Dialogue Spec.md. Dawn, Kosal alive: on the broken embankment or at the temple, carrying Mok on his back.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[On the broken embankment, Kosal carries Mok on his back.]",
+      "next": "m"
+    },
+    "m": {
+      "speaker": "Mok",
+      "text": "[Put me down. You're wounded.]",
+      "next": "k"
+    },
+    "k": {
+      "speaker": "Kosal",
+      "text": "[So are you. We'll limp together.]"
+    }
+  }
+}

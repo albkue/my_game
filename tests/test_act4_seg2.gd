@@ -70,7 +70,7 @@ func _open(flags: Array, picks: Array = []) -> void:
 		done.append(part["id"])
 	Seg.night()["done"] = done
 	Seg.night()["part"] = _part
-	Seg.settle()
+	Seg.settle(1)  # the night as it stands after the dusk
 	_scene = load(Seg.current_scene()).instantiate()
 	add_child(_scene)
 	await _drive(picks, func() -> bool: return not _scene.player.frozen or _part_done())

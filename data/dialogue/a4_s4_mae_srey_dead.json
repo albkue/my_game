@@ -1,0 +1,9 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 4 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 4; contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md. Mae Srey dies: the family house burns. No figure is shown; the camera stays on the empty fish basket at the top of the ladder.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[The family house burns. No one is shown. The camera stays on the empty fish basket at the top of the ladder.]"
+    }
+  }
+}

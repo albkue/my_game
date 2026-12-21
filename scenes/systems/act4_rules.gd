@@ -30,6 +30,18 @@ const CHOICES := {
 	"s4_shrine_ok": [true, false],
 }
 
+## The segment after which each output is settled. The rules read the whole night, with the default for a choice not
+## yet made; `resolve(flags, choices, through)` keeps the flags of later segments at their defaults, so a character
+## does not die in the flags before the segment that shows it (a dead Bopha would lose her own segment).
+const FLAG_SEGMENT := {
+	"truth_count": 0, "palace_warned": 1, "ledger_hidden_with": 1, "water_gate": 2, "rith_alive": 2, "rith_complicit": 2,
+	"rith_warned_family": 2, "rith_at_river": 2, "moat_night": 2, "embankment": 3, "kosal_alive": 3, "workers_saved": 3,
+	"thon_alive": 3, "kosal_at_river": 3, "bopha_alive": 4, "sankara_alive": 4, "bopha_to_river": 4, "mae_srey_alive": 4,
+	"refugees": 4, "kanha_alive": 5, "dara_alive": 5, "khim_alive": 5, "ta_som_alive": 5, "virendra_exposed": 5,
+}
+## The segment in which each evidence card is found.
+const CARD_SEGMENT := {"order": 2, "men_at_gate": 2, "heng_gave_order": 2, "boy_guided_boats": 3, "breach_prepared": 3, "house_untouched": 4}
+
 static var _defaults := {}
 
 
@@ -126,7 +138,7 @@ static func routes(flags: Dictionary) -> Array[String]:
 
 ## The whole night. Returns {"flags": the Act 4 flags it writes, "cards": ids, "fates": {name: {alive, cause}},
 ## "severity": 0 to 3, "start": start(), "reasons": rule ids that fired}.
-static func resolve(flags: Dictionary, choices: Dictionary) -> Dictionary:
+static func resolve(flags: Dictionary, choices: Dictionary, through := 5) -> Dictionary:
 	var f := _full(flags)
 	var st := start(f)
 	var pos: Dictionary = st["positions"]
@@ -274,6 +286,9 @@ static func resolve(flags: Dictionary, choices: Dictionary) -> Dictionary:
 	out["refugees"] = clampi(refugees, 0, MAX_REFUGEES)
 
 	# The named fates that no scene sets (R9).
+	out["bopha_to_river"] = out["bopha_alive"] and bopha_to_river  # she runs for the river district: the crossing in the smoke
+	out["kosal_at_river"] = kosal_at_river
+	out["rith_at_river"] = rith_at_river  # Rith is free and alive in the river district: the crossings can happen
 	out["mae_srey_alive"] = f["name_state"] == "carried_home" or out["rith_warned_family"] or out["embankment"] == "breached_late"
 	out["thon_alive"] = thon_alive
 	out["khim_alive"] = wall == "guarded" or wall == "guarded_repaired"
@@ -294,6 +309,14 @@ static func resolve(flags: Dictionary, choices: Dictionary) -> Dictionary:
 		exposed = "suspected"
 	out["virendra_exposed"] = exposed
 
+	if through < 5:  # the night is only settled as far as it has been played
+		var lost: bool = out["ledger_hidden_with"] == "lost" and through < 4
+		for key: String in FLAG_SEGMENT:
+			if int(FLAG_SEGMENT[key]) > through:
+				out[key] = defaults()[key]
+		if lost:
+			out["ledger_hidden_with"] = f["ledger_hidden_with"]  # it is lost with Sankara in segment 4, not before
+		cards = cards.filter(func(card_id: String) -> bool: return int(CARD_SEGMENT[card_id]) <= through)
 	var fates := {}
 	for who: String in ["rith", "bopha", "kosal", "mae_srey", "thon", "sankara", "ta_som", "dara", "khim", "kanha"]:
 		fates[who] = out["%s_alive" % who]

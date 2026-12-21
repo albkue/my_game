@@ -1,0 +1,29 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 3 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 3; contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. Thon redeemed and a section can fall (wall_state weak or guarded), Kosal alive: Thon pulls Kosal back and is caught under the stones. The rules set thon_alive = false. His last words are the script's.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[A section of facing tears loose above Kosal. Thon pulls him back and is caught under the falling stone.]",
+      "next": "k1"
+    },
+    "k1": {
+      "speaker": "Kosal",
+      "text": "[Master! Master!]",
+      "next": "t1"
+    },
+    "t1": {
+      "speaker": "Master Thon",
+      "text": "[(very quietly) Vichet. You promised.]",
+      "next": "k2"
+    },
+    "k2": {
+      "speaker": "Kosal",
+      "text": "[I promised.]",
+      "next": "t2"
+    },
+    "t2": {
+      "speaker": "Master Thon",
+      "text": "[Stone remembers. Tell it I came back.]"
+    }
+  }
+}

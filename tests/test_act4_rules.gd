@@ -24,6 +24,7 @@ func _ready() -> void:
 	_test_exposure()
 	_test_saved_sets()
 	_test_game_state()
+	_test_through()
 	_test_properties()
 	get_tree().quit(1 if _failed else 0)
 
@@ -315,6 +316,23 @@ func _test_game_state() -> void:
 	_check(from_game["name_state"] == "carried_home" and from_game.size() == Rules.defaults().size(), "from_game_state carries every registered flag")
 	_check(Rules.start(from_game)["truth_count"] == 2, "start() works on the game's own flags")
 	GameState.reset()
+
+
+# ------------------------------------------------------------------------------------- the night as far as it was played
+
+func _test_through() -> void:
+	var informant := {"bopha_informant": true}
+	_check(Rules.resolve(informant, {}, 3)["flags"]["bopha_alive"] == true, "through segment 3: Bopha is still alive (her scene has not been played)")
+	_check(Rules.resolve(informant, {}, 4)["flags"]["bopha_alive"] == false, "through segment 4: she is dead")
+	var weak := {"wall_state": "weak", "workers_trust": 0}
+	_check(Rules.resolve(weak, {"s3_kosal": "hold"}, 2)["flags"]["kosal_alive"] == true and Rules.resolve(weak, {"s3_kosal": "hold"}, 3)["flags"]["kosal_alive"] == false, "Kosal dies only once segment 3 is over")
+	_check(Rules.resolve({"moat_state": "normal"}, {"s2_route": "alone_leave"}, 1)["flags"]["moat_night"] == "normal" and Rules.resolve({"moat_state": "normal"}, {"s2_route": "alone_leave"}, 2)["flags"]["moat_night"] == "low", "the night moat keeps its default until segment 2 is over")
+	_check(Rules.resolve({"name_state": "delivered", "ledger_state": "passed", "ledger_hidden_with": "sankara"}, {"s4_sankara": "follow"}, 3)["flags"]["ledger_hidden_with"] == "sankara", "the ledger is lost with Sankara only in segment 4")
+	_check(Rules.resolve({"name_state": "delivered", "ledger_state": "passed", "ledger_hidden_with": "sankara"}, {"s4_sankara": "follow"}, 4)["flags"]["ledger_hidden_with"] == "lost", "the ledger is lost with Sankara after segment 4")
+	_check(Rules.resolve({"told_indra_gate": "full"}, {}, 2)["cards"].is_empty() and Rules.resolve({"told_indra_gate": "full"}, {}, 3)["cards"].has("boy_guided_boats"), "a card is found in its own segment, not before")
+	_check(Rules.resolve({}, {"s2_route": "alone_try"}, 1)["flags"]["rith_alive"] == true and Rules.resolve({}, {"s2_route": "alone_try"}, 2)["flags"]["rith_alive"] == false, "Rith dies in segment 2")
+	_check(Rules.resolve({"knows_old_channels": true}, {"s2_route": "channels"}, 4)["flags"]["ta_som_alive"] == true and Rules.resolve({"knows_old_channels": true}, {"s2_route": "channels"})["flags"]["ta_som_alive"] == false, "Ta Som dies at dawn only")
+	_check(Rules.resolve({"ledger_state": "passed", "name_state": "delivered", "wall_state": "repaired"}, {})["flags"]["virendra_exposed"] == "accused" and Rules.resolve({"ledger_state": "passed", "name_state": "delivered", "wall_state": "repaired"}, {}, 4)["flags"]["virendra_exposed"] == "none", "Virendra is exposed at dawn only")
 
 
 # ------------------------------------------------------------------------------------- properties

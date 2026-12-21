@@ -1,0 +1,9 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 5 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 5; contract: 09-Game/Act 4/Segment 5 Dialogue Spec.md. Virendra is seen once, from a distance, by whoever is closest: at the gate of his untouched compound with his guard behind him, watching the city burn. He does not move and does not speak: stage directions only.",
+  "nodes": {
+    "start": {
+      "speaker": "",
+      "text": "[At the gate of his untouched compound, Lord Virendra stands with his private guard behind him, watching the city burn. He does not move. He does not speak. He looks almost sad.]"
+    }
+  }
+}

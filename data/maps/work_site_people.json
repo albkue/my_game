@@ -281,6 +281,32 @@
       "kind": "object",
       "action": "tap",
       "point": "solid"
+    },
+    {
+      "name": "Stone pile",
+      "tile": [
+        53,
+        31
+      ],
+      "kind": "object",
+      "action": "stone_take",
+      "acts": [
+        4
+      ],
+      "show_if": "choice.s3_kosal == hold and choice.s3_hold != done"
+    },
+    {
+      "name": "The gap",
+      "tile": [
+        62,
+        31
+      ],
+      "kind": "object",
+      "action": "stone_place",
+      "acts": [
+        4
+      ],
+      "show_if": "choice.s3_kosal == hold and choice.s3_hold != done"
     }
   ],
   "sealed": [

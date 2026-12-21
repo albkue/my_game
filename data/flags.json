@@ -351,6 +351,21 @@
       "default": true,
       "set_in": "act4"
     },
+    "rith_at_river": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act4"
+    },
+    "bopha_to_river": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act4"
+    },
+    "kosal_at_river": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act4"
+    },
     "rith_complicit": {
       "type": "bool",
       "default": false,

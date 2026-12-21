@@ -1,0 +1,10 @@
+{
+  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 3 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 3; contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. The pile of stones has nothing left to carry (holding alone: the pile has one stone).",
+  "nodes": {
+    "start": {
+      "speaker": "Kosal",
+      "text": "[There is nothing left on the pile.]",
+      "inner": true
+    }
+  }
+}

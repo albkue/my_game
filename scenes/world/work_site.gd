@@ -78,6 +78,8 @@ func _ready() -> void:
 	build_common(player_start)
 	_update_sealed()
 	_update_relief()
+	if GameState.act == 4 and GameState.systems.get("act4", {}).get("part", "") == "s3_kosal":
+		_add_night_boats()
 	GameState.flag_changed.connect(_on_relief_flag)
 	_begin_story()
 
@@ -199,8 +201,9 @@ func _begin_story() -> void:
 	await runner.run_story()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	_keep_labels_off_the_hud()
+	_process_boats(delta)
 	if player == null or player.frozen or _busy or dialogue_box.active:
 		return
 	if GameState.act == 3 and _repair_left == 0 and int(GameState.get_flag("wall_watch")) >= 5 and player.position.x > 45.5 and player.position.z > 30.5 and player.position.z < 34.0:
@@ -246,6 +249,10 @@ func run_action(thing: Node) -> Dictionary:
 		_mend(thing)
 		return {"time": 0, "sleep": false}
 	match thing.action:
+		"stone_take":
+			await _night_take_stone()
+		"stone_place":
+			await _night_place_stone()
 		"tap":
 			Sfx.play("ring" if thing.point == "hollow" else "thud")
 			await dialogue_box.play("a3_tap_%s" % thing.point)
@@ -355,3 +362,77 @@ func _update_world_story_details() -> void:
 
 func _water_materials() -> Array[ShaderMaterial]:
 	return [canal_water, river_water]
+
+
+# ---------------------------------------------------------------- Act 4, segment 3: the breach and the boats
+
+const NIGHT_STONES_WITH_ALLIES := 3  # stones that fill the gap when the workers stand with Kosal
+const NIGHT_STONES_ALONE := 1  # the pile holds one stone when he stands alone: the breach cannot be held
+var _boats: Array[Node3D] = []
+
+
+## Stones carried to the gap (Act 4). `systems.act4.hold` counts them; the part ends when the last one is set.
+func _hold_state() -> Dictionary:
+	return GameState.systems["act4"].get_or_add("hold", {"taken": 0, "placed": 0})
+
+
+func _stones_needed() -> int:
+	return NIGHT_STONES_WITH_ALLIES if int(GameState.get_flag("workers_trust")) >= 2 else NIGHT_STONES_ALONE
+
+
+func _night_take_stone() -> void:
+	var hold := _hold_state()
+	if Carry.has("stone"):
+		await runner.think(tr("My hands are full."))
+	elif int(hold["taken"]) >= _stones_needed():
+		await dialogue_box.play("a4_s3_pile_empty")
+	else:
+		hold["taken"] = int(hold["taken"]) + 1
+		Carry.set_has("stone", true)
+		Sfx.play("thud")
+
+
+func _night_place_stone() -> void:
+	var hold := _hold_state()
+	if not Carry.has("stone"):
+		return
+	Carry.set_has("stone", false)
+	Sfx.play("thud")
+	hold["placed"] = int(hold["placed"]) + 1
+	if int(hold["placed"]) >= _stones_needed():
+		await dialogue_box.play("a4_s3_hold_allies" if _stones_needed() == NIGHT_STONES_WITH_ALLIES else "a4_s3_hold_alone")
+		GameState.apply("choice.s3_hold = done")
+
+
+## The Cham fleet on the river (a part of the night only): dark hulls with a lantern each, moving up the river;
+## the lead boat is the first, with a figure at the bow when the boy guides it.
+func _add_night_boats() -> void:
+	var hull := StandardMaterial3D.new()
+	hull.albedo_color = Color(0.10, 0.07, 0.05)
+	for i in 6:
+		var boat := Node3D.new()
+		boat.position = Vector3(4.0 + i * 11.0, 0.05, 38.5 + (i % 3) * 3.0)
+		var body := MeshInstance3D.new()
+		body.mesh = _box(Vector3(5.0, 0.7, 1.4))
+		body.material_override = hull
+		boat.add_child(body)
+		var lantern := OmniLight3D.new()
+		lantern.position = Vector3(0, 1.4, 0)
+		lantern.light_color = Color(1.0, 0.55, 0.2)
+		lantern.omni_range = 7.0
+		boat.add_child(lantern)
+		if i == 5 and GameState.get_flag("told_indra_gate") != "none":
+			var figure := MeshInstance3D.new()  # a young man without a helmet, pointing
+			figure.mesh = _box(Vector3(0.5, 1.6, 0.5))
+			figure.material_override = hull
+			figure.position = Vector3(2.0, 1.1, 0)
+			boat.add_child(figure)
+		add_child(boat)
+		_boats.append(boat)
+
+
+func _process_boats(delta: float) -> void:
+	for boat in _boats:
+		boat.position.x += 1.2 * delta
+		if boat.position.x > 78.0:
+			boat.position.x = 2.0
