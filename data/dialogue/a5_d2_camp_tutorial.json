@@ -18,7 +18,17 @@
     },
     "reply": {
       "speaker": "Leader",
-      "text": "I want you to find food in a burning city. Stealing is a matter of who it belongs to. Most of it belongs to the dead now."
+      "text": "I want you to find food in a burning city. Stealing is a matter of who it belongs to. Most of it belongs to the dead now.",
+      "branch": [
+        {
+          "if": "reservoir_drained == true",
+          "next": "drained"
+        }
+      ]
+    },
+    "drained": {
+      "speaker": "Rith",
+      "text": "The reservoir is lower than it should be. I left them at the wheel, and it ran all night."
     }
   }
 }

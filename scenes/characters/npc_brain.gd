@@ -122,6 +122,9 @@ func _process(delta: float) -> void:
 		dist = to_player.length()
 	var near := dist < NOTICE_RADIUS
 	_noticing = move_toward(_noticing, 1.0 if near else 0.0, delta * 2.0)
+	var wary := is_wary()
+	if wary and near:
+		_say_wary_line()
 
 	if state == State.ROUTE:
 		_follow_route(delta)
@@ -133,7 +136,7 @@ func _process(delta: float) -> void:
 		var heading := _goal - npc.position
 		target_yaw = atan2(heading.x, heading.z)
 	elif near and dist > 0.01:
-		target_yaw = atan2(to_player.x, to_player.z)
+		target_yaw = atan2(to_player.x, to_player.z) + (PI if wary and not speaking else 0.0)  # wary: her back to him
 	elif _glance_left > 0.0:
 		target_yaw = _rest_yaw + _glance_yaw
 	_yaw = lerp_angle(_yaw, target_yaw, 1.0 - exp(-TURN_RATE * delta))
@@ -153,7 +156,25 @@ func _process(delta: float) -> void:
 		_walk_phase += delta * WALK_SPEED * 5.0
 		figure.set_walk_cycle(_walk_phase, true)
 	else:
-		figure.idle(_time + _clock_offset, _talk)
+		figure.idle(_time + _clock_offset, _talk, 1.0 if wary and not speaking else 0.0)
+
+
+func is_wary() -> bool:
+	var rule: Variant = npc.get("wary_if")
+	return rule is String and rule != "" and GameState.check(rule)
+
+
+## A short aside as the player comes near, once a day. It blocks nothing and changes nothing.
+func _say_wary_line() -> void:
+	var line: Variant = npc.get("wary_line")
+	var world := npc.get_parent()
+	if not line is String or line == "" or world == null or world.get("hud") == null or world.dialogue_box.active:
+		return
+	var said: Dictionary = GameState.systems.get_or_add("cues", {})
+	if int(said.get(npc.display_name, 0)) == GameState.day:
+		return
+	said[npc.display_name] = GameState.day
+	world.hud.caption(npc.display_name, line)
 
 
 func _follow_route(delta: float) -> void:

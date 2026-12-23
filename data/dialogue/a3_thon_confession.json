@@ -18,7 +18,7 @@
     },
     "t1": {
       "speaker": "Thon",
-      "text": "He said it was a private matter between lords. A quarrel about water rights. Weaken the bank a little, so that one lord's men could open the gate if they had to. He said it would never be tested.",
+      "text": "He said it was a private matter between lords. A quarrel about water rights. Weaken the bank a little. He said it would never be tested.",
       "next": "st2"
     },
     "st2": {

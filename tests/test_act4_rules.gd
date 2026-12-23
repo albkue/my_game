@@ -127,7 +127,23 @@ func _test_segment2() -> void:
 	_check(_flags(crew, {"s2_route": "crew_stay"})["water_gate"] == "closed", "S2 city, crew: closed")
 	_check(not _flags(crew, {"s2_route": "crew_stay"})["rith_warned_family"], "S2 crew, stay: the family is not warned")
 	_check(_flags(crew, {"s2_route": "crew_run"})["rith_warned_family"], "S2 crew, run to the river: the family is warned")
-	_check(_flags(crew, {"s2_route": "crew_run"})["water_gate"] == "closed", "S2 crew, run: the crew closes it")
+	_check(_flags(crew, {"s2_route": "crew_run"})["water_gate"] == "half", "S2 crew, run: without him they only get it halfway")
+	# Running costs the city: the half gate drains the moat a step, unlike staying or a late closing.
+	var high := {"trust_crew": 2, "moat_state": "high"}
+	_check(_flags(high, {"s2_route": "crew_run"})["moat_night"] == "normal" and _flags(high, {"s2_route": "crew_stay"})["moat_night"] == "high",
+		"S2 crew, run: the moat drops a step; staying keeps it")
+	_check(_flags(high, {"s2_route": "crew_stay", "s2_timer_ok": false})["moat_night"] == "high", "a late closing still leaves the moat as it was")
+	# Whatever the moat held, running costs the camp one water at the start of Act 5.
+	var start_rules := load("res://scenes/systems/act5_start_rules.gd")
+	for moat: String in ["low", "normal", "high"]:
+		var flags := {"trust_crew": 2, "moat_state": moat}
+		var water := func(route: String) -> int:
+			var after: Dictionary = _flags(flags, {"s2_route": route})
+			after["truth_count"] = 2  # the same camp for both, so only the water differs
+			after["refugees"] = 2
+			return start_rules.start(after)["water_start"]
+		_check(water.call("crew_stay") - water.call("crew_run") == 1, "S2 crew, run with a %s moat: the camp starts with one water less" % moat)
+	_check(not _flags({"trust_crew": 2, "moat_state": "low"}, {"s2_route": "crew_stay"})["reservoir_drained"], "staying drains nothing")
 	_check(_flags({"knows_old_channels": true}, {"s2_route": "channels"})["water_gate"] == "closed", "S2 city, old channels: closed")
 	_check(not _flags({"knows_old_channels": true}, {"s2_route": "channels"})["rith_warned_family"], "S2 old channels: no time to warn the family")
 	var alone := _flags({}, {"s2_route": "alone_try"})
@@ -377,12 +393,13 @@ func _test_properties() -> void:
 			bad["truth"] += 1
 		if f["refugees"] < 0 or f["refugees"] > 4:
 			bad["refugees"] += 1
-		# Changing only the moat changes only the moat and the refugees.
+		# Changing only the moat changes only the moat and the refugees (and, if Rith ran from the gate, whether
+		# the reservoir paid for it instead).
 		var other: Dictionary = of.duplicate()
 		other["moat_state"] = ["low", "normal", "high"][rng.randi_range(0, 2)]
 		var f2: Dictionary = Rules.resolve(other, c)["flags"]
 		for key: String in f:
-			if key != "moat_night" and key != "refugees" and f[key] != f2[key]:
+			if key != "moat_night" and key != "refugees" and not (key == "reservoir_drained" and c.get("s2_route") == "crew_run") and f[key] != f2[key]:
 				bad["moat"] += 1
 		# Every output is a registered flag with a legal value.
 		for key: String in f:

@@ -179,7 +179,7 @@ func _test_crew() -> void:
 	_scene.runner.activate(_thing("wheel"))
 	_check(await _drive([2], func() -> bool: return _part_done()), "running to the river district leaves the wheel to the crew")
 	flags = _flags()
-	_check(_route() == "crew_run" and flags["water_gate"] == "closed" and flags["rith_warned_family"], "the crew closes it and the family is warned")
+	_check(_route() == "crew_run" and flags["water_gate"] == "half" and flags["rith_warned_family"], "the family is warned, the gate only half closed")
 
 
 func _test_channels() -> void:

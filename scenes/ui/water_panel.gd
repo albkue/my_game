@@ -49,6 +49,9 @@ func edit_gates() -> bool:
 		var point: String = Water.POINTS[g]
 		name_label.text = tr("%s gate to the %s (water %d/%d)") % [
 			tr(Water.GATES[g]), tr(point), Water.level(point), Water.MAX_LEVEL]
+		var change := Water.last_change(point)
+		if change != 0:
+			name_label.text += "  %s%d" % ["\u25b2" if change > 0 else "\u25bc", absi(change)]
 		name_label.custom_minimum_size.x = 300
 		row.add_child(name_label)
 		var group := ButtonGroup.new()
@@ -79,7 +82,10 @@ func edit_gates() -> bool:
 	_total = Label.new()
 	_body.add_child(_total)
 	var need := Label.new()
-	need.text = tr("Each place uses %d units a day. Closing a gate drains its canal bed; half-open opens stepping-stone fords.") % Water.NEED
+	need.text = tr("Each place uses %d units a day, but the record only says what leaves a gate, not what arrives. A level that falls (\u25bc) is not getting enough. 6 units cannot fill all three: choose who waits.") % Water.NEED
+	need.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if GameState.check("card.c1_dry_field == true and pheap_field_done == false"):
+		need.text += "\n" + tr("Pheap's field needs water %d (now %d).") % [Water.FIELD_WET, Water.level("field")]
 	need.add_theme_color_override("font_color", Color(0.84, 0.78, 0.66))
 	_body.add_child(need)
 	var actions := HBoxContainer.new()
@@ -105,7 +111,7 @@ func edit_gates() -> bool:
 
 func show_log() -> void:
 	_clear()
-	_title.text = tr("Water log: the official record, and what I measured myself")
+	_title.text = tr("Water log: the official record, and what I measured myself") + "   \u25bc " + tr("less arrived")
 	var table := RichTextLabel.new()
 	table.bbcode_enabled = true
 	table.fit_content = true
@@ -197,6 +203,6 @@ func _log_table() -> String:
 			var measured: String = str(int(entry["measured"][point])) if has_meas else "-"
 			var cell := "%s %d · %s %s" % [tr("record"), rec, tr("measured"), measured]
 			if has_meas and int(entry["measured"][point]) < rec:
-				cell = "[color=#ff9a62]%s[/color]" % cell
+				cell = "[color=#ff9a62]\u25bc %s[/color]" % cell  # the arrow says "less arrived" without the colour
 			lines += "[cell]%s[/cell]" % cell
 	return lines + "[/table]"

@@ -32,6 +32,8 @@ var blocks_sight: Callable = func(_p: Vector3) -> bool: return false
 ## Direction the watchman looks, on the ground plane (y = 0).
 var facing := Vector3.RIGHT
 var alert := 0.0  # 0..1: how close Rith is to being spotted
+## A man who only shows that eyes are about: a lantern, no light fan on the ground, and he never spots anyone.
+var cue_only := false
 
 var _index := 0
 var _pause := 0.0
@@ -44,7 +46,8 @@ var _mark: Label3D
 func _ready() -> void:
 	_view = Node3D.new()
 	add_child(_view)
-	_view.add_child(_cone_mesh())
+	if not cue_only:  # the fan on the ground means "he can see you here"
+		_view.add_child(_cone_mesh())
 	var lantern := SpotLight3D.new()
 	lantern.light_color = Color(1.0, 0.76, 0.38)
 	lantern.light_energy = 4.2
@@ -131,7 +134,7 @@ func _physics_process(delta: float) -> void:
 		_walk_time = 0.0
 	if _body and _body.has_method("set_walk_cycle"):
 		_body.set_walk_cycle(_walk_time, moved)
-	if target and can_see(target.global_position) and (watch_when.is_null() or watch_when.call()):
+	if not cue_only and target and can_see(target.global_position) and (watch_when.is_null() or watch_when.call()):
 		alert += delta / CATCH_SECONDS
 	else:
 		alert = maxf(alert - delta, 0.0)

@@ -29,7 +29,9 @@
         41
       ],
       "kind": "person",
-      "dialogue": "a2_sq_kitchen_paths"
+      "dialogue": "a2_sq_kitchen_paths",
+      "wary_if": "watched >= 3",
+      "wary_line": "Not here. Eyes."
     },
     {
       "name": "Trader",
@@ -68,7 +70,9 @@
       ],
       "kind": "person",
       "dialogue": "a2_gossip_b2",
-      "show_if": "day >= 3"
+      "show_if": "day >= 3",
+      "wary_if": "watched >= 3",
+      "wary_line": "Walk on, dancer. They count who stops."
     },
     {
       "name": "Sreypov",

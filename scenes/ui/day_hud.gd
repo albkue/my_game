@@ -8,6 +8,7 @@ signal back_to_title
 signal continue_pressed  # the end screen's button into the next act (acts.json "next_act")
 
 const END_BACKDROP := "res://art/ai/end_moat.png"
+const Access := preload("res://scenes/ui/access_settings.gd")
 const MOON_CYCLE := 29  # nights from one new moon to the next, as the dial counts them
 
 var time_label: Label
@@ -329,7 +330,7 @@ func caption(speaker: String, text: String) -> void:
 	caption_label.text = "%s: %s" % [tr(speaker), tr(text)] if speaker != "" else tr(text)
 	var tween := create_tween()
 	caption_label.modulate.a = 1.0
-	tween.tween_interval(3.2)
+	tween.tween_interval(Access.hold(3.2))
 	tween.tween_property(caption_label, "modulate:a", 0.0, 0.6)
 
 
@@ -460,6 +461,6 @@ func _next_toast() -> void:
 	toast_label.text = _toasts.pop_front()
 	toast_label.modulate.a = 1.0
 	var tween := create_tween()
-	tween.tween_interval(2.5)
+	tween.tween_interval(Access.hold(2.5))
 	tween.tween_property(toast_label, "modulate:a", 0.0, 0.6)
 	tween.tween_callback(_next_toast)

@@ -189,7 +189,18 @@ func _ready() -> void:
 func _on_hud_ready() -> void:
 	Water.changed.connect(_on_water_changed)
 	Water.gates_cut.connect(_on_gates_cut)
+	Water.nights_settled.connect(_on_nights_settled)
 	_on_water_changed()
+
+
+## What the night did, so the player sees that the gates worked.
+func _on_nights_settled() -> void:
+	var parts: Array[String] = []
+	for point: String in Water.POINTS:
+		var change := Water.last_change(point)
+		var arrow := "" if change == 0 else (" \u25b2" if change > 0 else " \u25bc")
+		parts.append("%s %d%s" % [tr(point), Water.level(point), arrow])
+	hud.toast(tr("Water this morning: %s") % ", ".join(parts))
 
 
 ## The drought shut something overnight: say which, so the dry canal is no surprise.
