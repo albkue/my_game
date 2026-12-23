@@ -4,23 +4,25 @@
     {
       "id": "hide_ledger",
       "text": "Hide the ledger Rith gave you",
-      "hint": "Somewhere in the dancers' quarters. Nobody should find it, even if they look.",
+      "hint": "On the evening of day 1 you will be asked where to hide it. Until then, look around the dancers' quarters.",
       "show_if": "ledger_state == passed",
       "done_if": "ledger_hidden_with != none"
     },
     {
       "id": "find_way",
       "text": "Find a way to Minister Sankara",
-      "hint": "Dancers do not request audiences. Steward Ouk keeps the door. There may be other ways in.",
+      "hint": "Start with Neary, the kitchen servant. Servants know ways into the palace.",
       "show_if": "day >= 2",
-      "done_if": "name_state != missed"
+      "done_if": "name_state != missed",
+      "target": ["Neary"]
     },
     {
       "id": "kitchen",
       "text": "Get to know the kitchen servants",
-      "hint": "The servants know paths through the palace that dancers do not.",
+      "hint": "Walk to Neary and press E.",
       "show_if": "day >= 1",
-      "done_if": "neary_ally == true"
+      "done_if": "neary_ally == true",
+      "target": ["Neary"]
     },
     {
       "id": "tip_keys",

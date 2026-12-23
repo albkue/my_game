@@ -21,7 +21,6 @@ const LAMP_PLACES: Array[Vector2] = [
 var reservoir_water: ShaderMaterial
 var camp_panel: CanvasLayer
 var _lamps: Array[OmniLight3D] = []
-var _cutaway_roofs: Array[Node3D] = []
 
 
 func _ready() -> void:
@@ -158,8 +157,6 @@ func _process(_delta: float) -> void:
 	_keep_labels_off_the_hud()
 	if player == null or player.frozen or _busy or dialogue_box.active:
 		return
-	if not _cutaway_roofs.is_empty():
-		Camp.update_cutaway(map_rows, player.position, _cutaway_roofs)
 	_run_triggers()
 
 

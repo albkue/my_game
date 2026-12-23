@@ -4,21 +4,23 @@
     {
       "id": "carve",
       "text": "Carve the king's relief",
-      "hint": "Six sections on the scaffold in the gallery before the king's viewing on the morning of day 8. The crew's help makes a section quicker.",
+      "hint": "Go to the scaffold and press E. Carve all six sections before the morning of day 8.",
       "show_if": "day >= 1",
-      "done_if": "relief_phases >= 6"
+      "done_if": "relief_phases >= 6",
+      "target": ["Scaffold"]
     },
     {
       "id": "wall",
       "text": "Find out what is wrong with the embankment",
-      "hint": "Tap the stones with your mallet. Compare a cut stone with a properly fitted one in the workshop yard.",
+      "hint": "Press E on the sample stone, then on the poorer stone, and compare them.",
       "show_if": "day >= 2",
-      "done_if": "card.t3_weak_wall == true"
+      "done_if": "card.t3_weak_wall == true",
+      "target": ["Sample stone", "Poorer stone"]
     },
     {
       "id": "thon",
       "text": "Speak to Master Thon",
-      "hint": "When you know enough, he may tell you the truth in the evening.",
+      "hint": "Master Thon calls you on the evening of day 7. Learn all you can about the wall before then.",
       "show_if": "day >= 6",
       "done_if": "day >= 8"
     },

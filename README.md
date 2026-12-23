@@ -129,6 +129,22 @@ What makes it work:
 | Left the wall weak and the workers few | Holding the breach alone costs Kosal his life |
 | Carried the name home to Mae Srey | The family house is packed and ready |
 
+### The night's outcome flags
+
+Act 5 reads these nine flags (`data/flags.json`, computed by `Act4Rules.resolve`).
+
+| Flag | Default | Meaning |
+| :--- | :--- | :--- |
+| `truth_count` | 0 (0-3) | Truth pieces the night starts with: the ledger (passed on, name delivered), the name (delivered or carried home), the wall (not left weak). Three accuse Virendra, two make him suspected. |
+| `palace_warned` | false | Bopha kept the name and warned Kanha's or Neary's household at dusk. |
+| `rith_alive` | true | False if Rith tries to close the water gate alone and fails. |
+| `rith_complicit` | false | True if Rith obeys the signed order and opens the water gate. |
+| `rith_warned_family` | false | True if Rith leaves alone, runs with the crew, or crosses the river with Kosal. Mae Srey survives with it. |
+| `kosal_alive` | true | False if Kosal holds a weak wall alone, without the workers' trust. |
+| `workers_saved` | false | True if the wall held, the crew got out, or Kosal led them away or held with allies. |
+| `bopha_alive` | true | False if she is at Virendra's house with no ally, or at the shrine at `watched` 5+ with no ally and a failed shrine choice. |
+| `kanha_alive` | true | Copies Kanha's alliance from Act 2. |
+
 ---
 
 ## Scenes and Places
