@@ -9,7 +9,10 @@
     "t1": {
       "speaker": "Thon",
       "text": "Royal repair work. Well paid. Keep your eyes on your hands.",
-      "next": "k1"
+      "next": "k1",
+      "set": [
+        "heard_thon_repair = true"
+      ]
     },
     "k1": {
       "speaker": "Kosal",

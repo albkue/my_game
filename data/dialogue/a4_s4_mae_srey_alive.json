@@ -1,9 +1,9 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 4 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 4; contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md. Mae Srey survives: she is seen in the boat on the dark water, rowing hard, looking back for Chenda.",
+  "_note": "DRAFT 2026-12-23: segment 4 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[Mae Srey in the boat on the dark water, rowing hard, looking back for Chenda.]"
+      "text": "Out on the dark water, Mae Srey rows hard, looking back for Chenda."
     }
   }
 }

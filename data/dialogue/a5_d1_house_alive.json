@@ -9,7 +9,22 @@
     "inner": {
       "speaker": "Chenda",
       "inner": true,
-      "text": "Three lines and a circle. She's alive. She's alive and she still remembered to leave a sign. Of course she did."
+      "text": "Three lines and a circle. She's alive. She's alive and she still remembered to leave a sign. Of course she did.",
+      "branch": [
+        {
+          "if": "rith_note_left == true or rith_alive == false",
+          "next": "note"
+        }
+      ]
+    },
+    "note": {
+      "speaker": "",
+      "text": "Folded in the estate cloth, where Ma hides things, a leaf in Rith's small, careful hand.",
+      "next": "note_reads"
+    },
+    "note_reads": {
+      "speaker": "",
+      "text": "\"Less water arrives than the record says. I measured it. If I cannot say so, someone should.\""
     }
   }
 }

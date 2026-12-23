@@ -142,6 +142,8 @@ func run_scene(id: String) -> void:
 			s["proof_order"] = s["proof_order"] or GameState.has_card("a5_sealed_order")
 			s["proof_breach"] = s["proof_breach"] or GameState.has_card("a5_breach_stone")
 			s["has_plan"] = s["has_plan"] or GameState.has_card("a5_virendra_plan")
+			s["rith_testifying"] = s["rith_testifying"] or GameState.get_flag("rith_testifying")
+			s["killed_virendra"] = s["killed_virendra"] or GameState.get_flag("killed_virendra")
 			var flags := {}
 			for key: String in ["virendra_exposed", "sankara_alive", "bopha_alive", "bopha_said_no", "rith_alive", "kosal_alive", "khim_alive", "workers_saved", "camp_size", "chenda_confessed", "camp_under_virendra", "final_path", "warned_jayasena", "chenda_has_token", "indra_state", "refugees", "truth_count"]:
 				flags[key] = GameState.get_flag(key)

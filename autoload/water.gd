@@ -8,6 +8,8 @@ extends Node
 ## State lives in GameState.systems["water"] so it is saved with the game.
 
 signal changed
+signal nights_settled  # a day ended and the levels moved
+signal gates_cut(names: Array)  # drought: gates lowered today because the reservoir cannot feed them
 
 const GATES: Array[String] = ["North", "East", "Moat"]
 const POINTS: Array[String] = ["town", "field", "moat"]  # where each gate's canal ends
@@ -17,8 +19,10 @@ const SUPPLY := 6  # what the reservoir can give per day in the early/mid dry se
 const DROUGHT_FROM_DAY := 7  # from Day 7 the dry season bites harder
 const DROUGHT_SUPPLY := 4  # reduced daily supply in deep drought (Days 7-10)
 const NEED := 2  # what each place uses per day; less than this and its level drops
+const MAX_DROP := 1  # ...by at most this much a day, so one bad choice never ruins a place. Difficulty knob.
 const START_LEVEL := 5
 const MAX_LEVEL := 10
+const FIELD_WET := 7  # Pheap's quest is done at this field level (data/dialogue/pheap_day2.json)
 const DRY_LEVEL := 2  # at or below this, the place counts as dry
 const STOLEN := {"field": 1, "moat": 1}  # units taken on the way, per day
 const MOAT_THEFT_FROM_DAY := 4
@@ -78,6 +82,23 @@ func set_gates(settings: Array) -> bool:
 	return true
 
 
+## "Same gates as yesterday": gates stay as set, so this re-releases them. Not on Day 1 (there is no
+## yesterday), not after the morning, and not on a day the drought lowered a gate (not yesterday's then).
+func can_repeat_gates() -> bool:
+	var settings := gates()
+	return GameState.day > 1 and can_set_gates() and int(state().get("cut_day", 0)) != GameState.day and settings.size() == GATES.size() \
+		and settings.all(func(g: int) -> bool: return g >= 0 and g < SETTINGS.size()) and total(settings) <= daily_supply()
+
+
+func repeat_gates() -> bool:
+	return can_repeat_gates() and set_gates(gates())
+
+
+## Units the gate to a point releases today, whatever arrives.
+func released(point: String) -> int:
+	return FLOW[gates()[POINTS.find(point)]]
+
+
 ## What arrives at each point today with the current gates.
 func arrivals() -> Dictionary:
 	var flows := _flows(gates())
@@ -95,6 +116,11 @@ func measure(point: String) -> int:
 	Board.award_cards()  # clues that arrive by themselves, e.g. C2 (data/clues: "award_if")
 	changed.emit()
 	return amount
+
+
+## How much a level moved at the last day's end (0 before the first night).
+func last_change(point: String) -> int:
+	return int(state().get("change", {}).get(point, 0))
 
 
 func log_entries() -> Array:
@@ -122,9 +148,17 @@ func _on_time_changed(day: int, _phase: int) -> void:
 		return  # only the acts that list "water" in data/acts.json settle it
 	var s := state()
 	# Settle every day that has ended, once each, with the gates as they were.
+	var ended := int(s["last_day"]) < day
 	while int(s["last_day"]) < day:
+		_fit_to_supply(int(s["last_day"]))  # a jump over several days meets the drought too
 		_settle(int(s["last_day"]))
 		s["last_day"] = int(s["last_day"]) + 1
+	if ended and not GameState.is_act_over():
+		nights_settled.emit()
+	if not GameState.is_act_over():
+		var cut := _fit_to_supply(day)
+		if not cut.is_empty():
+			gates_cut.emit(cut)
 	changed.emit()
 
 
@@ -142,6 +176,28 @@ func _on_act_ended(ended_act: int) -> void:
 		GameState.set_flag("moat_state", moat_state_for(level("moat")))
 
 
+## The reservoir never gives more than the day's supply, wherever the gates were left: the smallest
+## opening shuts first; on a tie the moat goes before the field, and the field before the town.
+## Returns the names of the gates it lowered.
+func _fit_to_supply(day: int) -> Array:
+	var settings := gates()
+	var cut: Array = []
+	while total(settings) > daily_supply(day):
+		var pick := -1
+		for g in settings.size():
+			if settings[g] > 0 and (pick < 0 or settings[g] <= settings[pick]):
+				pick = g
+		settings[pick] -= 1
+		cut.append(GATES[pick])
+	if not cut.is_empty():
+		state()["gates"] = settings
+		state()["cut_day"] = day
+		for entry in log_entries():  # a save from before this rule may already hold today's record
+			if int(entry["day"]) == day:
+				entry["recorded"] = _flows(settings)
+	return cut
+
+
 func _settle(day: int) -> void:
 	_entry(day)  # the official record is written every day, measured or not
 	var flows := _flows(gates())
@@ -149,7 +205,11 @@ func _settle(day: int) -> void:
 	for i in POINTS.size():
 		var point := POINTS[i]
 		var arrived := maxi(flows[i] - _stolen(point, day), 0)
-		levels[point] = clampi(int(levels[point]) + arrived - NEED, 0, MAX_LEVEL)
+		var before := int(levels[point])
+		levels[point] = clampi(before + maxi(arrived - NEED, -MAX_DROP), 0, MAX_LEVEL)
+		if not state().has("change"):
+			state()["change"] = {}
+		state()["change"][point] = int(levels[point]) - before
 
 
 func _stolen(point: String, day: int) -> int:

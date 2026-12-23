@@ -9,7 +9,7 @@
       "node": "start"
     },
     {
-      "if": "water.field >= 8",
+      "if": "water.field >= 7",
       "node": "field_wet"
     },
     {

@@ -1,19 +1,33 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 4 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 4; contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md. Chenda is always separated: the crowd surges at the landing, or the boat is pushed off without her, or she runs back for the bird token.",
+  "_note": "DRAFT 2026-12-23: segment 4 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[Whatever the path, a moment where Chenda is lost.]",
+      "text": "Across the landing, Chenda stops to pick up the bird she dropped. The crowd surges between them.",
       "next": "c"
     },
     "c": {
       "speaker": "Chenda",
-      "text": "[(calling, far away) Ma! Bopha!]",
+      "text": "Ma! Bopha!",
       "next": "s"
     },
     "s": {
       "speaker": "",
-      "text": "[Smoke. Her voice is gone.]"
+      "text": "Smoke. Her voice is gone."
+    },
+    "crowd": {
+      "speaker": "",
+      "text": "The crowd surges at the landing and carries Chenda away from them.",
+      "next": "c"
     }
-  }
+  },
+  "entries": [
+    {
+      "if": "chenda_has_token == false",
+      "node": "crowd"
+    },
+    {
+      "node": "start"
+    }
+  ]
 }

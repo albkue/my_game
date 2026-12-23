@@ -1,24 +1,24 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 3 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 3; contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. wall_state = repaired: the new clamps hold.",
+  "_note": "DRAFT 2026-12-23: segment 3 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[The rams strike. The new clamps hold. The stone shudders but stays.]",
+      "text": "The rams strike. The new clamps hold. The stone shudders but stays.",
       "next": "m"
     },
     "m": {
       "speaker": "Mok",
-      "text": "[It's holding! Kosal, it's holding!]",
+      "text": "It's holding! Kosal, it's holding!",
       "next": "k"
     },
     "k": {
       "speaker": "Kosal",
-      "text": "[We built that. We built that!]",
+      "text": "We built that. We built that!",
       "next": "e"
     },
     "e": {
       "speaker": "",
-      "text": "[The boats move away along the bank, looking for another way in.]"
+      "text": "The boats move away along the bank, looking for another way in."
     }
   }
 }

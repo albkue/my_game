@@ -38,7 +38,9 @@
           5,
           7
         ]
-      }
+      },
+      "wary_if": "virendra_suspicion >= 3",
+      "wary_line": "Heng was asking after you, engineer."
     },
     {
       "name": "Water record",
@@ -78,7 +80,9 @@
           36,
           16
         ]
-      }
+      },
+      "wary_if": "virendra_suspicion >= 3",
+      "wary_line": "Not so loud. His man has been by my field."
     },
     {
       "name": "Mae Srey",
@@ -288,7 +292,9 @@
           18,
           16
         ]
-      }
+      },
+      "wary_if": "virendra_suspicion >= 3",
+      "wary_line": "I sell rice. I don't know anyone today."
     },
     {
       "name": "Boat (west landing)",
@@ -401,5 +407,29 @@
       ],
       "radius": 3.0
     }
-  }
+  },
+  "bystanders": [
+    {
+      "tile": [
+        3,
+        8
+      ],
+      "show_if": "virendra_suspicion < 2"
+    },
+    {
+      "tile": [
+        4,
+        9
+      ],
+      "show_if": "virendra_suspicion < 3"
+    },
+    {
+      "tile": [
+        6,
+        8
+      ],
+      "turn": -1.2,
+      "show_if": "virendra_suspicion < 4"
+    }
+  ]
 }

@@ -225,6 +225,8 @@ func check(condition: String) -> bool:
 		have = Water.log_entries().any(func(e: Dictionary) -> bool: return e["measured"].has("field"))
 	elif parts[0] == "water.gap_days":
 		have = Water.gap_days()
+	elif parts[0].begins_with("water.released_"):
+		have = Water.released(parts[0].substr(15))
 	elif parts[0].begins_with("water."):
 		have = Water.level(parts[0].substr(6))
 	else:

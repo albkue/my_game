@@ -1,0 +1,27 @@
+{
+  "_note": "DRAFT. Act 1 escalation, beat 3 (days 8-10): leverage and a second patrol on the reservoir road.",
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "text": "Two lanterns on the reservoir road now, not one.",
+      "inner": true,
+      "next": "b",
+      "branch": [
+        {
+          "if": "card.water_ledger == true",
+          "next": "proof"
+        }
+      ]
+    },
+    "b": {
+      "speaker": "Rith",
+      "text": "Two days until the record is collected, and all I hold is pieces. The board, tonight.",
+      "inner": true
+    },
+    "proof": {
+      "speaker": "Rith",
+      "text": "I have the ledger. A man with proof is a man worth watching.",
+      "inner": true
+    }
+  }
+}

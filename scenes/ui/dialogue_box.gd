@@ -8,11 +8,10 @@ signal finished
 const DIALOGUE_PATH := "res://data/dialogue/%s.json"
 const PORTRAITS_PATH := "res://data/portraits.json"
 const Runner := preload("res://scenes/systems/dialogue_runner.gd")
+const Access := preload("res://scenes/ui/access_settings.gd")
 
 var active := false
 var played: Array[String] = []  # the ids of the dialogues played in this scene, in order (tests read it)
-
-const REVEAL_CHARS_PER_SECOND := 90.0
 
 var _reveal: Tween
 var _current_id := ""  # the dialogue file being played ("" for dialogue built in code)
@@ -173,11 +172,12 @@ func _start_reveal(characters: int) -> void:
 	if _reveal:
 		_reveal.kill()
 	_text.visible_ratio = 1.0
-	if DisplayServer.get_name() == "headless":
+	var seconds := Access.reveal_seconds(characters)
+	if DisplayServer.get_name() == "headless" or seconds <= 0.0:  # "Instant" text speed
 		return
 	_text.visible_characters = 0
 	_reveal = create_tween()
-	_reveal.tween_property(_text, "visible_characters", characters, characters / REVEAL_CHARS_PER_SECOND)
+	_reveal.tween_property(_text, "visible_characters", characters, seconds)
 
 
 func _revealing() -> bool:

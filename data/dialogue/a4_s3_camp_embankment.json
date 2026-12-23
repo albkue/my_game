@@ -1,9 +1,9 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 3 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 3; contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. DRAFT scene (no script): a weak wall and Kosal at the camp: the first ram falls and he runs to the embankment. Drafted from 'At the workers' camp: Kosal cannot sleep' (segment 1) and the decision D1 of the mechanics note.",
+  "_note": "DRAFT 2026-12-23: segment 3 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[The first ram strikes stone. Kosal is on his feet before he knows it, running for the embankment.]"
+      "text": "The first ram strikes stone. Kosal is on his feet before he knows it, running for the embankment."
     }
   }
 }

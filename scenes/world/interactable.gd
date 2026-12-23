@@ -25,6 +25,8 @@ var routine := {}  # phase name -> [tile_x, tile_y]: where she is at that time o
 var wander := 0.0  # tiles: a person with a radius strolls about her spot (the people file "wander")
 var carry_ok := false  # can be used while the player carries something in both hands
 var show_if := ""  # a condition (data/maps/*_people.json); the thing is there only while it holds
+var wary_if := ""  # while it holds she keeps her back to the player, stooped (being seen together is a risk)
+var wary_line := ""  # what she says, once a day, when the player comes near while she is wary
 var name_label: Label3D
 var _material: StandardMaterial3D
 var _figure: Node3D

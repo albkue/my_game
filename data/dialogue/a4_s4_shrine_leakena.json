@@ -1,13 +1,23 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 4 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 4; contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md. With leakena_ally the men are drawn away at once: the stealth is skipped. The node sets choice.s4_shrine_ok = true.",
+  "_note": "DRAFT 2026-12-23: segment 4 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[A clatter outside; Leakena's voice calling 'Here! She ran this way!' from the wrong direction. Bopha slips out the back.]",
+      "text": "A clatter outside, and Leakena's voice from the wrong direction.",
       "set": [
         "choice.s4_shrine_ok = true",
         "choice.s4_shrine = off"
-      ]
+      ],
+      "next": "call"
+    },
+    "call": {
+      "speaker": "Leakena",
+      "text": "Here! She ran this way!",
+      "next": "out"
+    },
+    "out": {
+      "speaker": "",
+      "text": "The men run toward the voice. Bopha slips out the back."
     }
   }
 }

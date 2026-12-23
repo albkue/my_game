@@ -1,14 +1,14 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 3 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 3; contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. Kosal at the feast (kosal_famous and a weak wall): he sees the fires and runs to the river, arriving after the breach.",
+  "_note": "DRAFT 2026-12-23: segment 3 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[Kosal runs from the pavilion, wine cup still in his hand. He drops it on the road.]",
+      "text": "Kosal runs from the pavilion, the wine cup still in his hand. He drops it on the road.",
       "next": "k"
     },
     "k": {
       "speaker": "Kosal",
-      "text": "[The fire's by the river. The fire's by my wall.]",
+      "text": "The fire's by the river. The fire's by my wall.",
       "inner": true
     }
   }

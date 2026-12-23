@@ -666,6 +666,36 @@
       "type": "bool",
       "default": false,
       "set_in": "act3"
+    },
+    "heard_virendra_numbers": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act1"
+    },
+    "heard_thon_repair": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act3"
+    },
+    "rith_note_left": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act4"
+    },
+    "rith_testifying": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act5"
+    },
+    "killed_virendra": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act5"
+    },
+    "reservoir_drained": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act4"
     }
   },
   "retired": [

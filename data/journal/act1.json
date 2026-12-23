@@ -34,7 +34,7 @@
     {
       "id": "pheap_field",
       "text": "Get water to Pheap's field",
-      "hint": "In the morning, press E at the gate wheel and give the East canal more water. Do this each morning. It takes a few days. Then talk to Pheap again.",
+      "hint": "In the morning, press E at the gate wheel and set the East gate to Open. Do this a few mornings, until the field reads 7 of 10, then talk to Pheap. The town or the moat will fall meanwhile: that is expected.",
       "show_if": "card.c1_dry_field == true",
       "done_if": "pheap_field_done == true",
       "target": [
@@ -130,7 +130,7 @@
     {
       "id": "tip_gates",
       "text": "Every morning: set the water gates",
-      "hint": "The gate wheel by the gate house. 6 units a day to share between the town, Pheap's field and the moat."
+      "hint": "The gate wheel by the gate house. 6 units a day to share between the town, Pheap's field and the moat. You cannot keep all three rising, and a low level is not the end: it can climb back."
     },
     {
       "id": "tip_water",

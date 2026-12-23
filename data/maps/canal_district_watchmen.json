@@ -1,5 +1,5 @@
 {
-  "_note": "Night watchmen: patrol points in tiles, walked in a loop. They guard the night clue spots (reservoir road, reeds).",
+  "_note": "Night watchmen: patrol points in tiles, walked in a loop. They guard the night clue spots (reservoir road, reeds). From day 8 a second man walks the reservoir road, from the far end. Men with \"cue\" only show that the player is being watched: they never spot him. They join with Virendra's suspicion, two beside the patrols and then one near Rith's house.",
   "watchmen": [
     {
       "path": [
@@ -22,6 +22,61 @@
         [
           36,
           7
+        ]
+      ]
+    },
+    {
+      "from_day": 8,
+      "path": [
+        [
+          36,
+          7
+        ],
+        [
+          26,
+          7
+        ]
+      ]
+    },
+    {
+      "cue": true,
+      "show_if": "virendra_suspicion >= 3",
+      "path": [
+        [
+          11,
+          6
+        ],
+        [
+          21,
+          6
+        ]
+      ]
+    },
+    {
+      "cue": true,
+      "show_if": "virendra_suspicion >= 3",
+      "path": [
+        [
+          27,
+          7
+        ],
+        [
+          37,
+          7
+        ]
+      ]
+    },
+    {
+      "cue": true,
+      "show_if": "virendra_suspicion >= 4",
+      "path": [
+        [
+          2,
+          15
+        ],
+        [
+          5,
+          15
         ]
       ]
     }

@@ -21,6 +21,7 @@ func _ready() -> void:
 func _fresh() -> void:
 	GameState.reset()
 	GameState.start_act(1)
+	GameState.systems["story"] = {"done": ["beat_ritual"]}  # the day 1 beat has its own test (test_act1_gates)
 
 
 func _test_rules() -> void:
@@ -65,8 +66,8 @@ func _test_levels_and_gap() -> void:
 	Water.measure("town")
 	_check(Water.gap_days() == 1, "two points with a shortfall count as a gap day")
 	GameState.sleep()
-	_check(Water.level("town") == 7 and Water.level("field") == 4 and Water.level("moat") == 3,
-		"levels after day 1: town 5+4-2=7, field 5+1-2=4, moat 5+0-2=3")
+	_check(Water.level("town") == 7 and Water.level("field") == 4 and Water.level("moat") == 4 and Water.last_change("moat") == -1,
+		"levels after day 1: town 5+4-2=7, field 5+1-2=4, moat falls by 1 at most")
 	for day in [2, 3]:
 		Water.measure("field")
 		Water.measure("moat")

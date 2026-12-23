@@ -1,24 +1,24 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 3 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 3; contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. Kosal and Rith meet at the burning landing (both alive, Rith free). The kosal_knows_water lines come from Act 1. Choice 'go with Rith' sets choice.s3_cross = with_rith (the family is warned); 'stay' sets stay.",
+  "_note": "DRAFT 2026-12-23: segment 3 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[The burning landing. Rith runs out of the smoke. They nearly collide.]",
+      "text": "The burning landing. Rith runs out of the smoke. They nearly collide.",
       "next": "r1"
     },
     "r1": {
       "speaker": "Rith",
-      "text": "[Kosal!]",
+      "text": "Kosal!",
       "next": "k1"
     },
     "k1": {
       "speaker": "Kosal",
-      "text": "[You're alive.]",
+      "text": "You're alive.",
       "next": "r2"
     },
     "r2": {
       "speaker": "Rith",
-      "text": "[For now.]",
+      "text": "For now.",
       "branch": [
         {
           "if": "kosal_knows_water == true",
@@ -29,28 +29,28 @@
     },
     "w1": {
       "speaker": "Kosal",
-      "text": "[You told me about the water. I didn't listen.]",
+      "text": "You told me about the water. I didn't listen.",
       "next": "w2"
     },
     "w2": {
       "speaker": "Rith",
-      "text": "[I didn't tell you enough.]",
+      "text": "I didn't tell you enough.",
       "next": "c"
     },
     "c": {
       "speaker": "Kosal",
-      "text": "[Choice: go with Rith to the river district, or stay with the workers.]",
+      "text": "Mae Srey's house is that way. The workers still need me.",
       "inner": true,
       "choices": [
         {
-          "text": "[Go with Rith to the river district.]",
+          "text": "Go with Rith to the river district.",
           "set": [
             "choice.s3_cross = with_rith"
           ],
           "next": "go"
         },
         {
-          "text": "[Stay with the workers.]",
+          "text": "Stay with the workers.",
           "set": [
             "choice.s3_cross = stay"
           ],
@@ -60,11 +60,11 @@
     },
     "go": {
       "speaker": "Kosal",
-      "text": "[Mae Srey's house. Go. I'm behind you.]"
+      "text": "Mae Srey's house. Go. I'm behind you."
     },
     "stay": {
       "speaker": "Rith",
-      "text": "[Then keep them alive. I'll keep mine.]"
+      "text": "Then keep them alive. I'll keep mine."
     }
   }
 }

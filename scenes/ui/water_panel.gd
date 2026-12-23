@@ -12,6 +12,7 @@ var _body: VBoxContainer
 var _rows: Array = []  # per gate: its three setting buttons
 var _total: Label
 var _release: Button
+var _repeat: Button
 
 
 func _ready() -> void:
@@ -48,6 +49,9 @@ func edit_gates() -> bool:
 		var point: String = Water.POINTS[g]
 		name_label.text = tr("%s gate to the %s (water %d/%d)") % [
 			tr(Water.GATES[g]), tr(point), Water.level(point), Water.MAX_LEVEL]
+		var change := Water.last_change(point)
+		if change != 0:
+			name_label.text += "  %s%d" % ["\u25b2" if change > 0 else "\u25bc", absi(change)]
 		name_label.custom_minimum_size.x = 300
 		row.add_child(name_label)
 		var group := ButtonGroup.new()
@@ -78,7 +82,10 @@ func edit_gates() -> bool:
 	_total = Label.new()
 	_body.add_child(_total)
 	var need := Label.new()
-	need.text = tr("Each place uses %d units a day. Closing a gate drains its canal bed; half-open opens stepping-stone fords.") % Water.NEED
+	need.text = tr("Each place uses %d units a day, but the record only says what leaves a gate, not what arrives. A level that falls (\u25bc) is not getting enough. 6 units cannot fill all three: choose who waits.") % Water.NEED
+	need.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if GameState.check("card.c1_dry_field == true and pheap_field_done == false"):
+		need.text += "\n" + tr("Pheap's field needs water %d (now %d).") % [Water.FIELD_WET, Water.level("field")]
 	need.add_theme_color_override("font_color", Color(0.84, 0.78, 0.66))
 	_body.add_child(need)
 	var actions := HBoxContainer.new()
@@ -86,6 +93,11 @@ func edit_gates() -> bool:
 	_release.text = tr("Release water")
 	_release.pressed.connect(_finish.bind(true))
 	actions.add_child(_release)
+	_repeat = Button.new()
+	_repeat.text = tr("Same gates as yesterday")
+	_repeat.disabled = not Water.can_repeat_gates()
+	_repeat.pressed.connect(_repeat_gates)
+	actions.add_child(_repeat)
 	var cancel := Button.new()
 	cancel.text = tr("Cancel")
 	cancel.pressed.connect(_finish.bind(false))
@@ -99,7 +111,7 @@ func edit_gates() -> bool:
 
 func show_log() -> void:
 	_clear()
-	_title.text = tr("Water log: the official record, and what I measured myself")
+	_title.text = tr("Water log: the official record, and what I measured myself") + "   \u25bc " + tr("less arrived")
 	var table := RichTextLabel.new()
 	table.bbcode_enabled = true
 	table.fit_content = true
@@ -151,6 +163,13 @@ func _update_total() -> void:
 	_release.disabled = total > cap
 
 
+func _repeat_gates() -> void:
+	if Water.repeat_gates():
+		active = false
+		_panel.hide()
+		closed.emit(true)  # the same as a release: the district spends the morning
+
+
 func _finish(release: bool) -> void:
 	var released := release and Water.set_gates(selected())
 	if release and not released:
@@ -184,6 +203,6 @@ func _log_table() -> String:
 			var measured: String = str(int(entry["measured"][point])) if has_meas else "-"
 			var cell := "%s %d · %s %s" % [tr("record"), rec, tr("measured"), measured]
 			if has_meas and int(entry["measured"][point]) < rec:
-				cell = "[color=#ff9a62]%s[/color]" % cell
+				cell = "[color=#ff9a62]\u25bc %s[/color]" % cell  # the arrow says "less arrived" without the colour
 			lines += "[cell]%s[/cell]" % cell
 	return lines + "[/table]"

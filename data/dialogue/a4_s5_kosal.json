@@ -1,19 +1,48 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 5 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 5; contract: 09-Game/Act 4/Segment 5 Dialogue Spec.md. Dawn, Kosal alive: on the broken embankment or at the temple, carrying Mok on his back.",
+  "_note": "DRAFT 2026-12-23: segment 5 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 5 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[On the broken embankment, Kosal carries Mok on his back.]",
-      "next": "m"
+      "text": "On the broken embankment, Kosal carries Mok on his back.",
+      "next": "m2",
+      "branch": [
+        {
+          "if": "choice.s3_kosal == hold",
+          "next": "m"
+        }
+      ]
     },
     "m": {
       "speaker": "Mok",
-      "text": "[Put me down. You're wounded.]",
+      "text": "Put me down. You're wounded.",
       "next": "k"
     },
     "k": {
       "speaker": "Kosal",
-      "text": "[So are you. We'll limp together.]"
+      "text": "So are you. We'll limp together."
+    },
+    "held": {
+      "speaker": "",
+      "text": "Along the embankment, which held, Kosal carries Mok on his back.",
+      "next": "m2"
+    },
+    "m2": {
+      "speaker": "Mok",
+      "text": "Put me down. I can limp.",
+      "next": "k2"
+    },
+    "k2": {
+      "speaker": "Kosal",
+      "text": "Then we'll limp together."
     }
-  }
+  },
+  "entries": [
+    {
+      "if": "embankment == held",
+      "node": "held"
+    },
+    {
+      "node": "start"
+    }
+  ]
 }
