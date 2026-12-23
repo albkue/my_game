@@ -6,10 +6,9 @@ extends Node
 signal goal_added(goal: Dictionary)
 signal goal_done(goal: Dictionary)
 
-## Guidance switch: the gold goal markers and the on-screen hint line. Off, because they tell the
-## player where to go and spell out the board links, which the play-tests must not do (vault:
-## Project Review, question E1). Turn on only for a later round if testers get lost.
-var guidance := false
+## Guidance switch: the gold goal markers and the on-screen hint line. On, because play-testers
+## did not know where to go. Turn off for a round that tests finding the way alone.
+var guidance := true
 
 var _goals := {}  # act -> Array of goals
 var _state := {}  # goal id -> "hidden" / "open" / "done", as last seen

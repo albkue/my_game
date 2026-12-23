@@ -1,10 +1,21 @@
 {
-  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Endings + Epilogue + Years later.",
+  "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md (Endings, Epilogue: months later, Years later). Each epilogue scene branches to the next one whose character is there.",
   "entries": [
-    {"if": "ending == two_rivers", "node": "two_rivers"},
-    {"if": "ending == dawn", "node": "dawn"},
-    {"if": "ending == ember", "node": "ember"},
-    {"node": "ashes"}
+    {
+      "if": "ending == two_rivers",
+      "node": "two_rivers"
+    },
+    {
+      "if": "ending == dawn",
+      "node": "dawn"
+    },
+    {
+      "if": "ending == ember",
+      "node": "ember"
+    },
+    {
+      "node": "ashes"
+    }
   ],
   "nodes": {
     "two_rivers": {
@@ -15,48 +26,450 @@
     "two_rivers_boat": {
       "speaker": "Indra",
       "text": "You crossed the water now. Both of us did.",
+      "branch": [
+        {
+          "if": "rith_alive == true",
+          "next": "rith"
+        },
+        {
+          "if": "bopha_alive == true and bopha_said_no == true",
+          "next": "bopha_own"
+        },
+        {
+          "if": "bopha_alive == true and bopha_said_no == false",
+          "next": "bopha_teach"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme > 0",
+          "next": "kosal_people"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme <= 0",
+          "next": "kosal_kings"
+        },
+        {
+          "if": "kosal_alive == true and vichet_safe == true",
+          "next": "vichet"
+        },
+        {
+          "if": "mae_srey_alive == true",
+          "next": "mae_srey"
+        },
+        {
+          "if": "mae_srey_alive == false",
+          "next": "grave"
+        },
+        {
+          "if": "ending == two_rivers",
+          "next": "indra_far"
+        }
+      ],
       "next": "years_later"
     },
     "dawn": {
       "speaker": "Chenda",
       "text": "I wanted to burn him. Instead everyone saw him. I think that's better. I think that's harder.",
+      "branch": [
+        {
+          "if": "rith_alive == true",
+          "next": "rith"
+        },
+        {
+          "if": "bopha_alive == true and bopha_said_no == true",
+          "next": "bopha_own"
+        },
+        {
+          "if": "bopha_alive == true and bopha_said_no == false",
+          "next": "bopha_teach"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme > 0",
+          "next": "kosal_people"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme <= 0",
+          "next": "kosal_kings"
+        },
+        {
+          "if": "kosal_alive == true and vichet_safe == true",
+          "next": "vichet"
+        },
+        {
+          "if": "mae_srey_alive == true",
+          "next": "mae_srey"
+        },
+        {
+          "if": "mae_srey_alive == false",
+          "next": "grave"
+        },
+        {
+          "if": "ending == two_rivers",
+          "next": "indra_far"
+        }
+      ],
       "next": "years_later"
     },
     "ember": {
       "speaker": "Chenda",
       "inner": true,
       "text": "We're alive. Everyone who walked out with me is alive. Nobody knows why the city fell.",
+      "branch": [
+        {
+          "if": "rith_alive == true",
+          "next": "rith"
+        },
+        {
+          "if": "bopha_alive == true and bopha_said_no == true",
+          "next": "bopha_own"
+        },
+        {
+          "if": "bopha_alive == true and bopha_said_no == false",
+          "next": "bopha_teach"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme > 0",
+          "next": "kosal_people"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme <= 0",
+          "next": "kosal_kings"
+        },
+        {
+          "if": "kosal_alive == true and vichet_safe == true",
+          "next": "vichet"
+        },
+        {
+          "if": "mae_srey_alive == true",
+          "next": "mae_srey"
+        },
+        {
+          "if": "mae_srey_alive == false",
+          "next": "grave"
+        },
+        {
+          "if": "ending == two_rivers",
+          "next": "indra_far"
+        }
+      ],
       "next": "years_later"
     },
     "ashes": {
       "speaker": "Chenda",
       "inner": true,
       "text": "I wanted it to burn the way the river burned. It did. Now I have nothing left to burn.",
+      "branch": [
+        {
+          "if": "rith_alive == true",
+          "next": "rith"
+        },
+        {
+          "if": "bopha_alive == true and bopha_said_no == true",
+          "next": "bopha_own"
+        },
+        {
+          "if": "bopha_alive == true and bopha_said_no == false",
+          "next": "bopha_teach"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme > 0",
+          "next": "kosal_people"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme <= 0",
+          "next": "kosal_kings"
+        },
+        {
+          "if": "kosal_alive == true and vichet_safe == true",
+          "next": "vichet"
+        },
+        {
+          "if": "mae_srey_alive == true",
+          "next": "mae_srey"
+        },
+        {
+          "if": "mae_srey_alive == false",
+          "next": "grave"
+        },
+        {
+          "if": "ending == two_rivers",
+          "next": "indra_far"
+        }
+      ],
       "next": "years_later"
     },
     "years_later": {
       "speaker": "",
       "text": "Years later, a new king drove the Cham from the city and raised walls around a new one.",
       "branch": [
-        {"if": "ending == dawn or ending == two_rivers", "next": "last_dawn"},
-        {"if": "ending == ember", "next": "last_ember"}
+        {
+          "if": "kosal_alive == true",
+          "next": "walls"
+        }
       ],
-      "next": "last_ashes"
+      "next": "moat"
     },
     "last_dawn": {
       "speaker": "Chenda",
       "inner": true,
-      "text": "The water's high this year. Ma would say the river isn't tired anymore."
+      "text": "The water's high this year. Ma would say the river isn't tired anymore.",
+      "next": "title"
     },
     "last_ember": {
       "speaker": "Chenda",
       "inner": true,
-      "text": "We left. The water stayed. One day we'll go back and ask it what happened."
+      "text": "We left. The water stayed. One day we'll go back and ask it what happened.",
+      "next": "title"
     },
     "last_ashes": {
       "speaker": "Chenda",
       "inner": true,
-      "text": "The river always comes back. I don't know if I will."
+      "text": "The river always comes back. I don't know if I will.",
+      "next": "title"
+    },
+    "rith": {
+      "speaker": "Rith",
+      "text": "The record is what someone wrote. The water is what is true. Measure twice. Then once more.",
+      "branch": [
+        {
+          "if": "bopha_alive == true and bopha_said_no == true",
+          "next": "bopha_own"
+        },
+        {
+          "if": "bopha_alive == true and bopha_said_no == false",
+          "next": "bopha_teach"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme > 0",
+          "next": "kosal_people"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme <= 0",
+          "next": "kosal_kings"
+        },
+        {
+          "if": "kosal_alive == true and vichet_safe == true",
+          "next": "vichet"
+        },
+        {
+          "if": "mae_srey_alive == true",
+          "next": "mae_srey"
+        },
+        {
+          "if": "mae_srey_alive == false",
+          "next": "grave"
+        },
+        {
+          "if": "ending == two_rivers",
+          "next": "indra_far"
+        }
+      ],
+      "next": "years_later"
+    },
+    "bopha_own": {
+      "speaker": "",
+      "text": "Bopha dances alone at a new shrine. A dance she chose herself.",
+      "branch": [
+        {
+          "if": "bopha_alive == true and bopha_said_no == false",
+          "next": "bopha_teach"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme > 0",
+          "next": "kosal_people"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme <= 0",
+          "next": "kosal_kings"
+        },
+        {
+          "if": "kosal_alive == true and vichet_safe == true",
+          "next": "vichet"
+        },
+        {
+          "if": "mae_srey_alive == true",
+          "next": "mae_srey"
+        },
+        {
+          "if": "mae_srey_alive == false",
+          "next": "grave"
+        },
+        {
+          "if": "ending == two_rivers",
+          "next": "indra_far"
+        }
+      ],
+      "next": "years_later"
+    },
+    "bopha_teach": {
+      "speaker": "Bopha",
+      "text": "Smile less. Mean it more.",
+      "branch": [
+        {
+          "if": "kosal_alive == true and carving_theme > 0",
+          "next": "kosal_people"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme <= 0",
+          "next": "kosal_kings"
+        },
+        {
+          "if": "kosal_alive == true and vichet_safe == true",
+          "next": "vichet"
+        },
+        {
+          "if": "mae_srey_alive == true",
+          "next": "mae_srey"
+        },
+        {
+          "if": "mae_srey_alive == false",
+          "next": "grave"
+        },
+        {
+          "if": "ending == two_rivers",
+          "next": "indra_far"
+        }
+      ],
+      "next": "years_later"
+    },
+    "kosal_people": {
+      "speaker": "",
+      "text": "Kosal carves the night in stone: porters, boatmen, dancers. An old priest stands looking at it.",
+      "branch": [
+        {
+          "if": "kosal_alive == true and carving_theme <= 0",
+          "next": "kosal_kings"
+        },
+        {
+          "if": "kosal_alive == true and vichet_safe == true",
+          "next": "vichet"
+        },
+        {
+          "if": "mae_srey_alive == true",
+          "next": "mae_srey"
+        },
+        {
+          "if": "mae_srey_alive == false",
+          "next": "grave"
+        },
+        {
+          "if": "ending == two_rivers",
+          "next": "indra_far"
+        }
+      ],
+      "next": "years_later"
+    },
+    "kosal_kings": {
+      "speaker": "",
+      "text": "Kosal carves the night in stone: a king in triumph.",
+      "branch": [
+        {
+          "if": "kosal_alive == true and vichet_safe == true",
+          "next": "vichet"
+        },
+        {
+          "if": "mae_srey_alive == true",
+          "next": "mae_srey"
+        },
+        {
+          "if": "mae_srey_alive == false",
+          "next": "grave"
+        },
+        {
+          "if": "ending == two_rivers",
+          "next": "indra_far"
+        }
+      ],
+      "next": "years_later"
+    },
+    "vichet": {
+      "speaker": "",
+      "text": "Beside him, Vichet sorts the chisels.",
+      "branch": [
+        {
+          "if": "mae_srey_alive == true",
+          "next": "mae_srey"
+        },
+        {
+          "if": "mae_srey_alive == false",
+          "next": "grave"
+        },
+        {
+          "if": "ending == two_rivers",
+          "next": "indra_far"
+        }
+      ],
+      "next": "years_later"
+    },
+    "mae_srey": {
+      "speaker": "Mae Srey",
+      "text": "Chenda! The fish will not sell themselves!",
+      "branch": [
+        {
+          "if": "mae_srey_alive == false",
+          "next": "grave"
+        },
+        {
+          "if": "ending == two_rivers",
+          "next": "indra_far"
+        }
+      ],
+      "next": "years_later"
+    },
+    "grave": {
+      "speaker": "",
+      "text": "Chenda stands at her mother's grave, a basket in her arms.",
+      "next": "grave_line"
+    },
+    "grave_line": {
+      "speaker": "Chenda",
+      "text": "The fish will not sell themselves.",
+      "inner": true,
+      "branch": [
+        {
+          "if": "ending == two_rivers",
+          "next": "indra_far"
+        }
+      ],
+      "next": "years_later"
+    },
+    "indra_far": {
+      "speaker": "",
+      "text": "Far downstream, a young man on a river bank carves a small wooden bird.",
+      "next": "years_later"
+    },
+    "walls": {
+      "speaker": "",
+      "text": "An older Kosal stands on a scaffold by the new walls.",
+      "next": "mok"
+    },
+    "mok": {
+      "speaker": "Mok",
+      "text": "New walls. Big ones. The new king wants them high.",
+      "next": "kosal_old"
+    },
+    "kosal_old": {
+      "speaker": "Kosal",
+      "text": "High is easy. Honest is harder.",
+      "next": "moat"
+    },
+    "moat": {
+      "speaker": "",
+      "text": "Water flows back into the moat. A child's hand rests on a carved stone.",
+      "branch": [
+        {
+          "if": "ending == dawn or ending == two_rivers",
+          "next": "last_dawn"
+        },
+        {
+          "if": "ending == ember",
+          "next": "last_ember"
+        }
+      ],
+      "next": "last_ashes"
+    },
+    "title": {
+      "speaker": "",
+      "text": "BEFORE THE FIRE"
     }
   }
 }

@@ -75,6 +75,10 @@ def check_expr(expr: str, is_action: bool, where: str, problems: list[str]) -> N
     if pseudo and is_action:
         problems.append(f"{where}: '{flag}' can be read in conditions but not set ('{expr}')")
         return
+    if flag == "water.measured_field":  # true/false, worked out by GameState.check from the water log
+        if op not in ("==", "!=") or raw not in ("true", "false"):
+            problems.append(f"{where}: {flag} is compared with true or false ('{expr}')")
+        return
     if flag in ("day", "clues", "act") or flag.startswith("water."):
         if not re.fullmatch(r"-?\d+", raw):
             problems.append(f"{where}: {flag} must be compared with a number ('{expr}')")

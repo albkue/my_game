@@ -221,6 +221,8 @@ func check(condition: String) -> bool:
 		have = systems.get("act4", {}).get("choices", {}).get(parts[0].substr(7))
 	elif parts[0] == "clues":  # the clue cards held in this act (Act 3: Thon confesses once Kosal has two)
 		have = Board.clue_count().x
+	elif parts[0] == "water.measured_field":
+		have = Water.log_entries().any(func(e: Dictionary) -> bool: return e["measured"].has("field"))
 	elif parts[0] == "water.gap_days":
 		have = Water.gap_days()
 	elif parts[0].begins_with("water."):

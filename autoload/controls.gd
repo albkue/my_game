@@ -65,10 +65,27 @@ func rebind(action: String, keycode: Key) -> void:
 	config.save(config_path)
 
 
+## Replaces the pad button of an action (the key stays) and remembers it.
+func rebind_button(action: String, button: JoyButton) -> void:
+	for event in InputMap.action_get_events(action):
+		if event is InputEventJoypadButton:
+			InputMap.action_erase_event(action, event)
+	var pad := InputEventJoypadButton.new()
+	pad.button_index = button
+	InputMap.action_add_event(action, pad)
+	var config := ConfigFile.new()
+	config.load(config_path)
+	config.set_value("buttons", action, int(button))
+	config.save(config_path)
+
+
 func _load_rebinds() -> void:
 	var config := ConfigFile.new()
 	if config.load(config_path) != OK:
 		return
+	for action in config.get_section_keys("buttons"):
+		if InputMap.has_action(action):
+			rebind_button(action, config.get_value("buttons", action))
 	for action in config.get_section_keys("keys"):
 		if InputMap.has_action(action):
 			rebind(action, config.get_value("keys", action))

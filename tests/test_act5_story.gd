@@ -94,3 +94,35 @@ func _test_end_dialogue_entries() -> void:
 		GameState.set_flag("ending", expected)
 		runner.start(data)
 		_check(not runner.finished and runner.text != "", "a5_act_end plays for ending=%s" % expected)
+	_test_epilogue(data, runner)
+
+## Every ending with every mix of survivors: only the living appear, and it ends on the title.
+func _test_epilogue(data: Dictionary, runner: RefCounted) -> void:
+	var bad: Array[String] = []
+	var runs := 0
+	for ending: String in ["two_rivers", "dawn", "ember", "ashes"]:
+		for mask in 64:
+			GameState.set_flag("ending", ending)
+			var who := {"rith_alive": mask & 1, "bopha_alive": mask & 2, "kosal_alive": mask & 4, "mae_srey_alive": mask & 8}
+			for flag: String in who:
+				GameState.set_flag(flag, who[flag] != 0)
+			GameState.set_flag("bopha_said_no", mask & 16 != 0)
+			GameState.set_flag("vichet_safe", mask & 32 != 0)
+			GameState.set_flag("carving_theme", 2 if mask & 32 != 0 else -2)
+			runner.start(data)
+			var seen: Array[String] = []
+			while not runner.finished and seen.size() < 40:
+				seen.append(runner.speaker + ": " + runner.text)
+				runner.advance()
+			runs += 1
+			var all := " | ".join(seen)
+			var ok: bool = runner.finished and seen[-1].ends_with("BEFORE THE FIRE")
+			ok = ok and ("Rith: " in all) == (who["rith_alive"] != 0)
+			ok = ok and ("Kosal" in all) == (who["kosal_alive"] != 0)
+			ok = ok and ("Bopha" in all) == (who["bopha_alive"] != 0)
+			ok = ok and ("Mae Srey: " in all) == (who["mae_srey_alive"] != 0)
+			ok = ok and ("mother's grave" in all) == (who["mae_srey_alive"] == 0)
+			ok = ok and ("Far downstream" in all) == (ending == "two_rivers")
+			if not ok:
+				bad.append("%s/%d %s" % [ending, mask, all])
+	_check(bad.is_empty(), "epilogue: %d mixes, only the living appear %s" % [runs, "" if bad.is_empty() else bad[0]])
