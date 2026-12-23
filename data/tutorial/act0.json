@@ -24,6 +24,11 @@
    "group": "b2",
    "restart": "home",
    "stuck": "idle",
+   "enter": [
+    {
+     "glyph": "move"
+    }
+   ],
    "success": {
     "type": "moved_distance",
     "meters": 2

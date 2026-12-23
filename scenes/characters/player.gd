@@ -124,6 +124,7 @@ func _process(delta: float) -> void:
 		if target != _last_target and target.get("badge") != null and not target.badge.is_empty():
 			Tutorial.note_badge_sighting(target.badge["kind"])
 	_last_target = target if prompt.visible else null
+	Tutorial.offer_interact(prompt.visible)
 	$Name.visible = not prompt.visible  # the prompt takes the place above Rith's head
 	if target != _highlighted:  # light up whoever E would talk to; the prompt carries their name
 		if is_instance_valid(_highlighted):

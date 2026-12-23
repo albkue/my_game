@@ -17,6 +17,8 @@ func _ready() -> void:
 	district.hud.set_glyph("move")
 	district.hud.caption("Mae Srey", "There she is.")
 	await _shot(district, player, "b2a_move", 0, Vector3(6.5, 0, 8.5), folder + "/1_house.png")
+	GameState.systems.erase("tutorial")
+	await _shot(district, player, "b3a_basket", 1, Vector3(9.5, 0, 8.7), folder + "/1b_use.png")
 	district.hud.set_glyph("")
 	await _shot(district, player, "b3b_carry", 0, Vector3(20, 0, 8), folder + "/2_walkway.png")
 	await _shot(district, player, "b5a_yay_mom", 1, Vector3(36, 0, 22), folder + "/3_landing.png")
