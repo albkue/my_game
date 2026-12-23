@@ -12,6 +12,13 @@
       "ends_act": true
     },
     {
+      "id": "beat_ritual",
+      "day": 1,
+      "phase": "Midday",
+      "dialogue": "a1_beat_ritual",
+      "if": "day <= 3"
+    },
+    {
       "id": "pheap_complaint",
       "day": 2,
       "phase": "Afternoon",
@@ -23,6 +30,14 @@
       "day": 3,
       "phase": "Afternoon",
       "dialogue": "kosal_day3"
+    },
+    {
+      "id": "beat_low_water",
+      "day": 4,
+      "phase": "Morning",
+      "dialogue": "a1_beat_low_water",
+      "if": "water.released_field >= 2 and water.field <= 4 and day <= 7",
+      "wait": true
     },
     {
       "id": "virendra_visit",
@@ -41,6 +56,12 @@
       "day": 7,
       "phase": "Afternoon",
       "dialogue": "dara_day7"
+    },
+    {
+      "id": "beat_watched",
+      "day": 8,
+      "phase": "Morning",
+      "dialogue": "a1_beat_watched"
     },
     {
       "id": "promotion",

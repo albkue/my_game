@@ -1,0 +1,16 @@
+{
+  "_note": "DRAFT. Act 1 escalation, beat 2 (days 4-7): the gate released water and the field is still low.",
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "text": "I gave Pheap's canal water. Her field is still low.",
+      "inner": true,
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Rith",
+      "text": "Either my numbers are wrong, or something drinks it on the way.",
+      "inner": true
+    }
+  }
+}

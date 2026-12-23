@@ -1,0 +1,16 @@
+{
+  "_note": "DRAFT. Act 1 escalation, beat 1 (days 1-3): the routine.",
+  "nodes": {
+    "start": {
+      "speaker": "Rith",
+      "text": "Wheel at dawn. Rod at the posts. Then the record.",
+      "inner": true,
+      "next": "b"
+    },
+    "b": {
+      "speaker": "Rith",
+      "text": "Ta Som says a canal tells you the truth if you ask it the same way every day.",
+      "inner": true
+    }
+  }
+}

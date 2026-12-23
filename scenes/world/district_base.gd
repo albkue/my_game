@@ -373,6 +373,7 @@ func _spawn_watchmen() -> void:
 		watchman.target = player
 		watchman.blocks_sight = _blocks_sight
 		watchman.spotted.connect(_on_spotted)
+		watchman.set_meta("from_day", int(spec.get("from_day", 1)))  # a patrol that joins later in the act
 		_on_watchman_made(watchman, spec)
 		add_child(watchman)
 		watchmen.append(watchman)
@@ -567,7 +568,7 @@ func _blocks_sight(point: Vector3) -> bool:
 func _update_watchmen() -> void:
 	var night := GameState.phase_name() == "Night" and not GameState.is_act_over()
 	for watchman in watchmen:
-		watchman.visible = night
+		watchman.visible = night and GameState.day >= int(watchman.get_meta("from_day", 1))
 
 
 func _on_back_to_title() -> void:

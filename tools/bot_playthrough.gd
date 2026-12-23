@@ -153,7 +153,8 @@ func _night_spots_left(things: Dictionary) -> Array:
 
 func _gates() -> void:
 	var picks := [[1, 1, 1], [2, 1, 0], [0, 2, 1], [1, 2, 0], [1, 0, 2], [2, 0, 1], [0, 1, 1], [1, 1, 0]]
-	for i in 12:
+	var repeated := _rng.randf() < 0.5 and Water.repeat_gates()
+	for i in (0 if repeated else 12):
 		if Water.set_gates(picks[_rng.randi() % picks.size()]):
 			break
 	GameState.systems.get_or_add("playtest", {"actions": []})["actions"].append(
