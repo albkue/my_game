@@ -4,28 +4,30 @@
     {
       "id": "a5_find_camp",
       "text": "Find your mother's house and follow the survivors to the old reservoir.",
-      "hint": "Follow the ruined river road west toward the smoke.",
+      "hint": "Look around the camp, then press E on your mat to sleep.",
       "show_if": "day == 1",
-      "done_if": "day >= 2"
+      "done_if": "day >= 2",
+      "target": ["Chenda's mat"]
     },
     {
       "id": "a5_gather_proof",
       "text": "Gather physical proof against Lord Virendra.",
-      "hint": "Check the places named by survivors: Ta Som's house, the record office, the water gate, and the embankment ruins.",
-      "show_if": "day >= 3 and day <= 8",
-      "done_if": "day >= 9"
+      "hint": "On day 6 you choose where to search. Sleep on your mat to reach the next day.",
+      "show_if": "day >= 2 and day <= 8",
+      "done_if": "day >= 9",
+      "target": ["Chenda's mat"]
     },
     {
       "id": "a5_find_indra",
-      "text": "Search the collapsed temple shrine.",
-      "hint": "A wounded stranger is hiding inside the occupied city.",
+      "text": "Indra is hiding nearby.",
+      "hint": "He is found on the afternoon of day 7. Nothing to search for yet.",
       "show_if": "day == 7 and indra_state == not_found",
       "done_if": "indra_state != not_found"
     },
     {
       "id": "a5_day9_choice",
       "text": "Decide how to face Lord Virendra before the fleet leaves.",
-      "hint": "Speak to the camp leader on day 9 to choose your path.",
+      "hint": "You will choose on the morning of day 9. Sleep on your mat if it is not day 9 yet.",
       "show_if": "day >= 9 and final_path == none",
       "done_if": "final_path != none"
     },

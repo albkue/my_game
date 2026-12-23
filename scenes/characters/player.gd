@@ -227,6 +227,8 @@ func nearest() -> Node3D:
 	var best: Node3D = null
 	var best_distance := INF
 	for thing in _nearby:
+		if not is_instance_valid(thing) or not thing.visible:  # a disabled thing keeps no prompt (its zone fires no exit)
+			continue
 		var distance := global_position.distance_squared_to(thing.global_position)
 		if distance < best_distance:
 			best = thing
