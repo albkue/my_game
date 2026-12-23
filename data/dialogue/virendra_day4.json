@@ -52,7 +52,10 @@
     "numbers2": {
       "speaker": "Lord Virendra",
       "text": "A good engineer watches the water. A wise one leaves the numbers to the clerks. Both are needed. Be the first, Rith. You are very good at it.",
-      "next": "numbers3"
+      "next": "numbers3",
+      "set": [
+        "heard_virendra_numbers = true"
+      ]
     },
     "numbers3": {
       "speaker": "Rith",

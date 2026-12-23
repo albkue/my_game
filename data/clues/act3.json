@@ -4,71 +4,100 @@
     "k1_thin_stones": {
       "kind": "clue",
       "title": "Stones cut thin from behind",
-      "text": "Facing stones by the river gate ring hollow. Someone cut them thin from behind."
+      "text": "Facing stones by the river gate ring hollow. Someone cut them thin from behind.",
+      "hero_id": "Kosal",
+      "contradicts_ids": [
+        "thon_repair"
+      ],
+      "margin": "Royal repair work, he said. A repair does not make stone thinner."
     },
     "k2_clamps_removed": {
       "kind": "clue",
       "title": "Iron clamps removed; joints packed with soil",
       "text": "Where the iron clamps should hold the stones, the holes are empty and packed with soil.",
-      "award_if": "looked_joint == true and tapped_sample == true"
+      "award_if": "looked_joint == true and tapped_sample == true",
+      "hero_id": "Kosal",
+      "contradicts_ids": [
+        "thon_repair"
+      ],
+      "margin": "A repair puts clamps in. These were taken out."
     },
     "k3_mok_stone_cut": {
       "kind": "clue",
       "title": "Mok's stone did not slip; it was cut",
-      "text": "The stone that crushed Mok's leg was cut so thin behind that its own weight broke it loose."
+      "text": "The stone that crushed Mok's leg was cut so thin behind that its own weight broke it loose.",
+      "hero_id": "Kosal"
     },
     "k4_thon_debts_paid": {
       "kind": "clue",
       "title": "Thon's debts are suddenly paid",
-      "text": "The healer comes every day and is paid in silver. There is new cloth in Thon's house."
+      "text": "The healer comes every day and is paid in silver. There is new cloth in Thon's house.",
+      "hero_id": "Kosal"
     },
     "k5_heng_pays_thon": {
       "kind": "clue",
       "title": "A man in Virendra's household colours pays Thon",
-      "text": "Steward Heng met Thon at the embankment after dark and gave him a heavy bundle."
+      "text": "Steward Heng met Thon at the embankment after dark and gave him a heavy bundle.",
+      "hero_id": "Kosal"
     },
     "k6_strangers_pace": {
       "kind": "clue",
       "title": "Strangers pace the embankment by the river gate",
-      "text": "A guard of the Cham embassy counted his steps along the bank and stopped at the stone Thon wants decorated."
+      "text": "A guard of the Cham embassy counted his steps along the bank and stopped at the stone Thon wants decorated.",
+      "hero_id": "Kosal"
     },
     "w1_weakened_on_purpose": {
       "kind": "insight",
       "title": "The wall is being weakened on purpose",
-      "text": "Thin stones and missing clamps in one section are not old work."
+      "text": "Thin stones and missing clamps in one section are not old work.",
+      "hero_id": "Kosal",
+      "contradicts_ids": [
+        "thon_repair"
+      ],
+      "margin": "This was never a repair."
     },
     "w2_risk_lives": {
       "kind": "insight",
       "title": "Someone would risk workers' lives for this",
-      "text": "A stone cut to fall crushed a man. Whoever did it did not mind who stood below."
+      "text": "A stone cut to fall crushed a man. Whoever did it did not mind who stood below.",
+      "hero_id": "Kosal"
     },
     "w3_thon_paid_by_virendra": {
       "kind": "insight",
       "title": "Thon was paid by Virendra's household",
-      "text": "The silver that paid for the healer came from Steward Heng."
+      "text": "The silver that paid for the healer came from Steward Heng.",
+      "hero_id": "Kosal"
     },
     "t3_weak_wall": {
       "kind": "truth",
       "title": "The weak wall",
-      "text": "Proof that the river landing embankment was made weak on purpose."
+      "text": "Proof that the river landing embankment was made weak on purpose.",
+      "hero_id": "Kosal",
+      "contradicts_ids": [
+        "thon_repair"
+      ],
+      "margin": "Not a repair. A door, cut into the wall."
     },
     "p1_scouts_counted": {
       "kind": "insight",
       "title": "The strangers counted the weak stone",
       "text": "A Cham guard walked to exactly the stone that was cut thin.",
-      "player_only": true
+      "player_only": true,
+      "hero_id": "Kosal"
     },
     "p2_low_water_open_gate": {
       "kind": "insight",
       "title": "Low water and an open gate",
       "text": "The water is taken, and a gate is to be opened on the new moon.",
-      "player_only": true
+      "player_only": true,
+      "hero_id": "Kosal"
     },
     "p3_virendras_plan": {
       "kind": "insight",
       "title": "Virendra's plan: low water, open gate, weak wall",
       "text": "The river will be low, the gate will be open and the wall beside it will not hold.",
-      "player_only": true
+      "player_only": true,
+      "hero_id": "Kosal"
     }
   },
   "links": [
@@ -145,5 +174,12 @@
       ],
       "makes": "p3_virendras_plan"
     }
-  ]
+  ],
+  "claims": {
+    "thon_repair": {
+      "by": "Thon",
+      "text": "Royal repair work. Well paid.",
+      "heard_if": "heard_thon_repair == true"
+    }
+  }
 }
