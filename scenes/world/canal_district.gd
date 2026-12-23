@@ -188,7 +188,14 @@ func _ready() -> void:
 ## The canal district's own parts of the common build: the water and its panel.
 func _on_hud_ready() -> void:
 	Water.changed.connect(_on_water_changed)
+	Water.gates_cut.connect(_on_gates_cut)
 	_on_water_changed()
+
+
+## The drought shut something overnight: say which, so the dry canal is no surprise.
+func _on_gates_cut(names: Array) -> void:
+	for gate: String in names:
+		hud.toast(tr("The reservoir is low. Less water goes through the %s gate.") % tr(gate))
 
 
 func _add_panels() -> void:
@@ -407,8 +414,8 @@ func _update_canals() -> void:
 		for surface: MeshInstance3D in canal_surfaces[g]:
 			surface.material_override = _bed_material if dry else canal_water[g]
 			surface.position.y = -CANAL_BED_DEPTH if dry else -WATER_DEPTH
-		# ponytail: gates only change at the gate wheel, never with Rith in a canal; push him
-		# out first if gates ever change elsewhere.
+		# ponytail: gates open only at the gate wheel; the drought only lowers them, which removes
+		# walls and never traps him. Push him out first if a gate ever opens elsewhere.
 		for wall: StaticBody3D in canal_walls[g]:
 			wall.collision_layer = 0 if dry else 1
 		for wall: StaticBody3D in ford_walls[g]:

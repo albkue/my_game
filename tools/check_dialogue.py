@@ -82,7 +82,7 @@ def check_expr(expr: str, is_action: bool, where: str, problems: list[str]) -> N
     if flag in ("day", "clues", "act") or flag.startswith("water."):
         if not re.fullmatch(r"-?\d+", raw):
             problems.append(f"{where}: {flag} must be compared with a number ('{expr}')")
-        if flag.startswith("water.") and flag[6:] not in (*WATER_POINTS, "gap_days"):
+        if flag.startswith("water.") and flag[6:].removeprefix("released_") not in (*WATER_POINTS, "gap_days"):
             problems.append(f"{where}: unknown water point '{flag[6:]}' ({WATER_POINTS})")
         return
     if flag == "phase" or flag.startswith("card."):

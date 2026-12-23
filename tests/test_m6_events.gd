@@ -20,6 +20,7 @@ func _ready() -> void:
 func _fresh() -> void:
 	GameState.reset()
 	GameState.start_act(1)
+	GameState.systems["story"] = {"done": ["beat_ritual"]}  # the day 1 beat has its own test (test_act1_gates)
 
 
 func _test_director() -> void:

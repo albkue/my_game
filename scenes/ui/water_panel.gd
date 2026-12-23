@@ -12,6 +12,7 @@ var _body: VBoxContainer
 var _rows: Array = []  # per gate: its three setting buttons
 var _total: Label
 var _release: Button
+var _repeat: Button
 
 
 func _ready() -> void:
@@ -86,6 +87,11 @@ func edit_gates() -> bool:
 	_release.text = tr("Release water")
 	_release.pressed.connect(_finish.bind(true))
 	actions.add_child(_release)
+	_repeat = Button.new()
+	_repeat.text = tr("Same gates as yesterday")
+	_repeat.disabled = not Water.can_repeat_gates()
+	_repeat.pressed.connect(_repeat_gates)
+	actions.add_child(_repeat)
 	var cancel := Button.new()
 	cancel.text = tr("Cancel")
 	cancel.pressed.connect(_finish.bind(false))
@@ -149,6 +155,13 @@ func _update_total() -> void:
 	var cap := Water.daily_supply()
 	_total.text = tr("Water released: %d of %d units") % [total, cap]
 	_release.disabled = total > cap
+
+
+func _repeat_gates() -> void:
+	if Water.repeat_gates():
+		active = false
+		_panel.hide()
+		closed.emit(true)  # the same as a release: the district spends the morning
 
 
 func _finish(release: bool) -> void:

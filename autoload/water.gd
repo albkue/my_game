@@ -8,6 +8,7 @@ extends Node
 ## State lives in GameState.systems["water"] so it is saved with the game.
 
 signal changed
+signal gates_cut(names: Array)  # drought: gates lowered today because the reservoir cannot feed them
 
 const GATES: Array[String] = ["North", "East", "Moat"]
 const POINTS: Array[String] = ["town", "field", "moat"]  # where each gate's canal ends
@@ -78,6 +79,23 @@ func set_gates(settings: Array) -> bool:
 	return true
 
 
+## "Same gates as yesterday": gates stay as set, so this re-releases them. Not on Day 1 (there is no
+## yesterday), not after the morning, and not on a day the drought lowered a gate (not yesterday's then).
+func can_repeat_gates() -> bool:
+	var settings := gates()
+	return GameState.day > 1 and can_set_gates() and int(state().get("cut_day", 0)) != GameState.day and settings.size() == GATES.size() \
+		and settings.all(func(g: int) -> bool: return g >= 0 and g < SETTINGS.size()) and total(settings) <= daily_supply()
+
+
+func repeat_gates() -> bool:
+	return can_repeat_gates() and set_gates(gates())
+
+
+## Units the gate to a point releases today, whatever arrives.
+func released(point: String) -> int:
+	return FLOW[gates()[POINTS.find(point)]]
+
+
 ## What arrives at each point today with the current gates.
 func arrivals() -> Dictionary:
 	var flows := _flows(gates())
@@ -123,8 +141,13 @@ func _on_time_changed(day: int, _phase: int) -> void:
 	var s := state()
 	# Settle every day that has ended, once each, with the gates as they were.
 	while int(s["last_day"]) < day:
+		_fit_to_supply(int(s["last_day"]))  # a jump over several days meets the drought too
 		_settle(int(s["last_day"]))
 		s["last_day"] = int(s["last_day"]) + 1
+	if not GameState.is_act_over():
+		var cut := _fit_to_supply(day)
+		if not cut.is_empty():
+			gates_cut.emit(cut)
 	changed.emit()
 
 
@@ -140,6 +163,28 @@ func moat_state_for(moat_level: int) -> String:
 func _on_act_ended(ended_act: int) -> void:
 	if ended_act == 1:
 		GameState.set_flag("moat_state", moat_state_for(level("moat")))
+
+
+## The reservoir never gives more than the day's supply, wherever the gates were left: the smallest
+## opening shuts first; on a tie the moat goes before the field, and the field before the town.
+## Returns the names of the gates it lowered.
+func _fit_to_supply(day: int) -> Array:
+	var settings := gates()
+	var cut: Array = []
+	while total(settings) > daily_supply(day):
+		var pick := -1
+		for g in settings.size():
+			if settings[g] > 0 and (pick < 0 or settings[g] <= settings[pick]):
+				pick = g
+		settings[pick] -= 1
+		cut.append(GATES[pick])
+	if not cut.is_empty():
+		state()["gates"] = settings
+		state()["cut_day"] = day
+		for entry in log_entries():  # a save from before this rule may already hold today's record
+			if int(entry["day"]) == day:
+				entry["recorded"] = _flows(settings)
+	return cut
 
 
 func _settle(day: int) -> void:
