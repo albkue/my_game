@@ -194,6 +194,24 @@ def check_clues(path: Path, problems: list[str]) -> None:
             problems.append(f"{path.name}:{card_id}: needs kind (clue/insight/truth), title and text")
         if "award_if" in card:
             check_expr(card["award_if"], False, f"{path.name}:{card_id} award_if", problems)
+        where = f"{path.name}:{card_id}"
+        heroes = ("Chenda", "Rith", "Bopha", "Kosal")  # as in scenes/systems/lens_rules.gd
+        if "hero_id" in card and card["hero_id"] not in heroes:
+            problems.append(f"{where}: unknown hero_id '{card['hero_id']}'")
+        for hero, rule in card.get("shared", {}).items():
+            if hero not in heroes:
+                problems.append(f"{where}: unknown hero '{hero}' in shared")
+            check_expr(rule, False, f"{where} shared", problems)
+        if bool(card.get("contradicts_ids")) != bool(card.get("margin")):
+            problems.append(f"{where}: contradicts_ids and margin go together")
+        for other in card.get("contradicts_ids", []):
+            if other not in CARDS and other not in data.get("claims", {}):
+                problems.append(f"{where}: contradicts unknown card or claim '{other}'")
+    for claim_id, claim in data.get("claims", {}).items():
+        if not claim.get("by") or not claim.get("text") or not claim.get("heard_if"):
+            problems.append(f"{path.name}:{claim_id}: a claim needs by, text and heard_if")
+        else:
+            check_expr(claim["heard_if"], False, f"{path.name}:{claim_id} heard_if", problems)
     made = set()
     for i, rule in enumerate(data["links"], 1):
         where = f"{path.name} link {i}"

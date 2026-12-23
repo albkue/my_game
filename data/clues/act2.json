@@ -4,43 +4,54 @@
     "b1_river_gate": {
       "kind": "clue",
       "title": "Jayasena asks about the river gate",
-      "text": "He asked when the river turns back, and then about the great gate by the landing. He was not curious. He was counting."
+      "text": "He asked when the river turns back, and then about the great gate by the landing. He was not curious. He was counting.",
+      "hero_id": "Bopha"
     },
     "b2_many_soldiers": {
       "kind": "clue",
       "title": "Too many soldiers for a peace embassy",
-      "text": "The kitchens bake for far more men than an envoy needs, and his guards stand at the exits."
+      "text": "The kitchens bake for far more men than an envoy needs, and his guards stand at the exits.",
+      "hero_id": "Bopha"
     },
     "b3_gate_moon_governor": {
       "kind": "clue",
       "title": "The gate, the new moon, the governor",
-      "text": "Lord Virendra told the envoy: the water will be low and the gate will be open on the new moon, and a governor remembers his friends."
+      "text": "Lord Virendra told the envoy: the water will be low and the gate will be open on the new moon, and a governor remembers his friends.",
+      "hero_id": "Bopha"
     },
     "b4_virendra_seal": {
       "kind": "clue",
       "title": "Virendra's seal on a gift to the envoy",
-      "text": "A lacquered box in the guest house, sealed with Lord Virendra's wax, brought from outside the palace."
+      "text": "A lacquered box in the guest house, sealed with Lord Virendra's wax, brought from outside the palace.",
+      "hero_id": "Bopha"
     },
     "b5_bird_token": {
       "kind": "clue",
       "title": "A bird token on a Cham guard's belt",
-      "text": "A small carved bird, worn by one soldier of the embassy."
+      "text": "A small carved bird, worn by one soldier of the embassy.",
+      "hero_id": "Bopha"
     },
     "i5_not_peace": {
       "kind": "insight",
       "title": "The embassy is not here for peace",
-      "text": "An envoy who asks about the river and the gate, and brings soldiers to the exits, has come to use the water."
+      "text": "An envoy who asks about the river and the gate, and brings soldiers to the exits, has come to use the water.",
+      "hero_id": "Bopha"
     },
     "t2_overheard_name": {
       "kind": "truth",
       "title": "The name Bopha overheard",
-      "text": "Lord Virendra and the Cham envoy plan to have the river gate open on the new moon."
+      "text": "Lord Virendra and the Cham envoy plan to have the river gate open on the new moon.",
+      "hero_id": "Bopha",
+      "shared": {
+        "Chenda": "name_state == carried_home"
+      }
     },
     "i6_boy_was_cham": {
       "kind": "insight",
       "title": "The boy was Cham",
       "text": "The bird on the guard's belt is the bird the boy in the reeds carried.",
-      "player_only": true
+      "player_only": true,
+      "hero_id": "Bopha"
     }
   },
   "links": [

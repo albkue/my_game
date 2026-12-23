@@ -11,13 +11,17 @@ const KIND_COLOR := {
 	"memory": Color(0.90, 0.86, 0.76),  # something Chenda saw in the prologue (not counted as a clue)
 }
 
+const GRID_MAX_HEIGHT := 210.0
+
 var active := false
 
 var _panel: PanelContainer
 var _grid: GridContainer
+var _scroll: ScrollContainer  # a full board scrolls, so Link and Close stay on screen
 var _detail: Label
 var _message: Label
 var _link: Button
+var _lens: Button
 var _selected: Array[String] = []
 var _buttons := {}  # card id -> its button in the grid
 
@@ -45,7 +49,11 @@ func _ready() -> void:
 	_grid.columns = 3
 	_grid.add_theme_constant_override("h_separation", 8)
 	_grid.add_theme_constant_override("v_separation", 8)
-	column.add_child(_grid)
+	_scroll = ScrollContainer.new()
+	_scroll.follow_focus = true
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.add_child(_grid)
+	column.add_child(_scroll)
 	_detail = Label.new()
 	_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_detail.custom_minimum_size = Vector2(700, 48)
@@ -58,6 +66,11 @@ func _ready() -> void:
 	_link.text = tr("Link")
 	_link.pressed.connect(link_selected)
 	actions.add_child(_link)
+	_lens = Button.new()
+	_lens.toggle_mode = true
+	_lens.text = tr("Who knows?")
+	_lens.toggled.connect(_on_lens_toggled)
+	actions.add_child(_lens)
 	var close := Button.new()
 	close.text = tr("Close")
 	close.pressed.connect(_close)
@@ -86,6 +99,32 @@ func select(card_id: String, on: bool) -> void:
 		_selected.erase(card_id)
 	_message.text = ""
 	_refresh(card_id)
+
+
+func _on_lens_toggled(on: bool) -> void:
+	Board.set_lens(on)
+	_refresh()
+
+
+## The lens belongs to the three acts where the truth pieces are gathered.
+func _lens_shows() -> bool:
+	return GameState.act >= 1 and GameState.act <= 3 and Board.lens_on()
+
+
+## The lines the lens adds under a card's title.
+func _lens_badge(card_id: String) -> String:
+	var lines := ""
+	var unknown := Board.unknown_to(card_id)
+	if unknown.size() == 4:
+		lines += "\n" + tr("Only you see this")
+	elif not unknown.is_empty():
+		var names: Array[String] = []
+		for hero in unknown:
+			names.append(tr(hero))
+		lines += "\n" + tr("Unknown to %s") % ", ".join(names)
+	if not Board.margin_notes(card_id).is_empty():
+		lines += "  \u270e"
+	return lines
 
 
 ## `toggled` passes `on` first; bind appends the card id after it.
@@ -144,12 +183,14 @@ func _refresh(focus_id := "") -> void:
 		_grid.remove_child(child)
 		child.queue_free()
 	_buttons.clear()
+	_lens.visible = GameState.act >= 1 and GameState.act <= 3
+	_lens.set_pressed_no_signal(Board.lens_on())
 	for card_id in GameState.cards():
 		var card := Board.card(card_id)
 		var button := Button.new()
 		button.toggle_mode = true
 		button.button_pressed = _selected.has(card_id)
-		button.text = tr(card["title"])
+		button.text = tr(card["title"]) + (_lens_badge(card_id) if _lens_shows() else "")
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.custom_minimum_size = Vector2(230, 56)
 		button.modulate = KIND_COLOR[card["kind"]]
@@ -164,8 +205,17 @@ func _refresh(focus_id := "") -> void:
 		var lines: Array[String] = []
 		for card_id in _selected:
 			lines.append("%s: %s" % [tr(Board.card(card_id)["title"]), tr(Board.card(card_id)["text"])])
+			if _lens_shows():
+				for note in Board.margin_notes(card_id):
+					lines.append("\u270e " + note)
 		_detail.text = "\n".join(lines) if not lines.is_empty() else tr("Pick a card to read it.")
 	_link.disabled = _selected.size() != 2
+	_fit_grid.call_deferred()
+
+
+## As tall as the cards, up to a height that leaves room for the text and buttons.
+func _fit_grid() -> void:
+	_scroll.custom_minimum_size.y = minf(_grid.get_combined_minimum_size().y, GRID_MAX_HEIGHT)
 
 
 ## Deferred, so it runs after quick successive refreshes; looks the button up again by id.

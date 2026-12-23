@@ -3,7 +3,10 @@ extends Node
 ## Which cards Rith holds lives in GameState (cards, add_card), so it is saved with the game.
 ## Linking two held cards that match a rule makes a new card; wrong links do nothing.
 
+const Lens := preload("res://scenes/systems/lens_rules.gd")
+
 var _cards: Dictionary = {}
+var _claims: Dictionary = {}  # what people said, which a card may contradict
 var _links: Array = []
 var _card_act: Dictionary = {}  # card id -> the act whose clue file defines it
 
@@ -18,11 +21,35 @@ func _ready() -> void:
 		for card_id in data["cards"]:
 			_card_act[card_id] = act
 		_links.append_array(data["links"])
+		_claims.merge(data.get("claims", {}))
 
 
 func card(card_id: String) -> Dictionary:
 	assert(_cards.has(card_id), "Unknown card: %s" % card_id)
 	return _cards[card_id]
+
+
+## The heroes who do not know a card (Contradiction Lens; rules in lens_rules.gd).
+func unknown_to(card_id: String) -> Array[String]:
+	return Lens.unknown_to(card(card_id), GameState.check)
+
+
+## One line per thing a held card contradicts: the margin note, then what was said or which card.
+func margin_notes(card_id: String) -> Array[String]:
+	var notes: Array[String] = []
+	for other in Lens.conflicts(card_id, _cards, _claims, GameState.cards(), GameState.check):
+		var against: String = tr(_cards[other]["title"]) if _cards.has(other) else '%s: "%s"' % [tr(_claims[other]["by"]), tr(_claims[other]["text"])]
+		notes.append("%s  (%s)" % [tr(card(card_id)["margin"]), against])
+	return notes
+
+
+## The lens is a view the player switches on; it is saved with the board.
+func lens_on() -> bool:
+	return _state().get("lens", false)
+
+
+func set_lens(on: bool) -> void:
+	_state()["lens"] = on
 
 
 ## Gives every card whose "award_if" condition (data/clues) now holds and that Rith does not hold yet:

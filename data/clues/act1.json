@@ -4,63 +4,98 @@
     "c1_dry_field": {
       "kind": "clue",
       "title": "Pheap's dry field",
-      "text": "The record says her canal was full yesterday. Her rice looks like old rope."
+      "text": "The record says her canal was full yesterday. Her rice looks like old rope.",
+      "hero_id": "Rith"
     },
     "c2_measured_less": {
       "kind": "clue",
       "title": "Measured less than recorded",
       "award_if": "water.gap_days >= 3",
-      "text": "On three days I measured at two or more posts. Less water arrived than the record says left the gates."
+      "text": "On three days I measured at two or more posts. Less water arrived than the record says left the gates.",
+      "hero_id": "Rith",
+      "shared": {
+        "Kosal": "kosal_knows_water == true",
+        "Bopha": "bopha_knows_water == true"
+      },
+      "contradicts_ids": [
+        "virendra_numbers"
+      ],
+      "margin": "He called measuring a difficult art. My rod said the same thing three days running."
     },
     "c3_night_carts": {
       "kind": "clue",
       "title": "Night carts",
-      "text": "Ox carts on the reservoir road after midnight, without lamps, loaded with sealed water jars."
+      "text": "Ox carts on the reservoir road after midnight, without lamps, loaded with sealed water jars.",
+      "hero_id": "Rith"
     },
     "c4_side_gate": {
       "kind": "clue",
       "title": "The side gate is open",
-      "text": "A small gate behind the reeds, on no plan. Open. Water runs through it toward the estates."
+      "text": "A small gate behind the reeds, on no plan. Open. Water runs through it toward the estates.",
+      "hero_id": "Rith"
     },
     "c5_orders_from_above": {
       "kind": "clue",
       "title": "\"Orders from above\"",
-      "text": "The night guard says the side gate stays open on orders from above. Above him. Above me."
+      "text": "The night guard says the side gate stays open on orders from above. Above him. Above me.",
+      "hero_id": "Rith"
     },
     "c6_sale_order": {
       "kind": "clue",
       "title": "Sale order with Virendra's seal",
-      "text": "Water from the reservoir, sold to three estates and a merchant house. Sealed by Lord Virendra."
+      "text": "Water from the reservoir, sold to three estates and a merchant house. Sealed by Lord Virendra.",
+      "hero_id": "Rith"
     },
     "c7_green_gardens": {
       "kind": "clue",
       "title": "Green estate gardens",
-      "text": "Behind the estate wall: fountains running, fruit trees green. In the dry season."
+      "text": "Behind the estate wall: fountains running, fruit trees green. In the dry season.",
+      "hero_id": "Rith"
     },
     "i1_lost_on_the_way": {
       "kind": "insight",
       "title": "Water is lost between the reservoir and the fields",
-      "text": "The gates release what the record says. The fields do not receive it."
+      "text": "The gates release what the record says. The fields do not receive it.",
+      "hero_id": "Rith",
+      "shared": {
+        "Kosal": "kosal_knows_water == true",
+        "Bopha": "bopha_knows_water == true"
+      },
+      "contradicts_ids": [
+        "virendra_numbers"
+      ],
+      "margin": "He would leave the numbers to the clerks. The clerks' numbers do not reach the fields."
     },
     "i2_taken_at_night": {
       "kind": "insight",
       "title": "Water is taken at night",
-      "text": "The side gate and the carts work when no engineer is watching."
+      "text": "The side gate and the carts work when no engineer is watching.",
+      "hero_id": "Rith"
     },
     "i3_someone_powerful": {
       "kind": "insight",
       "title": "Someone powerful is selling water",
-      "text": "Guards who obey 'above', gardens that stay green: whoever profits sits high."
+      "text": "Guards who obey 'above', gardens that stay green: whoever profits sits high.",
+      "hero_id": "Rith"
     },
     "i4_stolen_on_purpose": {
       "kind": "insight",
       "title": "The water is stolen on purpose",
-      "text": "Not a leak and not my mistake. Someone takes it, and hides it."
+      "text": "Not a leak and not my mistake. Someone takes it, and hides it.",
+      "hero_id": "Rith"
     },
     "water_ledger": {
       "kind": "truth",
       "title": "The Water ledger",
-      "text": "Proof that the city's water is being stolen and sold, and the record falsified to hide it."
+      "text": "Proof that the city's water is being stolen and sold, and the record falsified to hide it.",
+      "hero_id": "Rith",
+      "shared": {
+        "Bopha": "ledger_state == passed"
+      },
+      "contradicts_ids": [
+        "virendra_numbers"
+      ],
+      "margin": "Leave the numbers to the clerks, he said. The clerks' numbers are false."
     }
   },
   "links": [
@@ -113,5 +148,12 @@
         "ledger_strength = weak"
       ]
     }
-  ]
+  ],
+  "claims": {
+    "virendra_numbers": {
+      "by": "Lord Virendra",
+      "text": "A wise one leaves the numbers to the clerks.",
+      "heard_if": "heard_virendra_numbers == true"
+    }
+  }
 }

@@ -666,6 +666,16 @@
       "type": "bool",
       "default": false,
       "set_in": "act3"
+    },
+    "heard_virendra_numbers": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act1"
+    },
+    "heard_thon_repair": {
+      "type": "bool",
+      "default": false,
+      "set_in": "act3"
     }
   },
   "retired": [
