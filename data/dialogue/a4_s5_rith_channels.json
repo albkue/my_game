@@ -1,29 +1,39 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 5 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 5; contract: 09-Game/Act 4/Segment 5 Dialogue Spec.md. Dawn, Rith alive and the old channels known (whichever route taught him): a crowd at the channel mouth; Ta Som stays behind to close the gate and dies (the rules set ta_som_alive = false).",
+  "_note": "DRAFT 2026-12-23: segment 5 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 5 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[Grey light through smoke. A crowd at the entrance to a forgotten channel. Ta Som, leaning on his stick.]",
+      "text": "Grey light through smoke. A crowd waits at the mouth of a forgotten channel. Ta Som is there, leaning on his stick.",
       "next": "t1"
     },
     "t1": {
       "speaker": "Ta Som",
-      "text": "[Go through. All of you. Follow the engineer.]",
+      "text": "Go through. All of you. Follow the engineer.",
       "next": "r1"
     },
     "r1": {
       "speaker": "Rith",
-      "text": "[You first, teacher.]",
+      "text": "You first, teacher.",
       "next": "t2"
     },
     "t2": {
       "speaker": "Ta Som",
-      "text": "[No. Someone has to close the gate behind you. I know where the pin is. I put it there forty years ago. (He smiles.) Measure twice, Rith. Then once more.]",
-      "next": "s"
+      "text": "No. Someone has to close the gate behind you. I know where the pin is. I put it there forty years ago.",
+      "next": "smile"
     },
     "s": {
       "speaker": "",
-      "text": "[The last refugees pass. The channel gate drops behind them. Ta Som does not come through.]"
+      "text": "The last of them pass through. The channel gate drops behind them. Ta Som does not come through."
+    },
+    "smile": {
+      "speaker": "",
+      "text": "Ta Som smiles.",
+      "next": "t3"
+    },
+    "t3": {
+      "speaker": "Ta Som",
+      "text": "Measure twice, Rith. Then once more.",
+      "next": "s"
     }
   }
 }

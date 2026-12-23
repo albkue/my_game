@@ -1,35 +1,41 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 3 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 3; contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. The weak embankment. The choice sets choice.s3_kosal to hold or lead_away. Holding starts the stone carrying (the player carries stones from the pile to the gap); leading away goes on to a4_s3_camp.",
+  "_note": "DRAFT 2026-12-23: segment 3 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[Rams strike the stone. The decorative band of lotus and waves cracks across the middle.]",
-      "next": "k1"
+      "text": "Rams strike the stone. The carved band of lotus and waves cracks across the middle.",
+      "next": "m1",
+      "branch": [
+        {
+          "if": "wall_option == obey",
+          "next": "k1"
+        }
+      ]
     },
     "k1": {
       "speaker": "Kosal",
-      "text": "[My lotus. My beautiful lie. (only if he carved it)]",
+      "text": "My lotus. My beautiful lie.",
       "next": "m1"
     },
     "m1": {
       "speaker": "Mok",
-      "text": "[Kosal! It's going!]",
+      "text": "Kosal! It's going!",
       "next": "c"
     },
     "c": {
       "speaker": "Kosal",
-      "text": "[Choice: hold the breach, or lead the workers away.]",
+      "text": "Hold it, or get them out.",
       "inner": true,
       "choices": [
         {
-          "text": "[Hold the breach.]",
+          "text": "Hold the breach.",
           "set": [
             "choice.s3_kosal = hold"
           ],
           "next": "hold"
         },
         {
-          "text": "[Lead the workers away.]",
+          "text": "Lead the workers away.",
           "set": [
             "choice.s3_kosal = lead_away"
           ],
@@ -39,11 +45,11 @@
     },
     "hold": {
       "speaker": "Kosal",
-      "text": "[Stones! Anything! Fill the gap!]"
+      "text": "Stones! Anything! Fill the gap!"
     },
     "away": {
       "speaker": "Kosal",
-      "text": "[Back! To the river district! Wake everyone!]"
+      "text": "Back! Get back from the wall! Wake everyone!"
     }
   }
 }

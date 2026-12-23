@@ -1,19 +1,19 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 2 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 2; contract: 09-Game/Act 4/Segment 2 Dialogue Spec.md. City Rith when Khim's men hold the gate (the kept ledger delivered to Khim at dusk, with orders).",
+  "_note": "DRAFT 2026-12-23: segment 2 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 2 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "Khim's guard",
-      "text": "[Engineer! We caught them. Three of Lord Virendra's men with their hands on the wheel.]",
+      "text": "Engineer! We caught them. Three of Lord Virendra's men with their hands on the wheel.",
       "next": "r1"
     },
     "r1": {
       "speaker": "Rith",
-      "text": "[Is it closed?]",
+      "text": "Is it closed?",
       "next": "g2"
     },
     "g2": {
       "speaker": "Khim's guard",
-      "text": "[Closed. And staying closed.]"
+      "text": "Closed. And staying closed."
     }
   }
 }

@@ -1,9 +1,9 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 5 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 5; contract: 09-Game/Act 4/Segment 5 Dialogue Spec.md. The end of Act 4 (acts.json end_dialogue): the act ending image, fire reflected in the moat, by moat_night (deep water, a shallow band, cracked mud), then the caption 'Act 5: Ashes'. The image itself is the end screen's backdrop (a placeholder until the three images exist).",
+  "_note": "DRAFT 2026-12-23: act ending lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 5 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[Fire reflected in the moat.]",
+      "text": "Fire in the moat.",
       "branch": [
         {
           "if": "moat_night == high",
@@ -18,22 +18,22 @@
     },
     "low": {
       "speaker": "",
-      "text": "[The fire shines on cracked mud with a few puddles.]",
+      "text": "It shines on cracked mud and a few shallow puddles.",
       "next": "cap"
     },
     "normal": {
       "speaker": "",
-      "text": "[The fire is mirrored in a shallow band of water.]",
+      "text": "It lies on a shallow band of water.",
       "next": "cap"
     },
     "high": {
       "speaker": "",
-      "text": "[The fire is mirrored in deep water.]",
+      "text": "It burns a second time in the deep water.",
       "next": "cap"
     },
     "cap": {
       "speaker": "",
-      "text": "[Act 5: Ashes.]"
+      "text": "Act 5: Ashes"
     }
   }
 }

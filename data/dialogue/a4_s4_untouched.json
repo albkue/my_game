@@ -1,14 +1,14 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 4 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 4; contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md. After she escapes the informant scene (an ally was there): from a window she sees Virendra's compound untouched. The rules award the card 'Virendra's house untouched'.",
+  "_note": "DRAFT 2026-12-23: segment 4 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[From a window she sees Virendra's compound across the square: his own guards at the gate, torches steady. The Cham soldiers pass it without stopping.]",
+      "text": "From a window she sees Lord Virendra's compound across the square. His own guards stand at the gate, torches steady. The Cham soldiers pass it without stopping.",
       "next": "b"
     },
     "b": {
       "speaker": "Bopha",
-      "text": "[They're not touching his house. Everything is burning, and they're not touching his house.]",
+      "text": "They're not touching his house. Everything is burning, and they're not touching his house.",
       "inner": true
     }
   }

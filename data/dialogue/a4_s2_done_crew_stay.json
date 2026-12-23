@@ -1,9 +1,32 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 2 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 2; contract: 09-Game/Act 4/Segment 2 Dialogue Spec.md. After Rith and the crew have turned the wheel: the gate is closed (the late closing leaves it half open; the rules decide).",
+  "_note": "DRAFT 2026-12-23: segment 2 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 2 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[The wheel stops. The water stops. Sambath and the crew breathe.]"
+      "text": "The wheel stops. The water stops.",
+      "next": "a"
+    },
+    "a": {
+      "speaker": "",
+      "text": "Sambath and the crew lean on the spokes and breathe."
+    },
+    "late": {
+      "speaker": "",
+      "text": "The wheel jams halfway. Water still runs through.",
+      "next": "late2"
+    },
+    "late2": {
+      "speaker": "",
+      "text": "Sambath and the crew can turn it no further."
     }
-  }
+  },
+  "entries": [
+    {
+      "if": "choice.s2_timer_ok == false",
+      "node": "late"
+    },
+    {
+      "node": "start"
+    }
+  ]
 }

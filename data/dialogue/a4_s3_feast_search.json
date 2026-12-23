@@ -1,9 +1,24 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 3 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 3; contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. DRAFT scene (no script): the search for Mok and the workers after the breach. Drafted from 'His segment becomes a search for Mok and the workers.'",
+  "_note": "DRAFT 2026-12-23: segment 3 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. This scene has no script: all of it is new.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[The breach is open. Kosal searches the camp road for Mok and the workers.]"
+      "text": "The bank is broken open. Kosal searches the camp road for Mok and the workers.",
+      "next": "some",
+      "branch": [
+        {
+          "if": "workers_trust >= 2",
+          "next": "found"
+        }
+      ]
+    },
+    "found": {
+      "speaker": "",
+      "text": "Mok is already limping up the road, the others behind him."
+    },
+    "some": {
+      "speaker": "",
+      "text": "At last Mok answers out of the smoke. Not all the others do."
     }
   }
 }

@@ -1,13 +1,28 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 2 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 2; contract: 09-Game/Act 4/Segment 2 Dialogue Spec.md. The old channels, Sambath's route (ta_som_bond < 2): the same, with the crew's way. Sets the route.",
+  "_note": "DRAFT 2026-12-23: segment 2 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 2 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "Rith",
-      "text": "[Sambath's way. Forty years of mud, and the pin is still where someone left it. (He pulls the lower pin; the gate falls shut above him.)]",
+      "text": "Sambath's way. Forty years of mud, and the pin is still where someone left it.",
       "inner": true,
       "set": [
         "choice.s2_route = channels"
+      ],
+      "next": "pin",
+      "branch": [
+        {
+          "if": "choice.s2_timer_ok == false",
+          "next": "stuck"
+        }
       ]
+    },
+    "pin": {
+      "speaker": "",
+      "text": "He pulls the lower pin. Above him, the gate falls shut."
+    },
+    "stuck": {
+      "speaker": "",
+      "text": "He pulls the lower pin. Above him, the gate drops and sticks halfway."
     }
   }
 }

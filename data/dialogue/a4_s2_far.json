@@ -1,20 +1,62 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 2 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 2; contract: 09-Game/Act 4/Segment 2 Dialogue Spec.md. Transferred Rith (far reservoir): a run through the dark fields toward the glowing city. Fragments of Act 1 by what the player did (branch on ledger_state and the like); the part is played at a stand-in place until the reservoir road map exists.",
+  "_note": "DRAFT 2026-12-23: segment 2 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 2 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[A run through dark fields toward the glowing city. Memories of Act 1, chosen by what the player did.]",
-      "next": "m"
+      "text": "Rith runs through dark fields toward the glow of the city.",
+      "next": "m",
+      "branch": [
+        {
+          "if": "ledger_state == hidden",
+          "next": "gave"
+        },
+        {
+          "if": "ledger_state == kept and ledger_hidden_with == none",
+          "next": "carried"
+        },
+        {
+          "if": "ledger_state == kept and ledger_hidden_with == ta_som or ledger_state == kept and ledger_hidden_with == mae_srey",
+          "next": "left"
+        },
+        {
+          "if": "ledger_state == passed",
+          "next": "passed"
+        }
+      ]
     },
     "m": {
       "speaker": "Rith",
-      "text": "[If I'd measured once more. If I'd said one more thing. If.]",
+      "text": "If I'd measured once more. If I'd said one more thing. If.",
       "inner": true,
       "next": "e"
     },
     "e": {
       "speaker": "",
-      "text": "[He reaches the reservoir road as people begin to flee the city.]"
+      "text": "He reaches the reservoir road as people begin to flee the city."
+    },
+    "gave": {
+      "speaker": "Rith",
+      "text": "\"Leave this with me. I will deal with it.\" And I said thank you.",
+      "inner": true,
+      "next": "m"
+    },
+    "carried": {
+      "speaker": "Rith",
+      "text": "The ledger is still with me. Out here it is only leaves and string.",
+      "inner": true,
+      "next": "m"
+    },
+    "left": {
+      "speaker": "Rith",
+      "text": "The ledger is where I left it. If that house is not burning.",
+      "inner": true,
+      "next": "m"
+    },
+    "passed": {
+      "speaker": "Rith",
+      "text": "I gave Bopha the ledger. I hope she is not the one paying for it tonight.",
+      "inner": true,
+      "next": "m"
     }
   }
 }
