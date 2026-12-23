@@ -1,20 +1,20 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 3 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 3; contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. After 'lead the workers away': where do they go? Sets choice.s3_destination (river or temple). Both save the workers; the temple leaves the river district without help.",
+  "_note": "DRAFT 2026-12-23: segment 3 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "Kosal",
-      "text": "[Choice: toward the river district, or to the temple to hide.]",
+      "text": "Families by the river. Stone walls at the temple. I can't take them to both.",
       "inner": true,
       "choices": [
         {
-          "text": "[Lead them toward the river district.]",
+          "text": "Lead them toward the river district.",
           "set": [
             "choice.s3_destination = river"
           ],
           "next": "river"
         },
         {
-          "text": "[Lead them to the temple to hide.]",
+          "text": "Lead them to the temple to hide.",
           "set": [
             "choice.s3_destination = temple"
           ],
@@ -24,11 +24,11 @@
     },
     "river": {
       "speaker": "Kosal",
-      "text": "[There are families by the river! Come on!]"
+      "text": "There are families by the river! Come on!"
     },
     "temple": {
       "speaker": "Kosal",
-      "text": "[The temple! Stone walls! Go!]"
+      "text": "The temple! Stone walls! Go!"
     }
   }
 }

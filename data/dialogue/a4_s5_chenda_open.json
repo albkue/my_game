@@ -1,9 +1,9 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 5 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 5; contract: 09-Game/Act 4/Segment 5 Dialogue Spec.md. Chenda's last minute: she is on the river bank, alone, among the same reeds, burning boats drifting past. Then one minute of free walking (the code waits 60 seconds), then a4_s5_chenda.",
+  "_note": "DRAFT 2026-12-23: segment 5 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 5 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[Chenda on the river bank, alone, among reeds. The same reeds. Burning boats drift past on the water.]"
+      "text": "Chenda is alone on the river bank, among reeds. The same reeds. Burning boats drift past on the water."
     }
   }
 }

@@ -1,9 +1,9 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 4 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 4; contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md. The moat shot at the moment the attackers reach it (moat_night, after the open gate lowered it). One short non-interactive moment.",
+  "_note": "DRAFT 2026-12-23: segment 4 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 4 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[The attackers wade across the cracked bed of the moat, at many points.]"
+      "text": "The attackers wade across the cracked bed of the moat, at many points."
     }
   }
 }

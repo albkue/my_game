@@ -1,29 +1,52 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 3 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 3; contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md. Thon redeemed and a section can fall (wall_state weak or guarded), Kosal alive: Thon pulls Kosal back and is caught under the stones. The rules set thon_alive = false. His last words are the script's.",
+  "_note": "DRAFT 2026-12-23: segment 3 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 3 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[A section of facing tears loose above Kosal. Thon pulls him back and is caught under the falling stone.]",
+      "text": "At the embankment, a section of facing tears loose above Kosal. Thon pulls him back and is caught under the falling stone.",
       "next": "k1"
     },
     "k1": {
       "speaker": "Kosal",
-      "text": "[Master! Master!]",
+      "text": "Master! Master!",
       "next": "t1"
     },
     "t1": {
       "speaker": "Master Thon",
-      "text": "[(very quietly) Vichet. You promised.]",
+      "text": "Vichet. You promised.",
       "next": "k2"
     },
     "k2": {
       "speaker": "Kosal",
-      "text": "[I promised.]",
+      "text": "I promised.",
       "next": "t2"
     },
     "t2": {
       "speaker": "Master Thon",
-      "text": "[Stone remembers. Tell it I came back.]"
+      "text": "Stone remembers. Tell it I came back."
+    },
+    "leaving": {
+      "speaker": "",
+      "text": "Before Kosal is clear of the bank, a section of facing tears loose above him. Thon pulls him back and is caught under the falling stone.",
+      "next": "k1"
+    },
+    "late": {
+      "speaker": "",
+      "text": "Kosal reaches the broken bank as a section of facing tears loose above him. Thon pulls him back and is caught under the falling stone.",
+      "next": "k1"
     }
-  }
+  },
+  "entries": [
+    {
+      "if": "choice.s3_kosal == lead_away",
+      "node": "leaving"
+    },
+    {
+      "if": "kosal_famous == true and wall_state == weak",
+      "node": "late"
+    },
+    {
+      "node": "start"
+    }
+  ]
 }

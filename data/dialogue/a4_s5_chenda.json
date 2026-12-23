@@ -1,9 +1,9 @@
 {
-  "_note": "SKELETON 2026-12-21: the structure (nodes, choices, sets, branches) is fixed by the code and its tests; the author writes the text of segment 5 and replaces every bracket. Beats and lines: 09-Game/Storyline/Act 4 Dialogue.md, segment 5; contract: 09-Game/Act 4/Segment 5 Dialogue Spec.md. After Chenda's minute: if she has the bird token she opens her hand; her last line.",
+  "_note": "DRAFT 2026-12-23: segment 5 lines from 09-Game/Storyline/Act 4 Dialogue.md, with connecting lines added; for the author to review. Contract: 09-Game/Act 4/Segment 5 Dialogue Spec.md.",
   "nodes": {
     "start": {
       "speaker": "",
-      "text": "[(only with the token) She opens her hand. The carved bird.]",
+      "text": "Grey light comes up over the river.",
       "branch": [
         {
           "if": "chenda_has_token == true",
@@ -13,14 +13,19 @@
       "next": "end"
     },
     "t": {
-      "speaker": "Chenda",
-      "text": "[You said it was for luck.]",
-      "inner": true,
-      "next": "end"
+      "speaker": "",
+      "text": "She opens her hand. The carved bird.",
+      "next": "luck"
     },
     "end": {
       "speaker": "",
-      "text": "[Fade to black.]"
+      "text": "On the water, the boats burn low."
+    },
+    "luck": {
+      "speaker": "Chenda",
+      "text": "You said it was for luck.",
+      "inner": true,
+      "next": "end"
     }
   }
 }
