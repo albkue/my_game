@@ -14,6 +14,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	await _test_event_coverage()
 	await _test_end_resolve_four_endings()
+	await _test_kill_choice()
 	await _test_end_dialogue_entries()
 	if _camp != null and is_instance_valid(_camp):
 		_camp.queue_free()
@@ -85,6 +86,21 @@ func _test_end_resolve_four_endings() -> void:
 	Camp.state()["killed_virendra"] = true
 	await _camp.run_scene("end_resolve")
 	_check(GameState.get_flag("ending") == "ashes", "end_resolve resolves Ashes on kill")
+
+
+## The ending follows what the player picks at Virendra, not a value set by hand.
+func _test_kill_choice() -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogue/a5_d10_confront.json"))
+	for pick: Array in [[0, "ashes", "Kill him"], [1, "ember", "Put the knife away"]]:
+		GameState.reset()
+		GameState.start_act(5)
+		GameState.set_flag("final_path", "kill")
+		await _mount_camp()
+		var runner: RefCounted = load("res://scenes/systems/dialogue_runner.gd").new()
+		runner.start(data)
+		runner.choose(pick[0])
+		await _camp.run_scene("end_resolve")
+		_check(GameState.get_flag("ending") == pick[1], "choosing '%s' gives %s (got %s)" % [pick[2], pick[1], GameState.get_flag("ending")])
 
 
 func _test_end_dialogue_entries() -> void:

@@ -9,7 +9,22 @@
     "inner": {
       "speaker": "Chenda",
       "inner": true,
-      "text": "Up. The fish won't sell themselves."
+      "text": "Up. The fish won't sell themselves.",
+      "branch": [
+        {
+          "if": "rith_note_left == true or rith_alive == false",
+          "next": "note"
+        }
+      ]
+    },
+    "note": {
+      "speaker": "",
+      "text": "Under the burned basket, folded in the estate cloth, a leaf in Rith's small, careful hand.",
+      "next": "note_reads"
+    },
+    "note_reads": {
+      "speaker": "",
+      "text": "\"Less water arrives than the record says. I measured it. If I cannot say so, someone should.\""
     }
   }
 }

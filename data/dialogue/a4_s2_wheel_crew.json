@@ -13,7 +13,7 @@
     },
     "s2": {
       "speaker": "Sambath",
-      "text": "And you?",
+      "text": "And you? It takes every pair of hands to bring it all the way down.",
       "next": "c"
     },
     "c": {
@@ -38,12 +38,27 @@
     },
     "run": {
       "speaker": "Sambath",
-      "text": "Go. We'll close it if we have to hang from the wheel."
+      "text": "Go. We'll close it if we have to hang from the wheel.",
+      "next": "half",
+      "branch": [
+        {
+          "if": "moat_state == low",
+          "next": "half_dry"
+        }
+      ]
     },
     "again": {
       "speaker": "Sambath",
       "text": "They're here, engineer. What do you need?",
       "next": "r1"
+    },
+    "half": {
+      "speaker": "",
+      "text": "Behind him, the gate comes down halfway and sticks. The water keeps running, and the moat keeps falling."
+    },
+    "half_dry": {
+      "speaker": "",
+      "text": "Behind him, the gate comes down halfway and sticks. The moat is already dry. It is the reservoir that empties now, all night."
     }
   },
   "entries": [

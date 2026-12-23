@@ -65,6 +65,8 @@ static func start(flags: Dictionary) -> Dictionary:
 	var size := camp_size_for(int(f["refugees"]), int(f["truth_count"]))
 	var base_stat: int = START_BY_SIZE[size]
 	var water_bonus: int = MOAT_WATER_BONUS.get(str(f["moat_night"]), 0)
+	if f["reservoir_drained"]:  # the gate ran half open all night with the moat already dry
+		water_bonus -= 1
 
 	var companions: Array[Dictionary] = []
 	if f["rith_alive"]:

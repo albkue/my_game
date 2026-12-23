@@ -267,6 +267,18 @@ All **six chapters** are implemented and merged on `feature/act0-act2`:
 
 ---
 
+## Release build status
+
+**No release build yet.** There is no `export_presets.cfg`, and the Godot 4.8 export templates are not installed. When the preset is made it needs:
+
+- include filter `*.json, *.txt` (story, flags and maps are read from these files);
+- exclude filter `art/ai/reference/*, tests/*, tools/*`;
+- "Include Text Server Data" for Khmer line breaking.
+
+No export has been run or tested.
+
+---
+
 ## Quick Start
 
 ### Requirements

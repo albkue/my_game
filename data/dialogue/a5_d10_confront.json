@@ -1,10 +1,21 @@
 {
   "_note": "Script: 09-Game/Storyline/Act 5 Dialogue.md, Day 10 (The palace square confrontation).",
   "entries": [
-    {"if": "final_path == fight", "node": "fight"},
-    {"if": "final_path == kill", "node": "kill"},
-    {"if": "final_path == leave", "node": "leave"},
-    {"node": "expose"}
+    {
+      "if": "final_path == fight",
+      "node": "fight"
+    },
+    {
+      "if": "final_path == kill",
+      "node": "kill"
+    },
+    {
+      "if": "final_path == leave",
+      "node": "leave"
+    },
+    {
+      "node": "expose"
+    }
   ],
   "nodes": {
     "expose": {
@@ -14,7 +25,17 @@
     },
     "expose_reply": {
       "speaker": "Chenda",
-      "text": "It's a fish market. And you're the fish."
+      "text": "It's a fish market. And you're the fish.",
+      "branch": [
+        {
+          "if": "rith_alive == true and rith_testifying == true",
+          "next": "rith_says"
+        },
+        {
+          "if": "rith_note_left == true or rith_alive == false",
+          "next": "note_read"
+        }
+      ]
     },
     "fight": {
       "speaker": "Chenda",
@@ -24,8 +45,17 @@
       "speaker": "Lord Virendra",
       "text": "The fish seller's daughter. I wondered who it would be. Go on. It won't change anything.",
       "choices": [
-        {"text": "Kill him.", "next": "killed"},
-        {"text": "Put the knife away and leave.", "next": "spared"}
+        {
+          "text": "Kill him.",
+          "next": "killed",
+          "set": [
+            "killed_virendra = true"
+          ]
+        },
+        {
+          "text": "Put the knife away and leave.",
+          "next": "spared"
+        }
       ]
     },
     "killed": {
@@ -47,6 +77,14 @@
       "speaker": "Chenda",
       "inner": true,
       "text": "I am."
+    },
+    "rith_says": {
+      "speaker": "Rith",
+      "text": "I turned the wheel. On his order. I'm saying it so you know who gave it."
+    },
+    "note_read": {
+      "speaker": "",
+      "text": "Chenda opens Rith's leaf and reads it to the square, number by number."
     }
   }
 }

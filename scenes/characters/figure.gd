@@ -433,7 +433,7 @@ func _add_spear(arm: Node3D) -> void:
 ## Standing still, alive: breathing, weight shifting, loose arms, and (talk 0..1) the nod and hand gesture of
 ## someone speaking. `t` is a running clock (each person gets her own offset). Procedural figures only: a rigged
 ## .glb plays its own idle clip.
-func idle(t: float, talk := 0.0) -> void:
+func idle(t: float, talk := 0.0, wary := 0.0) -> void:
 	if _glb_anim != null or _torso_pivot == null or _left_arm == null:
 		return
 	if _idle_arm_base.is_empty():  # props (a cane, a spear, a rod) set their arm's resting angle
@@ -446,7 +446,7 @@ func idle(t: float, talk := 0.0) -> void:
 	_torso_pivot.position.y = 0.78 + sin(t * 1.7) * 0.006
 	_torso_pivot.position.x = shift * 0.012
 	_torso_pivot.rotation.z = -shift * 0.03
-	_torso_pivot.rotation.x = talk * 0.035 * sin(t * 3.7)
+	_torso_pivot.rotation.x = talk * 0.035 * sin(t * 3.7) + wary * 0.2  # wary: head and shoulders down
 	_left_arm.rotation.x = float(_idle_arm_base["left"]) + sin(t * 1.3 + 1.0) * 0.035 - talk * 0.15 * (0.5 + 0.5 * sin(t * 3.1))
 	_right_arm.rotation.x = float(_idle_arm_base["right"]) + sin(t * 1.1) * 0.035 - talk * (0.55 + 0.3 * sin(t * 4.3))
 

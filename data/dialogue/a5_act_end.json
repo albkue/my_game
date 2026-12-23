@@ -32,6 +32,10 @@
           "next": "rith"
         },
         {
+          "if": "rith_alive == false",
+          "next": "rith_note"
+        },
+        {
           "if": "bopha_alive == true and bopha_said_no == true",
           "next": "bopha_own"
         },
@@ -73,6 +77,10 @@
         {
           "if": "rith_alive == true",
           "next": "rith"
+        },
+        {
+          "if": "rith_alive == false",
+          "next": "rith_note"
         },
         {
           "if": "bopha_alive == true and bopha_said_no == true",
@@ -119,6 +127,10 @@
           "next": "rith"
         },
         {
+          "if": "rith_alive == false",
+          "next": "rith_note"
+        },
+        {
           "if": "bopha_alive == true and bopha_said_no == true",
           "next": "bopha_own"
         },
@@ -161,6 +173,10 @@
         {
           "if": "rith_alive == true",
           "next": "rith"
+        },
+        {
+          "if": "rith_alive == false",
+          "next": "rith_note"
         },
         {
           "if": "bopha_alive == true and bopha_said_no == true",
@@ -230,6 +246,10 @@
       "speaker": "Rith",
       "text": "The record is what someone wrote. The water is what is true. Measure twice. Then once more.",
       "branch": [
+        {
+          "if": "rith_testifying == true",
+          "next": "pay"
+        },
         {
           "if": "bopha_alive == true and bopha_said_no == true",
           "next": "bopha_own"
@@ -470,6 +490,89 @@
     "title": {
       "speaker": "",
       "text": "BEFORE THE FIRE"
+    },
+    "pay": {
+      "speaker": "Chenda",
+      "text": "They pay you yet?",
+      "next": "paid"
+    },
+    "paid": {
+      "speaker": "Rith",
+      "text": "Not until the water forgives me.",
+      "branch": [
+        {
+          "if": "bopha_alive == true and bopha_said_no == true",
+          "next": "bopha_own"
+        },
+        {
+          "if": "bopha_alive == true and bopha_said_no == false",
+          "next": "bopha_teach"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme > 0",
+          "next": "kosal_people"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme <= 0",
+          "next": "kosal_kings"
+        },
+        {
+          "if": "kosal_alive == true and vichet_safe == true",
+          "next": "vichet"
+        },
+        {
+          "if": "mae_srey_alive == true",
+          "next": "mae_srey"
+        },
+        {
+          "if": "mae_srey_alive == false",
+          "next": "grave"
+        },
+        {
+          "if": "ending == two_rivers",
+          "next": "indra_far"
+        }
+      ],
+      "next": "years_later"
+    },
+    "rith_note": {
+      "speaker": "",
+      "text": "At the old reservoir, children learn to measure water from a folded leaf in Rith's hand.",
+      "branch": [
+        {
+          "if": "bopha_alive == true and bopha_said_no == true",
+          "next": "bopha_own"
+        },
+        {
+          "if": "bopha_alive == true and bopha_said_no == false",
+          "next": "bopha_teach"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme > 0",
+          "next": "kosal_people"
+        },
+        {
+          "if": "kosal_alive == true and carving_theme <= 0",
+          "next": "kosal_kings"
+        },
+        {
+          "if": "kosal_alive == true and vichet_safe == true",
+          "next": "vichet"
+        },
+        {
+          "if": "mae_srey_alive == true",
+          "next": "mae_srey"
+        },
+        {
+          "if": "mae_srey_alive == false",
+          "next": "grave"
+        },
+        {
+          "if": "ending == two_rivers",
+          "next": "indra_far"
+        }
+      ],
+      "next": "years_later"
     }
   }
 }

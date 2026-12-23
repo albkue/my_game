@@ -35,7 +35,7 @@ const CHOICES := {
 ## does not die in the flags before the segment that shows it (a dead Bopha would lose her own segment).
 const FLAG_SEGMENT := {
 	"truth_count": 0, "palace_warned": 1, "ledger_hidden_with": 1, "water_gate": 2, "rith_alive": 2, "rith_complicit": 2,
-	"rith_warned_family": 2, "rith_at_river": 2, "moat_night": 2, "embankment": 3, "kosal_alive": 3, "workers_saved": 3,
+	"rith_warned_family": 2, "rith_at_river": 2, "rith_note_left": 2, "reservoir_drained": 2, "moat_night": 2, "embankment": 3, "kosal_alive": 3, "workers_saved": 3,
 	"thon_alive": 3, "kosal_at_river": 3, "bopha_alive": 4, "sankara_alive": 4, "bopha_to_river": 4, "mae_srey_alive": 4,
 	"refugees": 4, "kanha_alive": 5, "dara_alive": 5, "khim_alive": 5, "ta_som_alive": 5, "virendra_exposed": 5,
 }
@@ -193,12 +193,15 @@ static func resolve(flags: Dictionary, choices: Dictionary, through := 5) -> Dic
 		_close_gate(f, choices, out, cards, reasons)
 	var rith_at_river: bool = out["rith_alive"] and rith_free
 
-	# The moat (R2): an open gate lowers it one step before segment 4.
+	# The moat (R2): an open gate lowers it one step before segment 4. So does the gate Rith ran from: the price of
+	# going to the family (a late closing or a jammed gate still holds the water back).
 	var moat_index := MOAT_STEPS.find(st["moat_start"])
-	if out["water_gate"] == "open":
+	if out["water_gate"] == "open" or reasons.has("s2_crew_run"):
 		moat_index = maxi(moat_index - 1, 0)
 	var moat_night: String = MOAT_STEPS[moat_index]
 	out["moat_night"] = moat_night
+	# A moat already dry cannot drop, so there the half gate is paid from the reservoir: less water at the camp.
+	out["reservoir_drained"] = reasons.has("s2_crew_run") and st["moat_start"] == "low"
 
 	# Segment 3: the boats (R5).
 	var wall: String = f["wall_state"]
@@ -289,6 +292,8 @@ static func resolve(flags: Dictionary, choices: Dictionary, through := 5) -> Dic
 	out["bopha_to_river"] = out["bopha_alive"] and bopha_to_river  # she runs for the river district: the crossing in the smoke
 	out["kosal_at_river"] = kosal_at_river
 	out["rith_at_river"] = rith_at_river  # Rith is free and alive in the river district: the crossings can happen
+	# Killed, sent away or locked in: the account he left with Mae Srey speaks for him in Act 5.
+	out["rith_note_left"] = not out["rith_alive"] or pos["rith"] == "reservoir_far" or not rith_free
 	out["mae_srey_alive"] = f["name_state"] == "carried_home" or out["rith_warned_family"] or out["embankment"] == "breached_late"
 	out["thon_alive"] = thon_alive
 	out["khim_alive"] = wall == "guarded" or wall == "guarded_repaired"
@@ -343,4 +348,5 @@ static func _close_gate(f: Dictionary, choices: Dictionary, out: Dictionary, car
 	elif route == "crew_stay" or route == "crew_run":
 		cards.append("heng_gave_order")  # draft: the crew's testimony
 		if route == "crew_run":
+			out["water_gate"] = "half"  # one pair of hands short, however quick the crew are
 			out["rith_warned_family"] = true

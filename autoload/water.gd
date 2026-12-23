@@ -8,6 +8,7 @@ extends Node
 ## State lives in GameState.systems["water"] so it is saved with the game.
 
 signal changed
+signal nights_settled  # a day ended and the levels moved
 signal gates_cut(names: Array)  # drought: gates lowered today because the reservoir cannot feed them
 
 const GATES: Array[String] = ["North", "East", "Moat"]
@@ -18,8 +19,10 @@ const SUPPLY := 6  # what the reservoir can give per day in the early/mid dry se
 const DROUGHT_FROM_DAY := 7  # from Day 7 the dry season bites harder
 const DROUGHT_SUPPLY := 4  # reduced daily supply in deep drought (Days 7-10)
 const NEED := 2  # what each place uses per day; less than this and its level drops
+const MAX_DROP := 1  # ...by at most this much a day, so one bad choice never ruins a place. Difficulty knob.
 const START_LEVEL := 5
 const MAX_LEVEL := 10
+const FIELD_WET := 7  # Pheap's quest is done at this field level (data/dialogue/pheap_day2.json)
 const DRY_LEVEL := 2  # at or below this, the place counts as dry
 const STOLEN := {"field": 1, "moat": 1}  # units taken on the way, per day
 const MOAT_THEFT_FROM_DAY := 4
@@ -115,6 +118,11 @@ func measure(point: String) -> int:
 	return amount
 
 
+## How much a level moved at the last day's end (0 before the first night).
+func last_change(point: String) -> int:
+	return int(state().get("change", {}).get(point, 0))
+
+
 func log_entries() -> Array:
 	return state()["log"]
 
@@ -140,10 +148,13 @@ func _on_time_changed(day: int, _phase: int) -> void:
 		return  # only the acts that list "water" in data/acts.json settle it
 	var s := state()
 	# Settle every day that has ended, once each, with the gates as they were.
+	var ended := int(s["last_day"]) < day
 	while int(s["last_day"]) < day:
 		_fit_to_supply(int(s["last_day"]))  # a jump over several days meets the drought too
 		_settle(int(s["last_day"]))
 		s["last_day"] = int(s["last_day"]) + 1
+	if ended and not GameState.is_act_over():
+		nights_settled.emit()
 	if not GameState.is_act_over():
 		var cut := _fit_to_supply(day)
 		if not cut.is_empty():
@@ -194,7 +205,11 @@ func _settle(day: int) -> void:
 	for i in POINTS.size():
 		var point := POINTS[i]
 		var arrived := maxi(flows[i] - _stolen(point, day), 0)
-		levels[point] = clampi(int(levels[point]) + arrived - NEED, 0, MAX_LEVEL)
+		var before := int(levels[point])
+		levels[point] = clampi(before + maxi(arrived - NEED, -MAX_DROP), 0, MAX_LEVEL)
+		if not state().has("change"):
+			state()["change"] = {}
+		state()["change"][point] = int(levels[point]) - before
 
 
 func _stolen(point: String, day: int) -> int:

@@ -11,9 +11,12 @@ const KIND_COLOR := {
 	"memory": Color(0.90, 0.86, 0.76),  # something Chenda saw in the prologue (not counted as a clue)
 }
 
-const GRID_MAX_HEIGHT := 210.0
+const GRID_MAX_HEIGHT := 190.0
 
 var active := false
+
+## A shape for each kind of card, so the kinds read without colour.
+const KIND_MARK := {"clue": "\u25cf", "insight": "\u25c6", "truth": "\u2605", "memory": "\u25cb"}
 
 var _panel: PanelContainer
 var _grid: GridContainer
@@ -45,6 +48,10 @@ func _ready() -> void:
 	title.text = tr("Investigation board: pick two cards that belong together, then Link")
 	title.add_theme_color_override("font_color", Color(0.95, 0.75, 0.3))
 	column.add_child(title)
+	var legend := Label.new()
+	legend.text = "%s %s   %s %s   %s %s   %s %s" % [KIND_MARK["clue"], tr("Clue"), KIND_MARK["insight"], tr("Insight"),
+		KIND_MARK["truth"], tr("Truth"), KIND_MARK["memory"], tr("Memory")]
+	column.add_child(legend)
 	_grid = GridContainer.new()
 	_grid.columns = 3
 	_grid.add_theme_constant_override("h_separation", 8)
@@ -190,7 +197,7 @@ func _refresh(focus_id := "") -> void:
 		var button := Button.new()
 		button.toggle_mode = true
 		button.button_pressed = _selected.has(card_id)
-		button.text = tr(card["title"]) + (_lens_badge(card_id) if _lens_shows() else "")
+		button.text = KIND_MARK[card["kind"]] + " " + tr(card["title"]) + (_lens_badge(card_id) if _lens_shows() else "")
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.custom_minimum_size = Vector2(230, 56)
 		button.modulate = KIND_COLOR[card["kind"]]

@@ -9,6 +9,7 @@ const TITLE_SCENE := "res://scenes/ui/title.tscn"
 const PLAYER_SCENE := preload("res://scenes/characters/player.tscn")
 const Interactable := preload("res://scenes/world/interactable.gd")
 const Watchman := preload("res://scenes/world/watchman.gd")
+const Figure := preload("res://scenes/characters/figure.gd")
 const Ambience := preload("res://scenes/world/ambience.gd")
 const AngkorProps := preload("res://scenes/world/angkor_props.gd")
 const ActRunner := preload("res://scenes/systems/act_runner.gd")
@@ -54,6 +55,7 @@ var sight_blockers := "#"  # map characters that block a watchman's sight
 var map_size := Vector2i.ZERO
 var map_rows: Array[String] = []
 var watchmen: Array[Node3D] = []
+var bystanders: Array[Node3D] = []  # figures with no part to play; fewer of them when it is risky to be seen near
 var player: CharacterBody3D
 var segments: Node  # Act 4 only: the segment runner
 var runner: Node  # the act runner: time, story events, act end, autosave (scenes/systems/act_runner.gd)
@@ -338,6 +340,8 @@ func _spawn_people() -> void:
 		thing.routine = spec.get("routine", {})
 		thing.point = spec.get("point", "")
 		thing.show_if = spec.get("show_if", "")
+		thing.wary_if = spec.get("wary_if", "")
+		thing.wary_line = spec.get("wary_line", "")
 		thing.badge = spec.get("badge", {})
 		thing.position = tile_center(Vector2i(spec["tile"][0], spec["tile"][1]))
 		if spec.has("to"):
@@ -345,6 +349,14 @@ func _spawn_people() -> void:
 		thing.activated.connect(runner.activate)
 		add_child(thing)
 		_on_person_spawned(thing, spec)
+	for spec: Dictionary in data.get("bystanders", []).filter(in_act):
+		var figure := Figure.new()
+		figure.setup(spec.get("look", "Labourer"))
+		figure.position = tile_center(Vector2i(spec["tile"][0], spec["tile"][1]))
+		figure.rotation.y = float(spec.get("turn", 0.0))
+		figure.set_meta("show_if", spec.get("show_if", ""))
+		add_child(figure)
+		bystanders.append(figure)
 	GameState.flag_changed.connect(_on_flag_changed)
 	Tutorial.beat_changed.connect(_on_flag_changed)
 	Carry.changed.connect(_on_flag_changed)
@@ -374,6 +386,8 @@ func _spawn_watchmen() -> void:
 		watchman.blocks_sight = _blocks_sight
 		watchman.spotted.connect(_on_spotted)
 		watchman.set_meta("from_day", int(spec.get("from_day", 1)))  # a patrol that joins later in the act
+		watchman.set_meta("show_if", spec.get("show_if", ""))
+		watchman.cue_only = spec.get("cue", false)
 		_on_watchman_made(watchman, spec)
 		add_child(watchman)
 		watchmen.append(watchman)
@@ -385,10 +399,14 @@ func _update_conditional_people() -> void:
 	for child in get_children():
 		if child is Interactable and child.show_if != "":
 			child.set_enabled(GameState.check(child.show_if))
+	for figure in bystanders:
+		var rule: String = figure.get_meta("show_if")
+		figure.visible = rule == "" or GameState.check(rule)
 
 
 func _on_flag_changed(_a: Variant = null, _b: Variant = null) -> void:
 	_update_conditional_people()
+	_update_watchmen()
 	if not sealed.is_empty() and sealed.values().all(func(d: Dictionary) -> bool: return d.has("body")):
 		_update_sealed()
 
@@ -568,7 +586,8 @@ func _blocks_sight(point: Vector3) -> bool:
 func _update_watchmen() -> void:
 	var night := GameState.phase_name() == "Night" and not GameState.is_act_over()
 	for watchman in watchmen:
-		watchman.visible = night and GameState.day >= int(watchman.get_meta("from_day", 1))
+		var rule: String = watchman.get_meta("show_if", "")
+		watchman.visible = night and GameState.day >= int(watchman.get_meta("from_day", 1)) and (rule == "" or GameState.check(rule))
 
 
 func _on_back_to_title() -> void:

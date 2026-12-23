@@ -33,7 +33,7 @@
       "choices": [
         {"text": "Forgive him.", "next": "forgive"},
         {"text": "Condemn him.", "set": ["chenda_anger += 1"], "next": "condemn"},
-        {"text": "Ask him to testify.", "next": "testify"}
+        {"text": "Ask him to testify.", "set": ["rith_testifying = true"], "next": "testify"}
       ]
     },
     "forgive": {

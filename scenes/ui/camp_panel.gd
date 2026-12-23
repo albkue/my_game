@@ -75,7 +75,7 @@ func edit_camp() -> bool:
 
 	if s.get("illness", false):
 		var warn := Label.new()
-		warn.text = tr("Warning: low food or water is causing sickness in the camp.")
+		warn.text = "\u26a0 " + tr("Warning: low food or water is causing sickness in the camp.")
 		warn.add_theme_color_override("font_color", Color(1.0, 0.55, 0.4))
 		_body.add_child(warn)
 
