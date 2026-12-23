@@ -357,8 +357,16 @@ func request_glyph(verb: String) -> void:
 		return
 	if not _glyph_ok.has(verb):
 		_glyph_ok.append(verb)
-	if verb != "interact":  # the interact glyph is part of the prompt text, not a widget
+	if verb != "interact":  # the interact card waits until something is in reach (offer_interact)
 		_set_glyph(verb)
+
+
+## The player says each frame whether something can be used: the interact card shows only then.
+func offer_interact(in_reach: bool) -> void:
+	if in_reach and _glyph == "" and glyph_allowed("interact"):
+		_set_glyph("interact")
+	elif not in_reach and _glyph == "interact":
+		_set_glyph("")
 
 
 func glyph_allowed_by_ladder(verb: String) -> bool:

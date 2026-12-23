@@ -71,7 +71,10 @@ func _test_world() -> void:
 	var district := await _district()
 	var hud: CanvasLayer = district.get_node("DayHud")
 	_check(hud.goal_label.text.contains("Learn the gates from Ta Som"), "the current goal is on screen")
-	_check(not Journal.guidance, "guidance is off by default (play-test builds)")
+	_check(Journal.guidance, "guidance is on by default")
+	Journal.guidance = false
+	hud.refresh()
+	district._update_goal_markers()
 	_check(hud.hint_label.text == "", "guidance off: no hint line")
 	_check(district.goal_markers.is_empty(), "guidance off: no goal markers")
 	Journal.guidance = true

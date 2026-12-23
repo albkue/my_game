@@ -47,6 +47,7 @@ const PHASE_SKY_TOP: Array[Color] = [
 	Color(0.34, 0.28, 0.44), Color(0.05, 0.07, 0.14),
 ]
 
+var goal_markers: Array[MeshInstance3D] = []
 var people_path := ""
 var watchmen_path := ""
 var sight_blockers := "#"  # map characters that block a watchman's sight
@@ -158,6 +159,8 @@ func build_common(map_start: Vector3) -> void:
 	Journal.goal_done.connect(_on_goal_done)
 	hud.refresh()
 	_on_ui_ready()
+	_update_goal_markers()
+	get_tree().process_frame.connect(_point_goal_arrow)  # not _process: the districts override it
 
 	# Added last so it receives input before the player (input runs in reverse tree order).
 	dialogue_box = DialogueBox.new()
@@ -202,8 +205,89 @@ func _update_world_story_details() -> void:
 	pass
 
 
+## Gold arrow at the edge of the screen, pointing to the nearest goal marker while none is in view.
+var goal_arrow: Polygon2D
+
+
+## A goal with a "popup" explains itself once, in a box the player closes, when nothing else is going on.
+var popups_on := DisplayServer.get_name() != "headless"  # headless tests drive the game without it
+
+
+func _show_goal_popup() -> void:
+	var goal := Journal.current_goal()
+	if not popups_on or not goal.has("popup") or player == null or player.frozen or dialogue_box.active:
+		return
+	var seen: Dictionary = GameState.systems.get_or_add("popups", {})
+	if seen.has(goal["id"]):
+		return
+	seen[goal["id"]] = true
+	player.frozen = true
+	await runner.think(tr(goal["popup"]))
+	player.frozen = false
+
+
+func _point_goal_arrow() -> void:
+	if goal_arrow == null:
+		var layer := CanvasLayer.new()
+		add_child(layer)
+		goal_arrow = Polygon2D.new()
+		goal_arrow.polygon = PackedVector2Array([Vector2(22, 0), Vector2(-14, -16), Vector2(-14, 16)])
+		goal_arrow.color = Color(1.0, 0.8, 0.25)
+		layer.add_child(goal_arrow)
+	goal_arrow.visible = false
+	_show_goal_popup()
+	var camera := get_viewport().get_camera_3d()
+	if camera == null or player == null or player.frozen or goal_markers.is_empty():
+		return
+	var screen := get_viewport().get_visible_rect()
+	var best: MeshInstance3D = null
+	for marker in goal_markers:
+		var at := marker.global_position
+		if not camera.is_position_behind(at) and screen.has_point(camera.unproject_position(at)):
+			return  # already in view
+		if best == null or at.distance_to(player.global_position) < best.global_position.distance_to(player.global_position):
+			best = marker
+	# Direction in the camera's own space, so it stays right for targets behind the camera.
+	var local := camera.global_transform.affine_inverse() * best.global_position
+	var direction := Vector2(local.x, -local.y).normalized()
+	var half := screen.size / 2 - Vector2(60, 90)
+	var reach := minf(half.x / maxf(absf(direction.x), 0.001), half.y / maxf(absf(direction.y), 0.001))
+	goal_arrow.position = screen.size / 2 + direction * reach
+	goal_arrow.rotation = direction.angle()
+	goal_arrow.visible = true
+
+
+## A bobbing gold cone, seen through walls, over every person or object the current goal names
+## in its "target" list (data/journal), so players always know where to go next.
 func _update_goal_markers() -> void:
-	pass
+	for marker in goal_markers:
+		marker.queue_free()
+	goal_markers.clear()
+	if not Journal.guidance:
+		return
+	var targets: Array = Journal.current_goal().get("target", [])
+	for child in get_children():
+		if not targets.has(child.get("display_name")):
+			continue
+		var cone := CylinderMesh.new()  # point down
+		cone.top_radius = 0.32
+		cone.bottom_radius = 0.0
+		cone.height = 0.6
+		var glow := StandardMaterial3D.new()
+		glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		glow.albedo_color = Color(1.0, 0.8, 0.25)
+		glow.no_depth_test = true
+		glow.render_priority = 1
+		var marker := MeshInstance3D.new()
+		marker.mesh = cone
+		marker.material_override = glow
+		marker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		marker.position = child.position + Vector3(0, 3.3, 0)
+		add_child(marker)
+		var bob := marker.create_tween().set_loops()
+		bob.tween_property(marker, "position:y", 3.6, 0.6).set_trans(Tween.TRANS_SINE)
+		bob.tween_property(marker, "position:y", 3.3, 0.6).set_trans(Tween.TRANS_SINE)
+		goal_markers.append(marker)
 
 
 ## What a district's own systems do on the ground: (height of the ground, speed factor).
@@ -237,6 +321,7 @@ func _on_time_changed(_day: int, _phase: int) -> void:
 	_update_light()
 	_update_watchmen()
 	_update_world_story_details()
+	_update_goal_markers()
 
 
 ## People and objects from the people file. `_on_person_spawned` lets a district use the extra fields.

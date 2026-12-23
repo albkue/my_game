@@ -89,7 +89,7 @@ func _refresh() -> void:
 	hints_button.text = tr("Hints: on") if Tutorial.hints_enabled else tr("Hints: off")
 	graphics_button.text = tr("Graphics: %s") % tr(GraphicsQuality.level_name())
 	for action: String in rebind_buttons:
-		rebind_buttons[action].text = "%s: %s" % [tr(REBINDABLE[action]), tr("press a key...") if _waiting == action else Controls.glyph(action)]
+		rebind_buttons[action].text = "%s: %s" % [tr(REBINDABLE[action]), tr("press a key or button...") if _waiting == action else Controls.glyph(action)]
 
 
 func _cycle_graphics() -> void:
@@ -112,7 +112,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not active:
 		return
 	if _waiting != "":
-		if event is InputEventKey and event.pressed and not event.echo:
+		if event is InputEventJoypadButton and event.pressed:  # a pad button rebinds the pad half
+			get_viewport().set_input_as_handled()
+			Controls.rebind_button(_waiting, event.button_index)
+			_waiting = ""
+			_refresh()
+		elif event is InputEventKey and event.pressed and not event.echo:
 			get_viewport().set_input_as_handled()
 			if event.keycode != KEY_ESCAPE:
 				Controls.rebind(_waiting, event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode)

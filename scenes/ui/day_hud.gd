@@ -157,7 +157,7 @@ func _ready() -> void:
 	glyph_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	glyph_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	glyph_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	glyph_box.offset_bottom = -150
+	glyph_box.offset_bottom = -32
 	glyph_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	glyph_box.hide()
 	add_child(glyph_box)
@@ -343,8 +343,13 @@ func saved_mark() -> void:
 	create_tween().tween_property(saved_mark_label, "modulate:a", 0.0, 2.0)
 
 
-## One button picture, shaped so it works without reading: key caps for the keyboard, a stick or a
-## button for a pad. verb: "move", "look", "journal" ("" hides it). Only one is shown at a time.
+## The teaching card: the keys to press, drawn large and lighting up, with one word under them.
+## It works without reading: a WASD cross for the keyboard, a stick or a button for a pad.
+## verb: "move", "look", "interact", "journal" ("" hides it). Only one is shown at a time.
+const TEACH_WORDS := {"move": "Walk", "look": "Look around", "interact": "Use", "journal": "Journal"}
+const TEACH_GOLD := Color(1.0, 0.86, 0.5)
+
+
 func set_glyph(verb: String) -> void:
 	_glyph_verb = verb
 	for child in glyph_box.get_children():
@@ -353,21 +358,68 @@ func set_glyph(verb: String) -> void:
 	glyph_box.visible = verb != ""
 	if verb == "":
 		return
-	var row := HBoxContainer.new()
-	var caps: Array[String] = []
-	if Controls.last_device == "pad":
-		caps.assign({"move": ["◉ L"], "look": ["◉ R"], "journal": [Controls.glyph("journal")]}[verb])
+	var pad := Controls.last_device == "pad"
+	var caps: Array[String] = []  # "" is an empty place in the grid
+	if verb == "move":
+		caps.assign(["\u25c9 L"] if pad else ["", "W", "", "A", "S", "D"])
+	elif verb == "look":
+		caps.assign(["\u25c9 R"] if pad else ["Q", "R"])
 	else:
-		caps.assign({"move": ["W", "A", "S", "D"], "look": ["Q", "R"], "journal": [Controls.glyph("journal")]}[verb])
+		caps.assign([Controls.glyph(verb)])
+	var keys := GridContainer.new()
+	keys.columns = 3 if caps.size() == 6 else maxi(caps.size(), 1)
+	keys.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var order := 0
 	for cap in caps:
-		var key := PanelContainer.new()
-		var label := Label.new()
-		label.text = cap
-		label.custom_minimum_size = Vector2(34, 34)
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		key.add_child(label)
-		row.add_child(key)
-	glyph_box.add_child(row)
+		var key := _key_cap(cap)
+		keys.add_child(key)
+		if cap != "":
+			_pulse_key(key, order)
+			order += 1
+	var word := Label.new()
+	word.text = tr(TEACH_WORDS[verb])
+	word.add_theme_font_size_override("font_size", 24)
+	word.add_theme_color_override("font_color", TEACH_GOLD)
+	word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 8)
+	column.add_child(keys)
+	column.add_child(word)
+	glyph_box.add_child(column)
+	glyph_box.modulate.a = 0.0
+	glyph_box.create_tween().tween_property(glyph_box, "modulate:a", 1.0, 0.35)
+
+
+func _key_cap(cap: String) -> Control:
+	var key := PanelContainer.new()
+	key.custom_minimum_size = Vector2(52, 52)
+	if cap == "":
+		key.modulate.a = 0.0
+		return key
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.95, 0.9, 0.78)
+	style.border_color = Color(0.55, 0.42, 0.2)
+	style.border_width_bottom = 5  # reads as a key that can be pushed down
+	style.set_corner_radius_all(8)
+	style.set_content_margin_all(6)
+	key.add_theme_stylebox_override("panel", style)
+	var label := Label.new()
+	label.text = cap
+	label.add_theme_font_size_override("font_size", 24)
+	label.add_theme_color_override("font_color", Color(0.2, 0.14, 0.08))
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	key.add_child(label)
+	return key
+
+
+## The keys light up one after another, so the eye sees "press these".
+func _pulse_key(key: Control, order: int) -> void:
+	var tween := key.create_tween().set_loops()
+	tween.tween_interval(0.25 * order + 0.01)
+	tween.tween_property(key, "modulate", Color(1.35, 1.15, 0.6), 0.18)
+	tween.tween_property(key, "modulate", Color.WHITE, 0.3)
+	tween.tween_interval(maxf(0.9 - 0.25 * order, 0.1))
 
 
 ## The title card between acts: black, the name, a caption, then (the caller changes the scene).

@@ -44,7 +44,6 @@ const FLOOR := {
 const GROUND := Color(0.68, 0.58, 0.41)  # rich Cambodian dry laterite earth
 
 var water_panel: CanvasLayer
-var goal_markers: Array[MeshInstance3D] = []
 var field_material: StandardMaterial3D  # shared by every field block; turns cracked clay when dry
 var _rice_material: StandardMaterial3D  # MultiMesh rice tufts inside Pheap's field
 var _cart_ruts: Node3D  # wet ox-cart tracks on reservoir road (visible from Day 4)
@@ -65,7 +64,7 @@ var _bed_material: StandardMaterial3D
 
 
 func _ready() -> void:
-	if GameState.act == 0:
+	if GameState.act != 1 and GameState.act != 4:  # Act 4 revisits the canal district
 		GameState.start_act(1)  # the canal district is Rith's act
 	people_path = PEOPLE_PATH
 	watchmen_path = WATCHMEN_PATH
@@ -186,7 +185,7 @@ func _ready() -> void:
 	build_common(player_start)
 
 
-## The canal district's own parts of the common build: the water, its panel and the goal markers.
+## The canal district's own parts of the common build: the water and its panel.
 func _on_hud_ready() -> void:
 	Water.changed.connect(_on_water_changed)
 	_on_water_changed()
@@ -196,10 +195,6 @@ func _add_panels() -> void:
 	water_panel = WaterPanel.new()
 	water_panel.name = "WaterPanel"
 	add_child(water_panel)
-
-
-func _on_ui_ready() -> void:
-	_update_goal_markers()
 
 
 func _water_materials() -> Array[ShaderMaterial]:
@@ -346,6 +341,8 @@ func run_action(thing: Node) -> Dictionary:
 			if amount < recorded:
 				msg += " " + tr("The record says %d — %d unit is missing.") % [recorded, recorded - amount]
 			await runner.think(msg)
+			Journal.refresh()  # measuring sets no flag, so the goals are re-read here
+			_update_goal_markers()
 		"water_log":
 			await water_panel.show_log()
 		"wheel":
@@ -363,39 +360,6 @@ func run_action(thing: Node) -> Dictionary:
 				player.snap_camera()
 				await hud.fade_in()
 	return result
-
-
-## A bobbing gold cone, seen through walls, over every person or object the current goal names
-## in its "target" list (data/journal), so players always know where to go next.
-func _update_goal_markers() -> void:
-	for marker in goal_markers:
-		marker.queue_free()
-	goal_markers.clear()
-	if not Journal.guidance:
-		return
-	var targets: Array = Journal.current_goal().get("target", [])
-	for child in get_children():
-		if not targets.has(child.get("display_name")):
-			continue
-		var cone := CylinderMesh.new()  # point down
-		cone.top_radius = 0.32
-		cone.bottom_radius = 0.0
-		cone.height = 0.6
-		var glow := StandardMaterial3D.new()
-		glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		glow.albedo_color = Color(1.0, 0.8, 0.25)
-		glow.no_depth_test = true
-		glow.render_priority = 1
-		var marker := MeshInstance3D.new()
-		marker.mesh = cone
-		marker.material_override = glow
-		marker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		marker.position = child.position + Vector3(0, 3.3, 0)
-		add_child(marker)
-		var bob := marker.create_tween().set_loops()
-		bob.tween_property(marker, "position:y", 3.6, 0.6).set_trans(Tween.TRANS_SINE)
-		bob.tween_property(marker, "position:y", 3.3, 0.6).set_trans(Tween.TRANS_SINE)
-		goal_markers.append(marker)
 
 
 func _water_material() -> ShaderMaterial:

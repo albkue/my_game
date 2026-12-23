@@ -4,12 +4,16 @@
     {
       "id": "ta_som",
       "text": "Learn the gates from Ta Som",
+      "popup": "My first morning. The gold arrow shows where to go. Ta Som is waiting by the gate house. When I am next to him, I press E.",
       "hint": "Ta Som waits by the gate house, in the north-west. Walk up to him and press E.",
       "done_if": "rod_quest != none",
       "target": [
         "Ta Som"
       ]
     },
+    {"id": "meet_pheap", "text": "Step 2: Talk to Pheap at her field", "hint": "Follow the gold arrow to Pheap and press E.", "show_if": "rod_quest != none and card.water_ledger == false", "done_if": "card.c1_dry_field == true", "target": ["Pheap"], "popup": "Ta Som is done. Next, Pheap. The gold arrow at the edge of the screen points the way. When I am next to someone, I press E."},
+    {"id": "first_measure", "text": "Step 3: Measure the water at her field", "hint": "Follow the gold arrow to the field post and press E.", "show_if": "card.c1_dry_field == true and day == 1 and card.water_ledger == false", "done_if": "water.measured_field == true", "target": ["Post: field"], "popup": "That was a clue card. I don't pick it up: it goes by itself to the Board beside my house. Later, on the Board, I choose two cards that belong together. First, measure the field."},
+    {"id": "first_sleep", "text": "Step 4: Sleep on your mat", "hint": "Follow the gold arrow home and press E on your mat.", "show_if": "card.c1_dry_field == true and card.water_ledger == false", "done_if": "day >= 2", "target": ["Rith's mat"], "popup": "One measure is only a start. Gates can be changed in the morning, so I should sleep now."},
     {
       "id": "ledger_decide",
       "text": "Decide what to do with the Water ledger",
@@ -25,6 +29,17 @@
       "done_if": "card.water_ledger == true",
       "target": [
         "Board"
+      ]
+    },
+    {
+      "id": "pheap_field",
+      "text": "Get water to Pheap's field",
+      "hint": "In the morning, press E at the gate wheel and give the East canal more water. Do this each morning. It takes a few days. Then talk to Pheap again.",
+      "show_if": "card.c1_dry_field == true",
+      "done_if": "pheap_field_done == true",
+      "target": [
+        "Gate wheel",
+        "Post: field"
       ]
     },
     {
@@ -90,17 +105,6 @@
       "done_if": "card.c7_green_gardens == true",
       "target": [
         "Estate wall"
-      ]
-    },
-    {
-      "id": "pheap_field",
-      "text": "Get water to Pheap's field",
-      "hint": "Her field needs a water level of 8. Give the East gate more water and check the field post.",
-      "show_if": "card.c1_dry_field == true",
-      "done_if": "pheap_field_done == true",
-      "target": [
-        "Gate wheel",
-        "Post: field"
       ]
     },
     {

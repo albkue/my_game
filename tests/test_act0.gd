@@ -109,6 +109,15 @@ func _test_prompt_policy() -> void:
 	_check(Tutorial.glyph_allowed("interact") and Tutorial.prompt_text("Basket", "") == "[E] Basket", "the first pickable object shows [E] Basket")
 	Tutorial.report("interacted", "Basket")
 	_check(not Tutorial.glyph_allowed("interact") and Tutorial.prompt_text("Basket", "") == "Basket", "after the first use only the name is shown")
+	Tutorial.offer_interact(true)
+	_check(Tutorial.current_glyph() == "", "a learned key gets no card again")
+	_fresh()
+	Tutorial.jump_to("b3a_basket")
+	Tutorial.offer_interact(true)
+	_check(Tutorial.current_glyph() == "interact", "the Use card shows when the basket is in reach")
+	Tutorial.offer_interact(false)
+	_check(Tutorial.current_glyph() == "", "and goes when she steps away")
+	Tutorial.report("interacted", "Basket")
 	Tutorial.jump_to("b9a_collect")
 	_check(not Tutorial.glyph_allowed("interact"), "a glyph that was used never comes back, even where a beat allows it")
 	var shown: Array[String] = []
@@ -172,10 +181,10 @@ func _test_hud_modes() -> void:
 	await get_tree().process_frame
 	_check(hud.controls_label.visible and hud.time_label.visible and hud.controls_label.text.contains("E talk/use"), "Act 1 keeps its controls line and day line")
 	hud.set_glyph("move")
-	_check(hud.glyph_box.visible and hud.glyph_box.get_child(0).get_child_count() == 4, "the move glyph is four key caps")
+	_check(hud.glyph_box.visible and hud.glyph_box.get_child(0).get_child(0).get_child_count() == 6, "the walk card is a WASD cross (four keys, two gaps)")
 	Controls.last_device = "pad"
 	hud.set_glyph("move")
-	_check(hud.glyph_box.get_child(0).get_child_count() == 1, "on a pad it is one stick")
+	_check(hud.glyph_box.get_child(0).get_child(0).get_child_count() == 1, "on a pad it is one stick")
 	Controls.last_device = "keyboard"
 	hud.set_glyph("")
 	_check(not hud.glyph_box.visible, "and it can be hidden")
@@ -245,7 +254,7 @@ func _test_nudge_ladder() -> void:
 	Tutorial._t_idle = 41.0
 	await get_tree().process_frame
 	_check(_effects.size() == 3 and _effects[1].has("pulse") and _effects[2].has("caption"), "L2 after 40 s: the door pulses and Mae Srey calls")
-	_check(Tutorial.current_glyph() == "", "no glyph before L3")
+	_check(Tutorial.current_glyph() == "move", "the walk card shows as soon as the player has control")
 	Tutorial._t_idle = 61.0
 	await get_tree().process_frame
 	_check(Tutorial.current_glyph() == "move", "L3 after 60 s: the move glyph")
