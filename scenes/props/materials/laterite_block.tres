@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/laterite_block/albedo.png" id="1_d880q"]
+[ext_resource type="Texture2D" path="res://art/textures/laterite_block/normal.png" id="2_64j64"]
+[ext_resource type="Texture2D" path="res://art/textures/laterite_block/roughness.png" id="3_a6btm"]
+
+[resource]
+albedo_texture = ExtResource("1_d880q")
+roughness_texture = ExtResource("3_a6btm")
+normal_enabled = true
+normal_texture = ExtResource("2_64j64")
+texture_filter = 5

@@ -1,16 +1,142 @@
-[gd_resource type="Theme" load_steps=2 format=3]
+[gd_resource type="Theme" load_steps=12 format=3]
 
-[sub_resource type="StyleBoxFlat" id="1"]
-bg_color = Color(0.12, 0.11, 0.14, 1)
+[sub_resource type="SystemFont" id="khmer_font"]
+font_names = PackedStringArray("Noto Sans Khmer", "Khmer UI", "Khmer Sangam MN", "Leelawadee UI")
+font_weight = 600
+
+[sub_resource type="FontVariation" id="ui_font"]
+fallbacks = Array[Font]([SubResource("khmer_font")])
+
+[sub_resource type="FontVariation" id="ui_font_bold"]
+fallbacks = Array[Font]([SubResource("khmer_font")])
+variation_embolden = 1.2
+
+[sub_resource type="FontVariation" id="ui_font_italics"]
+fallbacks = Array[Font]([SubResource("khmer_font")])
+variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
+
+[sub_resource type="FontVariation" id="ui_font_bold_italics"]
+fallbacks = Array[Font]([SubResource("khmer_font")])
+variation_embolden = 1.2
+variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.118, 0.075, 0.059, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.690, 0.553, 0.310, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="button"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.200, 0.133, 0.102, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.45, 0.38, 0.25, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+border_color = Color(0.478, 0.380, 0.220, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="button_hover"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.271, 0.180, 0.129, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.690, 0.553, 0.310, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="button_pressed"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.369, 0.267, 0.153, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.890, 0.761, 0.478, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="button_disabled"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.141, 0.102, 0.082, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.290, 0.239, 0.169, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.949, 0.863, 0.643, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [resource]
-PanelContainer/styles/panel = SubResource("1")
+default_font = SubResource("ui_font")
+Button/colors/font_color = Color(0.937, 0.890, 0.784, 1)
+Button/colors/font_disabled_color = Color(0.549, 0.498, 0.412, 1)
+Button/colors/font_focus_color = Color(0.937, 0.890, 0.784, 1)
+Button/colors/font_hover_color = Color(1.000, 0.953, 0.839, 1)
+Button/colors/font_hover_pressed_color = Color(1.000, 0.953, 0.839, 1)
+Button/colors/font_pressed_color = Color(1.000, 0.953, 0.839, 1)
+Button/styles/disabled = SubResource("button_disabled")
+Button/styles/focus = SubResource("focus")
+Button/styles/hover = SubResource("button_hover")
+Button/styles/hover_pressed = SubResource("button_pressed")
+Button/styles/normal = SubResource("button")
+Button/styles/pressed = SubResource("button_pressed")
+CheckButton/colors/font_color = Color(0.937, 0.890, 0.784, 1)
+CheckButton/colors/font_disabled_color = Color(0.549, 0.498, 0.412, 1)
+CheckButton/colors/font_focus_color = Color(0.937, 0.890, 0.784, 1)
+CheckButton/colors/font_hover_color = Color(1.000, 0.953, 0.839, 1)
+CheckButton/colors/font_hover_pressed_color = Color(1.000, 0.953, 0.839, 1)
+CheckButton/colors/font_pressed_color = Color(1.000, 0.953, 0.839, 1)
+CheckButton/styles/disabled = SubResource("button_disabled")
+CheckButton/styles/focus = SubResource("focus")
+CheckButton/styles/hover = SubResource("button_hover")
+CheckButton/styles/hover_pressed = SubResource("button_pressed")
+CheckButton/styles/normal = SubResource("button")
+CheckButton/styles/pressed = SubResource("button_pressed")
+PanelContainer/styles/panel = SubResource("panel")
+RichTextLabel/fonts/bold_font = SubResource("ui_font_bold")
+RichTextLabel/fonts/bold_italics_font = SubResource("ui_font_bold_italics")
+RichTextLabel/fonts/italics_font = SubResource("ui_font_italics")

@@ -1,0 +1,8 @@
+[gd_resource type="FontVariation" format=3]
+
+[sub_resource type="SystemFont" id="SystemFont_b38kl"]
+font_names = PackedStringArray("Noto Sans Khmer", "Khmer UI", "Khmer Sangam MN", "Leelawadee UI")
+font_weight = 600
+
+[resource]
+fallbacks = Array[Font]([SubResource("SystemFont_b38kl")])

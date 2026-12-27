@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/thatch_dark/albedo.png" id="1_fgc70"]
+[ext_resource type="Texture2D" path="res://art/textures/thatch_dark/normal.png" id="2_3a28t"]
+[ext_resource type="Texture2D" path="res://art/textures/thatch_dark/roughness.png" id="3_8pt1p"]
+
+[resource]
+albedo_texture = ExtResource("1_fgc70")
+roughness_texture = ExtResource("3_8pt1p")
+normal_enabled = true
+normal_texture = ExtResource("2_3a28t")
+texture_filter = 5
