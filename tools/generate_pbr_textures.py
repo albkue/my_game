@@ -15,21 +15,23 @@ ROOT = Path(__file__).resolve().parent.parent / "art" / "textures"
 SIZE = 512
 
 
-def tileable_fbm(size: int, base_freq: int, octaves: int, seed: int) -> np.ndarray:
-    """Periodic (perfectly tileable) multi-octave value noise in [0, 1]."""
+def tileable_fbm(size: int, base_freq: int | tuple[int, int], octaves: int, seed: int) -> np.ndarray:
+    """Periodic (perfectly tileable) multi-octave value noise in [0, 1].
+    base_freq may be (down, across) for grain that runs one way."""
+    fy0, fx0 = (base_freq, base_freq) if isinstance(base_freq, int) else base_freq
     rng = np.random.default_rng(seed)
     acc = np.zeros((size, size), dtype=np.float32)
     amp = 1.0
     norm = 0.0
     for o in range(octaves):
-        freq = base_freq * (2 ** o)
-        grid = rng.random((freq, freq), dtype=np.float32)
-        ys = np.linspace(0, freq, size, endpoint=False)
-        xs = np.linspace(0, freq, size, endpoint=False)
-        y0 = np.floor(ys).astype(np.int32) % freq
-        x0 = np.floor(xs).astype(np.int32) % freq
-        y1 = (y0 + 1) % freq
-        x1 = (x0 + 1) % freq
+        down, across = fy0 * (2 ** o), fx0 * (2 ** o)
+        grid = rng.random((down, across), dtype=np.float32)
+        ys = np.linspace(0, down, size, endpoint=False)
+        xs = np.linspace(0, across, size, endpoint=False)
+        y0 = np.floor(ys).astype(np.int32) % down
+        x0 = np.floor(xs).astype(np.int32) % across
+        y1 = (y0 + 1) % down
+        x1 = (x0 + 1) % across
         fy = (ys - np.floor(ys)).astype(np.float32)
         fx = (xs - np.floor(xs)).astype(np.float32)
         fy = fy * fy * (3.0 - 2.0 * fy)
@@ -48,14 +50,26 @@ def height_to_normal(height: np.ndarray, strength: float = 3.5) -> np.ndarray:
     dx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) * 0.5 * strength
     dy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) * 0.5 * strength
     nx = -dx
-    ny = -dy
+    ny = dy  # image rows run down, +Y in the map points up
     nz = np.ones_like(height)
     length = np.sqrt(nx * nx + ny * ny + nz * nz) + 1e-6
     rgb = np.stack([(nx / length) * 0.5 + 0.5, (ny / length) * 0.5 + 0.5, (nz / length) * 0.5 + 0.5], axis=-1)
     return np.clip(rgb * 255.0, 0, 255).astype(np.uint8)
 
 
-def save_pbr(name: str, albedo: np.ndarray, height: np.ndarray, rough: np.ndarray, normal_strength: float = 4.0) -> None:
+def assert_tileable(name: str, image: np.ndarray) -> None:
+    """The step across each wrapped edge must be no bigger than the biggest step inside the image."""
+    for axis in (0, 1):
+        inside = np.abs(np.diff(image, axis=axis)).mean(axis=1 - axis).max()
+        wrap = np.abs(np.take(image, 0, axis) - np.take(image, -1, axis)).mean()
+        assert wrap <= inside * 1.1 + 1e-3, f"{name}: seam on axis {axis} ({wrap:.4f} > {inside:.4f})"
+
+
+def save_pbr(name: str, albedo: np.ndarray, height: np.ndarray, rough: np.ndarray, normal_strength: float = 4.0, tiles: bool = True) -> None:
+    assert albedo.shape[0] <= 1024, f"{name}: larger than 1K"
+    if tiles:
+        assert_tileable(name, albedo.mean(axis=-1))
+        assert_tileable(name, height)
     out = ROOT / name
     out.mkdir(parents=True, exist_ok=True)
     Image.fromarray(np.clip(albedo * 255.0, 0, 255).astype(np.uint8), "RGB").save(out / "albedo.png")
@@ -66,11 +80,23 @@ def save_pbr(name: str, albedo: np.ndarray, height: np.ndarray, rough: np.ndarra
 def voronoi_cracks(size: int, points: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
     """Tileable Voronoi distance-to-edge map for realistic dry cracked mud polygons."""
     rng = np.random.default_rng(seed)
-    pts = rng.random((points, 2)).astype(np.float32)
+    # Each new point is the best of 12 tries, the one farthest from the others: no slivers, plates of like size.
+    pts = rng.random((1, 2))
+    while len(pts) < points:
+        tries = rng.random((12, 2))
+        gap = np.abs(tries[:, None] - pts[None])
+        gap = np.minimum(gap, 1.0 - gap)
+        pts = np.vstack([pts, tries[np.argmax((gap ** 2).sum(-1).min(1))]])
+    pts = pts.astype(np.float32)
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32) / float(size)
+    # Real cracks wander: bend the grid with tileable noise.
+    xx = (xx + (tileable_fbm(size, 8, 4, seed + 11) - 0.5) * 0.045) % 1.0
+    yy = (yy + (tileable_fbm(size, 8, 4, seed + 12) - 0.5) * 0.045) % 1.0
     d1 = np.full((size, size), 1e9, dtype=np.float32)
     d2 = np.full((size, size), 1e9, dtype=np.float32)
     cell_id = np.zeros((size, size), dtype=np.float32)
+    n1 = np.zeros((size, size), dtype=np.int32)
+    n2 = np.zeros((size, size), dtype=np.int32)
     for idx, (px, py) in enumerate(pts):
         dx = np.abs(xx - px)
         dx = np.minimum(dx, 1.0 - dx)
@@ -78,10 +104,16 @@ def voronoi_cracks(size: int, points: int, seed: int) -> tuple[np.ndarray, np.nd
         dy = np.minimum(dy, 1.0 - dy)
         dist = np.sqrt(dx * dx + dy * dy)
         better1 = dist < d1
+        better2 = ~better1 & (dist < d2)
+        n2 = np.where(better1, n1, np.where(better2, idx, n2))
+        n1 = np.where(better1, idx, n1)
         d2 = np.where(better1, d1, np.minimum(d2, dist))
         d1 = np.where(better1, dist, d1)
         cell_id = np.where(better1, (idx % 17) / 17.0, cell_id)
-    edge = np.clip((d2 - d1) * 26.0, 0.0, 1.0)
+    # True distance to the border between the two nearest points. d2 - d1 alone smears wide wedges near corners.
+    apart = np.abs(pts[n1] - pts[n2])
+    apart = np.sqrt((np.minimum(apart, 1.0 - apart) ** 2).sum(-1))
+    edge = np.clip((d2 * d2 - d1 * d1) / (2.0 * apart + 1e-6) * 52.0, 0.0, 1.0)
     return edge, cell_id
 
 
@@ -135,82 +167,151 @@ def make_canal_bed() -> None:
     save_pbr("canal_bed", albedo, height, rough, normal_strength=5.0)
 
 
-def make_stone_masonry(name: str, base_rgb: list[float], seam_rgb: list[float], rows: int, cols: int, seed: int, pitted: bool = False) -> None:
-    noise = tileable_fbm(SIZE, 12, 4, seed)
-    fine = tileable_fbm(SIZE, 36, 3, seed + 1)
-    rng = np.random.default_rng(seed + 2)
-    block_tone = rng.uniform(0.86, 1.12, size=(rows, cols)).astype(np.float32)
+def lerp(a, b, t: np.ndarray) -> np.ndarray:
+    """Blend two colours (or images) by a mask."""
+    return np.asarray(a, dtype=np.float32) * (1.0 - t[:, :, None]) + np.asarray(b, dtype=np.float32) * t[:, :, None]
 
-    yy, xx = np.mgrid[0:SIZE, 0:SIZE].astype(np.float32) / float(SIZE)
-    ry = (yy * rows).astype(np.int32) % rows
-    fy = (yy * rows) % 1.0
-    stagger = (ry % 2) * 0.5
-    cx = (np.floor(xx * cols + stagger).astype(np.int32)) % cols
-    fx = (xx * cols + stagger) % 1.0
 
-    # Slightly organic mortar seam jitter.
-    jy = fy + (noise - 0.5) * 0.04
-    jx = fx + (noise - 0.5) * 0.03
-    seam_y = np.minimum(jy, 1.0 - jy)
-    seam_x = np.minimum(jx, 1.0 - jx)
-    seam = np.minimum(np.clip(seam_y * 22.0, 0.0, 1.0), np.clip(seam_x * 30.0, 0.0, 1.0))
+def masonry(rows: int, cols: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
+    """Dry-laid blocks: distance to the nearest joint (in block heights) and a random tone per block.
+    Widths vary and every course starts somewhere else, so no regular brick bond shows."""
+    rng = np.random.default_rng(seed)
+    wander = (tileable_fbm(SIZE, 10, 3, seed + 1) - 0.5) * 0.05
+    yy, xx = np.mgrid[0:SIZE, 0:SIZE].astype(np.float32) / SIZE
+    row = np.floor(yy * rows).astype(np.int32)
+    fy = yy * rows - row
+    joint = np.minimum(fy, 1.0 - fy) + wander
+    tone = np.zeros((SIZE, SIZE), dtype=np.float32)
+    for r in range(rows):
+        starts = np.sort((np.arange(cols) + rng.uniform(-0.2, 0.2, cols) + rng.random()) / cols % 1.0)
+        x = xx[0]
+        gap = np.abs(x[:, None] - starts[None])
+        side = np.minimum(gap, 1.0 - gap).min(axis=1) * rows
+        block = np.searchsorted(starts, x, side="right") % cols
+        here = row[:, 0] == r
+        joint[here] = np.minimum(joint[here], side[None] + wander[here])
+        tone[here] = rng.random(cols)[block][None]
+    return np.clip(joint, 0.0, 1.0), tone
 
-    tone = block_tone[ry, cx]
-    base = np.array(base_rgb, dtype=np.float32)
-    seam_c = np.array(seam_rgb, dtype=np.float32)
-    albedo = base * tone[:, :, None] * (0.86 + 0.26 * noise[:, :, None] + 0.14 * (fine[:, :, None] - 0.5))
-    if pitted:
-        pits = np.clip((fine - 0.62) * 3.5, 0.0, 1.0)
-        albedo *= (1.0 - pits[:, :, None] * 0.32)
-        height = seam * (0.72 + 0.18 * noise - 0.25 * pits)
-    else:
-        # Subtle moss/weathering tint in crevices.
-        moss = np.clip((noise - 0.64) * 3.0, 0.0, 1.0) * 0.25
-        albedo = albedo * (1.0 - moss[:, :, None]) + np.array([0.32, 0.37, 0.22], dtype=np.float32) * moss[:, :, None]
-        height = seam * (0.75 + 0.25 * noise)
-    albedo = seam_c * (1.0 - seam[:, :, None]) + albedo * seam[:, :, None]
-    rough = np.clip(0.84 + (1.0 - seam) * 0.12 + (fine - 0.5) * 0.12, 0.72, 0.98)
-    save_pbr(name, albedo, height, rough, normal_strength=6.2)
+
+def make_sandstone(name: str = "sandstone", joints: bool = True) -> None:
+    """Grey to yellowish-brown sandstone, the stone of nearly every Angkor monument (Uchida et al.),
+    in tight dry joints. Block size and stain strength are uncertain."""
+    joint, tone = masonry(6, 4, 401)
+    if not joints:  # the face of one block, for loose stones
+        joint, tone = np.ones_like(joint), np.full_like(tone, 0.5)
+    seam = np.clip(joint * 26.0, 0.0, 1.0)
+    grain = tileable_fbm(SIZE, 64, 3, 402)
+    broad = tileable_fbm(SIZE, 4, 4, 403)
+    beds = tileable_fbm(SIZE, (40, 3), 3, 404)  # faint sedimentary bedding
+    drip = np.clip((tileable_fbm(SIZE, (2, 14), 3, 405) - 0.54) * 3.0, 0.0, 1.0)  # rain stains run down
+    albedo = lerp([0.56, 0.53, 0.46], [0.68, 0.59, 0.44], np.clip(broad * 0.6 + tone * 0.4, 0.0, 1.0))
+    albedo *= (0.84 + 0.12 * tone + 0.14 * beds + 0.16 * grain)[:, :, None]
+    albedo = lerp(albedo, [0.33, 0.31, 0.27], drip * 0.38)
+    albedo = lerp([0.24, 0.21, 0.17], albedo, seam)
+    height = np.clip(joint * 12.0, 0.0, 1.0) * 0.62 + tone * 0.06 + beds * 0.12 + grain * 0.10 + broad * 0.10
+    save_pbr(name, albedo, height, np.clip(0.93 - 0.10 * tone - 0.06 * drip + 0.05 * grain, 0.72, 0.98), normal_strength=5.0)
+
+
+def make_laterite(name: str = "laterite", joints: bool = True) -> None:
+    """Laterite, laid beside and under the sandstone at Angkor: red-brown, coarse and full of holes.
+    The amount of black staining is uncertain."""
+    joint, tone = masonry(6, 4, 411)
+    if not joints:
+        joint, tone = np.ones_like(joint), np.full_like(tone, 0.5)
+    seam = np.clip(joint * 16.0, 0.0, 1.0)
+    nodules = tileable_fbm(SIZE, 30, 3, 412)
+    broad = tileable_fbm(SIZE, 5, 4, 413)
+    holes = np.clip((tileable_fbm(SIZE, 44, 2, 414) - 0.65) * 7.0, 0.0, 1.0)
+    albedo = lerp([0.42, 0.28, 0.20], [0.58, 0.41, 0.28], np.clip(nodules * 1.5 - 0.35 + (tone - 0.5) * 0.35, 0.0, 1.0))
+    albedo *= (0.80 + 0.30 * broad)[:, :, None]
+    albedo = lerp(albedo, [0.19, 0.12, 0.09], holes * 0.80)
+    albedo = lerp([0.19, 0.13, 0.10], albedo, seam)
+    height = np.clip(joint * 9.0, 0.0, 1.0) * 0.55 + nodules * 0.30 - holes * 0.28 + 0.28
+    save_pbr(name, albedo, height, np.clip(0.90 + 0.08 * nodules, 0.80, 0.98), normal_strength=6.0)
 
 
 def make_thatch(name: str, base_rgb: list[float], seed: int) -> None:
-    # Anisotropic vertical straw fibers + horizontal overlapping thatch courses.
-    rng = np.random.default_rng(seed)
-    stripes = rng.random((1, SIZE), dtype=np.float32)
-    stripes = np.repeat(stripes, SIZE, axis=0)
-    fine = tileable_fbm(SIZE, 28, 3, seed + 1)
-    # Stretch noise vertically for straw strands.
-    strand_img = Image.fromarray((fine * 255).astype(np.uint8), "L").resize((SIZE, SIZE // 6), Image.BILINEAR).resize((SIZE, SIZE), Image.BILINEAR)
-    strands = np.asarray(strand_img, dtype=np.float32) / 255.0
-
-    yy = np.linspace(0, 8.0, SIZE, endpoint=False)[:, None]
-    course = (yy % 1.0)
-    overlap = np.clip(course * 7.0, 0.0, 1.0)
-
-    comb = strands * 0.55 + stripes * 0.25 + fine * 0.20
+    """Overlapping courses of leaf thatch with ragged ends. Zhou Daguan (1296-97) gives commoners thatched
+    houses; which leaf or grass was used in 1177 is uncertain."""
+    straw = tileable_fbm(SIZE, (5, 72), 3, seed)
+    clumps = tileable_fbm(SIZE, (4, 14), 3, seed + 1)
+    broad = tileable_fbm(SIZE, 3, 3, seed + 2)
+    ragged = np.zeros((SIZE, SIZE), dtype=np.float32)  # each course has its own ends; one octave down keeps them unfolded
+    for i, across in enumerate((7, 38, 90)):
+        ragged += tileable_fbm(SIZE, (7, across), 1, seed + 3 + i) * (0.22, 0.20, 0.16)[i]
+    yy = np.linspace(0, 7.0, SIZE, endpoint=False)[:, None]
+    course = (yy + ragged) % 1.0  # 0 just under the course above, 1 at the ragged lower ends
+    shade = np.clip(course * 5.0, 0.0, 1.0)
     base = np.array(base_rgb, dtype=np.float32)
-    albedo = base * (0.62 + 0.62 * comb[:, :, None]) * (0.76 + 0.24 * overlap[:, :, None])
-    height = comb * 0.65 + overlap * 0.35
-    rough = np.clip(0.90 + (comb - 0.5) * 0.10, 0.82, 0.98)
-    save_pbr(name, albedo, height, rough, normal_strength=6.8)
+    albedo = lerp(base * np.array([0.80, 0.83, 0.90]), base * 1.08, np.clip(broad * 0.5 + clumps * 0.5, 0.0, 1.0))  # greyer where weathered
+    albedo *= ((0.52 + 0.72 * straw) * (0.50 + 0.50 * shade) * (0.90 + 0.14 * course))[:, :, None]
+    height = straw * 0.40 + course * 0.45 + clumps * 0.15
+    save_pbr(name, albedo, height, np.clip(0.91 + (straw - 0.5) * 0.10, 0.82, 0.98), normal_strength=5.5)
 
 
 def make_timber(name: str, base_rgb: list[float], seed: int) -> None:
-    fine = tileable_fbm(SIZE, 16, 4, seed)
-    # Stretch horizontally for plank wood grain.
-    grain_img = Image.fromarray((fine * 255).astype(np.uint8), "L").resize((SIZE // 6, SIZE), Image.BILINEAR).resize((SIZE, SIZE), Image.BILINEAR)
-    grain = np.asarray(grain_img, dtype=np.float32) / 255.0
-    yy = np.linspace(0, 6.0, SIZE, endpoint=False)[:, None]
-    plank_seam = np.minimum(yy % 1.0, 1.0 - (yy % 1.0))
-    seam = np.clip(plank_seam * 34.0, 0.0, 1.0)
-    plank_id = (np.floor(yy).astype(np.int32) % 6)
-    plank_shift = np.array([0.92, 1.04, 0.96, 1.08, 0.90, 1.02], dtype=np.float32)[plank_id]
-
+    """Weathered planks: silvered on the raised grain, dark in the splits. Timber houses of 1177 do not
+    survive, so plank width and finish are uncertain."""
+    rng = np.random.default_rng(seed)
+    grain = tileable_fbm(SIZE, (56, 3), 3, seed)
+    figure = tileable_fbm(SIZE, (18, 2), 3, seed + 1)
+    split = np.clip((tileable_fbm(SIZE, (64, 4), 2, seed + 2) - 0.68) * 7.0, 0.0, 1.0)
+    planks = 6
+    yy, xx = np.mgrid[0:SIZE, 0:SIZE].astype(np.float32) / SIZE
+    row = np.floor(yy * planks).astype(np.int32)
+    fy = yy * planks - row
+    tone = rng.permutation(np.linspace(0.90, 1.10, planks))[row]
+    butt = np.abs(xx - rng.random(planks)[row])
+    joint = np.minimum(np.minimum(fy, 1.0 - fy), np.minimum(butt, 1.0 - butt) * planks)
+    seam = np.clip(joint * 30.0, 0.0, 1.0)
     base = np.array(base_rgb, dtype=np.float32)
-    albedo = base * plank_shift[:, :, None] * (0.76 + 0.44 * grain[:, :, None]) * (0.55 + 0.45 * seam[:, :, None])
-    height = seam * (0.65 + 0.35 * grain)
-    rough = np.clip(0.80 + (1.0 - grain) * 0.16, 0.68, 0.96)
-    save_pbr(name, albedo, height, rough, normal_strength=5.2)
+    silver = base.mean() * np.array([1.30, 1.22, 1.10], dtype=np.float32)
+    albedo = lerp(base, silver, np.clip(figure * 1.5 - 0.30, 0.0, 1.0) * 0.75)
+    albedo *= (tone * (0.66 + 0.62 * grain) * (1.0 - 0.55 * split) * (0.35 + 0.65 * seam))[:, :, None]
+    height = np.clip(joint * 14.0, 0.0, 1.0) * 0.55 + grain * 0.35 - split * 0.25 + 0.25
+    save_pbr(name, albedo, height, np.clip(0.82 + 0.14 * (1.0 - grain), 0.72, 0.96), normal_strength=4.5)
+
+
+def make_packed_earth() -> None:
+    """Trodden road and yard earth: smoother and paler than ground_earth, with grit and hairline cracks.
+    Colour follows the dry laterite soil of Angkor and is uncertain."""
+    broad = tileable_fbm(SIZE, 4, 4, 1001)
+    fine = tileable_fbm(SIZE, 32, 4, 1002)
+    grit = np.clip((tileable_fbm(SIZE, 88, 2, 1003) - 0.70) * 6.0, 0.0, 1.0)
+    edge, _ = voronoi_cracks(SIZE, 22, 1004)
+    crack = (1.0 - np.clip(edge * 4.0, 0.0, 1.0)) * np.clip(broad * 3.0 - 1.35, 0.0, 1.0)  # only in places
+    albedo = lerp([0.55, 0.45, 0.31], [0.67, 0.57, 0.41], broad) * (0.88 + 0.24 * fine)[:, :, None]
+    albedo = lerp(albedo, [0.50, 0.38, 0.28], grit * 0.55)
+    albedo = lerp(albedo, [0.38, 0.30, 0.21], crack * 0.45)
+    height = 0.35 + broad * 0.25 + fine * 0.18 + grit * 0.20 - crack * 0.18
+    save_pbr("packed_earth", albedo, height, np.clip(0.88 + 0.10 * fine, 0.80, 0.98), normal_strength=4.0)
+
+
+def make_ash() -> None:
+    """Pale wood ash with flecks of char. Near-white on purpose: the ground shader tints it with the act's
+    colour. Wholly uncertain: nothing records how the burnt city looked."""
+    drift = tileable_fbm(SIZE, 5, 4, 1011)
+    powder = tileable_fbm(SIZE, 56, 3, 1012)
+    burnt = np.clip((tileable_fbm(SIZE, 6, 5, 1014) - 0.50) * 3.0, 0.0, 1.0)
+    flecks = np.clip((tileable_fbm(SIZE, 80, 2, 1013) - 0.74 + burnt * 0.10) * 7.0, 0.0, 1.0)  # char gathers where it burnt
+    albedo = lerp([0.80, 0.80, 0.80], [1.0, 0.99, 0.97], drift) * (0.90 + 0.14 * powder)[:, :, None]
+    albedo = lerp(albedo, [0.36, 0.35, 0.35], np.maximum(flecks * 0.8, burnt * 0.40))
+    height = drift * 0.50 + powder * 0.20 + flecks * 0.30
+    save_pbr("ash", albedo, height, np.clip(0.94 + 0.05 * powder, 0.90, 0.99), normal_strength=2.6)
+
+
+def make_moss() -> None:
+    """Moss and algae for damp stone and canal edges. Growth on Angkor stone is well recorded today; how
+    much there was on temples new in 1177 is uncertain."""
+    cushions = tileable_fbm(SIZE, 18, 3, 1021)
+    broad = tileable_fbm(SIZE, 5, 4, 1022)
+    fuzz = tileable_fbm(SIZE, 72, 3, 1023)
+    dome = np.clip((cushions - 0.28) * 2.2, 0.0, 1.0)
+    albedo = lerp([0.17, 0.19, 0.11], [0.41, 0.42, 0.23], np.clip(dome * 0.55 + (fuzz - 0.5) * 0.9 + 0.22, 0.0, 1.0))
+    albedo = lerp(albedo, [0.42, 0.36, 0.20], np.clip((broad - 0.55) * 3.0, 0.0, 1.0) * 0.55)  # dry patches
+    height = dome * 0.55 + fuzz * 0.30 + broad * 0.15
+    save_pbr("moss", albedo, height, np.clip(0.90 + 0.08 * fuzz, 0.85, 0.99), normal_strength=5.0)
 
 
 def make_bamboo_weave() -> None:
@@ -248,6 +349,242 @@ def make_yellow_tile() -> None:
     height = scallop * 0.75 + edge * 0.25
     rough = np.clip(0.48 + (1.0 - scallop) * 0.25, 0.36, 0.78)  # glazed ceramic tile sheen
     save_pbr("yellow_tile", albedo, height, rough, normal_strength=5.5)
+
+
+class Relief:
+    """A low-relief panel built up as a height field from drawn shapes. Coordinates run 0..1, y down."""
+    PX = SIZE * 2  # drawn at twice the size, then halved
+
+    def __init__(self, seed: int) -> None:
+        self.h = np.full((self.PX, self.PX), 0.18, dtype=np.float32)
+        self.rng = np.random.default_rng(seed)
+
+    def _stamp(self, draw_shape, level: float) -> None:
+        img = Image.new("L", (self.PX, self.PX), 0)
+        draw_shape(ImageDraw.Draw(img))
+        mask = np.asarray(img, dtype=np.float32) / 255.0
+        soft = np.asarray(img.filter(ImageFilter.GaussianBlur(self.PX * 0.008)), dtype=np.float32) / 255.0
+        body = level * (0.45 + 0.55 * np.clip(soft * 2.0 - 1.0, 0.0, 1.0))  # rounded towards its outline
+        self.h = np.where(mask > 0.5, body, self.h)
+
+    def _px(self, points) -> list[tuple[float, float]]:
+        return [(x * self.PX, y * self.PX) for x, y in points]
+
+    def line(self, points, width: float, level: float = 0.7) -> None:
+        pts, r = self._px(points), width * self.PX * 0.5
+        def shape(d):
+            d.line(pts, fill=255, width=max(1, int(r * 2)), joint="curve")
+            for x, y in pts:
+                d.ellipse([x - r, y - r, x + r, y + r], fill=255)
+        self._stamp(shape, level)
+
+    def oval(self, x: float, y: float, rx: float, ry: float, level: float = 0.7) -> None:
+        P = self.PX
+        self._stamp(lambda d: d.ellipse([(x - rx) * P, (y - ry) * P, (x + rx) * P, (y + ry) * P], fill=255), level)
+
+    def poly(self, points, level: float = 0.7) -> None:
+        self._stamp(lambda d: d.polygon(self._px(points), fill=255), level)
+
+    def figure(self, x: float, foot: float, tall: float, face: int, front, back, crown: int = 0, stride: float = 0.10,
+               bend: float = 0.0, skirt: bool = False, level: float = 0.75) -> None:
+        """A person: `face` 1 looks right, -1 left; `front` and `back` are hand positions in body heights from the
+        shoulder; `crown` is the number of spires; `bend` opens the knees as dancers do."""
+        t = tall
+        hip, neck = foot - t * 0.48, foot - t * 0.82
+        for side, dark in ((-1, 0.86), (1, 1.0)):
+            knee = (x + side * t * (stride * 0.6 + bend) + face * t * 0.03, foot - t * 0.25)
+            ankle = (x + side * t * (stride + bend * 0.35), foot - t * 0.02)
+            self.line([(x, hip), knee, ankle], t * 0.075, level * dark)
+            self.line([ankle, (ankle[0] + face * t * 0.06, foot - t * 0.01)], t * 0.045, level * dark)
+        sx, sy = x + face * t * 0.01, neck + t * 0.05
+        for hand, dark in ((back, 0.86), (front, 1.0)):
+            hx, hy = sx + face * hand[0] * t, sy + hand[1] * t
+            ex, ey = (sx + hx) / 2 + face * t * 0.03, (sy + hy) / 2 + t * 0.06
+            self.line([(sx, sy), (ex, ey), (hx, hy)], t * 0.052, level * dark)
+        self.poly([(x - t * 0.10, neck + t * 0.03), (x + t * 0.10, neck + t * 0.03), (x + t * 0.065, hip), (x - t * 0.065, hip)], level)
+        low = hip + t * (0.40 if skirt else 0.17)
+        self.poly([(x - t * 0.075, hip - t * 0.02), (x + t * 0.075, hip - t * 0.02), (x + t * (0.12 + bend * 0.6), low), (x - t * (0.12 + bend * 0.6), low)], level * 1.06)
+        self.line([(x - t * 0.07, hip), (x + t * 0.07, hip)], t * 0.03, level * 1.2)  # belt
+        self.oval(x + face * t * 0.012, neck - t * 0.075, t * 0.058, t * 0.072, level * 1.05)
+        if crown == 0:  # hair knot
+            self.oval(x - face * t * 0.03, neck - t * 0.155, t * 0.032, t * 0.03, level)
+        for i in range(crown):
+            cx = x + (i - (crown - 1) / 2) * t * 0.055
+            up = t * (0.17 if i == crown // 2 else 0.12)
+            self.poly([(cx - t * 0.03, neck - t * 0.12), (cx + t * 0.03, neck - t * 0.12), (cx, neck - t * 0.12 - up)], level * 1.1)
+
+    def parasol(self, x: float, top: float, bottom: float, r: float, level: float = 0.55) -> None:
+        self.line([(x, top), (x, bottom)], 0.008, level)
+        self.poly([(x - r, top + r * 0.55), (x + r, top + r * 0.55), (x + r * 0.55, top), (x - r * 0.55, top)], level * 1.1)
+
+    def ground(self, y: float, level: float = 0.5) -> None:
+        self.line([(0.04, y), (0.96, y)], 0.014, level)
+
+    def save(self, name: str, rough_from: float = 1.0) -> None:
+        for lo, hi in ((0.0, 0.035), (0.965, 1.0)):  # plain raised border
+            self.poly([(0, lo), (1, lo), (1, hi), (0, hi)], 0.8)
+            self.poly([(lo, 0), (hi, 0), (hi, 1), (lo, 1)], 0.8)
+        for i in range(16):  # a row of lotus petals along the foot
+            x = 0.035 + (i + 0.5) * 0.93 / 16
+            self.poly([(x - 0.026, 0.965), (x - 0.022, 0.935), (x, 0.905), (x + 0.022, 0.935), (x + 0.026, 0.965)], 0.62)
+        half = np.asarray(Image.fromarray(self.h).resize((SIZE, SIZE), Image.BOX), dtype=np.float32)
+        around = np.asarray(Image.fromarray((half * 255).clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7)), dtype=np.float32) / 255.0
+        cavity = np.clip(0.5 + (half - around) * 2.6, 0.0, 1.0)
+        grain = tileable_fbm(SIZE, 64, 3, 1200)
+        stain = tileable_fbm(SIZE, (3, 9), 3, 1201)
+        shade = (0.50 + 0.50 * cavity) * (0.86 + 0.14 * half) * (0.90 + 0.10 * grain) * (0.86 + 0.16 * stain)
+        # Near-white: the game tints it with the stone's colour.
+        albedo = np.stack([shade * 1.06, shade * 1.03, shade * 0.98], axis=-1)
+        save_pbr(name, albedo, half + grain * 0.012, np.clip(0.92 - 0.10 * half, 0.78, 0.96), normal_strength=11.0, tiles=False)
+
+
+def make_reliefs() -> None:
+    """Kosal's panel, three plates per theme and the uncarved stone. Subjects follow the reliefs of Angkor Wat
+    where one is known (docs/art/props.md); no plate copies a real panel and none carries an inscription."""
+    # GLORY 1, the king on his elephant: south gallery, the procession of Suryavarman II.
+    r = Relief(1)
+    for x, top in ((0.24, 0.10), (0.42, 0.06), (0.62, 0.06), (0.80, 0.11)):
+        r.parasol(x, top, 0.62, 0.085)
+    r.ground(0.885)
+    r.oval(0.47, 0.60, 0.25, 0.145, 0.66)
+    for x, dark in ((0.32, 0.55), (0.60, 0.55), (0.27, 0.66), (0.66, 0.66)):
+        r.line([(x, 0.64), (x + 0.01, 0.86)], 0.085, dark)
+    r.oval(0.735, 0.525, 0.105, 0.11, 0.78)
+    r.line([(0.80, 0.55), (0.855, 0.66), (0.85, 0.77), (0.89, 0.81)], 0.052, 0.80)
+    r.line([(0.79, 0.61), (0.87, 0.645), (0.91, 0.62)], 0.020, 0.95)
+    r.oval(0.665, 0.53, 0.055, 0.085, 0.90)
+    r.line([(0.225, 0.56), (0.185, 0.70)], 0.018, 0.6)
+    r.poly([(0.34, 0.47), (0.60, 0.47), (0.63, 0.61), (0.31, 0.61)], 0.80)
+    r.figure(0.46, 0.60, 0.44, 1, (0.26, -0.06), (0.16, 0.20), crown=1, stride=0.12, level=0.95)
+    r.line([(0.565, 0.17), (0.60, 0.33)], 0.016, 0.9)
+    for x in (0.10, 0.18, 0.93):
+        r.figure(x, 0.875, 0.27, 1, (0.18, -0.02), (0.10, 0.18), level=0.6)
+    r.save("relief_king")
+
+    # GLORY 2, the marching army: the same gallery.
+    r = Relief(2)
+    for row, (foot, tall, level) in enumerate(((0.47, 0.36, 0.52), (0.885, 0.42, 0.74))):
+        r.ground(foot, 0.45)
+        for i in range(6):
+            x = 0.12 + i * 0.152 + row * 0.02
+            r.line([(x + 0.07, foot - tall * 1.08), (x + 0.02, foot - tall * 0.20)], 0.011, level * 0.8)
+            r.poly([(x + 0.058, foot - tall * 1.06), (x + 0.085, foot - tall * 1.06), (x + 0.074, foot - tall * 1.17)], level)
+            r.figure(x, foot, tall, 1, (0.17, 0.02), (0.12, 0.16), crown=i % 3 == 0, stride=0.13, level=level)
+            r.oval(x + 0.035, foot - tall * 0.60, 0.040, 0.062, level * 1.15)
+            r.oval(x + 0.035, foot - tall * 0.60, 0.014, 0.022, level * 1.35)
+    r.save("relief_army")
+
+    # GLORY 3, gods and demons churning the Ocean of Milk: east gallery.
+    r = Relief(3)
+    for i in range(7):
+        x = 0.13 + i * 0.124
+        r.figure(x, 0.235, 0.17, 1 if i % 2 else -1, (0.24, -0.20), (0.20, -0.16), crown=1, bend=0.10, level=0.5)
+    for y in (0.80, 0.835, 0.87):
+        r.line([(0.04 + k * 0.023, y + 0.006 * np.sin(k * 1.3 + y * 40)) for k in range(41)], 0.008, 0.36)
+    for x, y in ((0.16, 0.82), (0.34, 0.85), (0.68, 0.82), (0.85, 0.855)):
+        r.oval(x, y, 0.034, 0.013, 0.55)
+        r.poly([(x - 0.03, y), (x - 0.052, y - 0.014), (x - 0.052, y + 0.014)], 0.55)
+    r.poly([(0.445, 0.30), (0.555, 0.30), (0.58, 0.80), (0.42, 0.80)], 0.42)
+    for i in range(4):
+        r.figure(0.10 + i * 0.092, 0.775, 0.36, 1, (0.20, 0.06), (0.17, 0.10), crown=1, stride=0.12, level=0.72)
+        r.figure(0.90 - i * 0.092, 0.775, 0.36, -1, (0.20, 0.06), (0.17, 0.10), crown=0, stride=0.12, level=0.72)
+    r.line([(0.045, 0.50), (0.20, 0.545), (0.42, 0.555), (0.58, 0.555), (0.80, 0.545), (0.955, 0.50)], 0.030, 0.98)
+    r.figure(0.50, 0.755, 0.46, 1, (0.25, -0.12), (-0.27, -0.12), crown=1, bend=0.05, level=0.98)
+    r.save("relief_gods")
+
+    # PEOPLE 1, moving and dressing stone. No Angkor Wat relief of this is known to us: invented.
+    r = Relief(4)
+    r.ground(0.42, 0.42)
+    r.poly([(0.60, 0.17), (0.93, 0.17), (0.93, 0.41), (0.60, 0.41)], 0.50)
+    r.line([(0.60, 0.29), (0.93, 0.29)], 0.006, 0.25)
+    r.figure(0.50, 0.41, 0.31, 1, (0.26, 0.02), (0.18, -0.14), level=0.70)
+    r.line([(0.565, 0.175), (0.61, 0.205)], 0.013, 0.9)
+    for x in (0.13, 0.30):
+        r.line([(x - 0.085, 0.158), (x + 0.085, 0.158)], 0.012, 0.8)
+        for sx in (-0.08, 0.08):
+            r.line([(x + sx, 0.16), (x + sx, 0.26)], 0.006, 0.6)
+            r.oval(x + sx, 0.285, 0.032, 0.026, 0.7)
+        r.figure(x, 0.41, 0.31, 1, (0.10, -0.06), (0.05, -0.05), stride=0.12, level=0.68)
+    r.ground(0.885, 0.45)
+    r.poly([(0.60, 0.60), (0.92, 0.60), (0.92, 0.80), (0.60, 0.80)], 0.82)
+    r.line([(0.56, 0.825), (0.955, 0.825)], 0.026, 0.72)
+    for x in (0.63, 0.73, 0.83, 0.92):
+        r.oval(x, 0.862, 0.020, 0.020, 0.66)
+    for i in range(4):
+        r.figure(0.12 + i * 0.125, 0.88, 0.38, -1, (-0.17, 0.08), (-0.20, 0.12), stride=0.17, level=0.74)
+    r.line([(0.06, 0.655), (0.60, 0.705)], 0.013, 0.98)
+    r.save("relief_workers")
+
+    # PEOPLE 2, boatmen: after the boats, fish and birds of the south-west corner pavilion.
+    r = Relief(5)
+    for x, y in ((0.16, 0.15), (0.30, 0.10), (0.83, 0.13)):
+        r.line([(x - 0.045, y - 0.022), (x, y), (x + 0.045, y - 0.022)], 0.012, 0.5)
+    for i in range(6):
+        x = 0.19 + i * 0.112
+        r.figure(x, 0.585, 0.33, 1, (0.20, 0.12), (0.15, 0.06), stride=0.05, level=0.66)
+    hull = [(0.05, 0.43), (0.10, 0.50), (0.20, 0.545), (0.80, 0.545), (0.89, 0.49), (0.95, 0.40), (0.93, 0.52), (0.84, 0.625), (0.17, 0.625), (0.07, 0.54)]
+    r.poly(hull, 0.88)
+    r.line([(0.17, 0.575), (0.83, 0.575)], 0.009, 1.0)
+    for i in range(6):
+        x = 0.255 + i * 0.112
+        r.line([(x, 0.37), (x - 0.06, 0.70)], 0.012, 0.98)
+        r.oval(x - 0.066, 0.715, 0.017, 0.036, 0.98)
+    for y in (0.69, 0.735, 0.78, 0.825, 0.87):
+        r.line([(0.04 + k * 0.023, y + 0.007 * np.sin(k * 1.1 + y * 50)) for k in range(41)], 0.007, 0.34)
+    for x, y, f in ((0.14, 0.80, 1), (0.36, 0.84, -1), (0.55, 0.79, 1), (0.76, 0.85, 1), (0.88, 0.77, -1)):
+        r.oval(x, y, 0.046, 0.019, 0.62)
+        r.poly([(x - f * 0.04, y), (x - f * 0.07, y - 0.02), (x - f * 0.07, y + 0.02)], 0.62)
+    r.save("relief_boatmen")
+
+    # PEOPLE 3, dancers: the apsaras and devatas carved all over Angkor Wat.
+    r = Relief(6)
+    for x in (0.18, 0.50, 0.82):
+        r.poly([(x - 0.145, 0.885), (x - 0.145, 0.30), (x - 0.08, 0.17), (x, 0.09), (x + 0.08, 0.17), (x + 0.145, 0.30), (x + 0.145, 0.885)], 0.30)
+    r.ground(0.885)
+    for x, face in ((0.18, 1), (0.82, -1), (0.50, 1)):
+        tall = 0.60 if x == 0.50 else 0.54
+        for k in range(5):
+            r.oval(x + (k - 2) * 0.045, 0.872, 0.026, 0.020, 0.58)
+        r.figure(x, 0.855, tall, face, (0.20, -0.18), (-0.21, 0.10), crown=3, bend=0.10, stride=0.05, skirt=False, level=0.86)
+        r.line([(x - face * 0.05, 0.855 - tall * 0.44), (x - face * 0.10, 0.855 - tall * 0.24), (x - face * 0.085, 0.855 - tall * 0.12)], 0.014, 0.7)
+    r.save("relief_dancers")
+
+    # The uncarved stone: chisel tracks and the squares of a guiding grid.
+    r = Relief(7)
+    for _ in range(8):
+        marks = []
+        for _ in range(170):
+            x, y, slant, run = r.rng.random(), r.rng.random(), r.rng.normal(0.9, 0.15), r.rng.uniform(0.012, 0.03)
+            marks.append(r._px([(x, y), (x + np.cos(slant) * run, y + np.sin(slant) * run)]))
+        r._stamp(lambda d, marks=marks: [d.line(m, fill=255, width=7) for m in marks], r.rng.uniform(0.24, 0.40))
+    for k in range(1, 6):
+        r.line([(k / 6, 0.04), (k / 6, 0.90)], 0.004, 0.12)
+        r.line([(0.04, k / 6), (0.96, k / 6)], 0.004, 0.12)
+    r.save("relief_rough")
+
+
+def make_bark_pale() -> None:
+    """Pale, folded bark of the great root trees (spong and fig), as at Ta Prohm; grooves run along the root (V)."""
+    folds = tileable_fbm(SIZE, (2, 12), 4, 1401)
+    fine = tileable_fbm(SIZE, (6, 48), 3, 1402)
+    blotch = tileable_fbm(SIZE, 5, 4, 1403)
+    groove = np.clip((0.44 - folds) * 6.0, 0.0, 1.0)
+    albedo = lerp([0.36, 0.33, 0.27], [0.52, 0.48, 0.41], np.clip(blotch * 0.6 + fine * 0.4, 0.0, 1.0))
+    albedo = lerp(albedo, [0.17, 0.15, 0.12], groove * 0.80)
+    albedo = lerp(albedo, [0.27, 0.31, 0.17], np.clip((blotch - 0.57) * 4.0, 0.0, 1.0) * 0.55)  # moss film
+    save_pbr("bark_pale", albedo, folds * 0.7 + fine * 0.3, np.clip(0.86 + 0.10 * fine, 0.80, 0.97), normal_strength=6.0)
+
+
+def make_krama(name: str, dye: list[float]) -> None:
+    """The checked krama scarf: small two-colour checks in handwoven cotton. Dye is never Virendra's crimson."""
+    cells = 12
+    yy, xx = np.mgrid[0:SIZE, 0:SIZE].astype(np.float32) / SIZE * cells
+    across, down = (xx % 1.0 < 0.5).astype(np.float32), (yy % 1.0 < 0.5).astype(np.float32)
+    thread = 0.5 + 0.25 * np.sin(xx * np.pi * 16) + 0.25 * np.sin(yy * np.pi * 16)
+    wear = tileable_fbm(SIZE, 6, 4, 1301)
+    albedo = lerp([0.70, 0.64, 0.52], dye, 0.12 + (across + down) * 0.40)
+    albedo *= (0.84 + 0.12 * thread + 0.10 * wear)[:, :, None]
+    save_pbr(name, albedo, thread * 0.7 + wear * 0.3, np.full((SIZE, SIZE), 0.92, dtype=np.float32), normal_strength=2.0)
 
 
 def make_palm_frond() -> None:
@@ -368,7 +705,7 @@ def make_cloth_weave() -> None:
     albedo = albedo * (1.0 - hem_dust[:, :, None]) + np.array([0.86, 0.80, 0.68], dtype=np.float32) * hem_dust[:, :, None]
     height = pleats * 0.65 + weave * 0.25 + fine * 0.10
     rough = np.clip(0.84 + (1.0 - weave) * 0.12, 0.74, 0.96)
-    save_pbr("cloth_weave", albedo, height, rough, normal_strength=4.8)
+    save_pbr("cloth_weave", albedo, height, rough, normal_strength=4.8, tiles=False)  # one garment, hem at the bottom
 
 
 def make_virendra_silk() -> None:
@@ -465,12 +802,21 @@ def main() -> None:
     make_ground_earth()
     make_paddy_cracked()
     make_canal_bed()
-    make_stone_masonry("sandstone", [0.64, 0.57, 0.45], [0.28, 0.24, 0.19], rows=6, cols=4, seed=401, pitted=False)
-    make_stone_masonry("laterite", [0.50, 0.35, 0.25], [0.22, 0.15, 0.11], rows=6, cols=4, seed=405, pitted=True)
+    make_packed_earth()
+    make_ash()
+    make_moss()
+    make_reliefs()
+    make_bark_pale()
+    make_krama("krama_red", [0.46, 0.21, 0.15])
+    make_krama("krama_indigo", [0.19, 0.23, 0.33])
+    make_sandstone()
+    make_laterite()
+    make_sandstone("sandstone_block", joints=False)
+    make_laterite("laterite_block", joints=False)
     make_thatch("thatch", [0.72, 0.59, 0.36], seed=501)
     make_thatch("thatch_dark", [0.58, 0.47, 0.29], seed=507)
-    make_timber("timber", [0.44, 0.31, 0.19], seed=511)
-    make_timber("timber_dark", [0.30, 0.21, 0.13], seed=515)
+    make_timber("timber", [0.47, 0.34, 0.22], seed=511)
+    make_timber("timber_dark", [0.33, 0.24, 0.16], seed=515)
     make_bamboo_weave()
     make_yellow_tile()
     make_palm_frond()
@@ -483,7 +829,7 @@ def main() -> None:
     make_character_face("face_ta_som", aged=True)
     make_character_face("face_male")
     make_character_face("face_female", female=True)
-    print(f"Generated 21 realistic PBR texture sets in {ROOT}")
+    print(f"Generated 36 realistic PBR texture sets in {ROOT}")
 
 
 if __name__ == "__main__":
