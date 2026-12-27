@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/moss/albedo.png" id="1_55x5v"]
+[ext_resource type="Texture2D" path="res://art/textures/moss/normal.png" id="2_1ws2o"]
+[ext_resource type="Texture2D" path="res://art/textures/moss/roughness.png" id="3_14l80"]
+
+[resource]
+albedo_texture = ExtResource("1_55x5v")
+roughness_texture = ExtResource("3_14l80")
+normal_enabled = true
+normal_texture = ExtResource("2_1ws2o")
+texture_filter = 5

@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/bark_pale/albedo.png" id="1_ihw5x"]
+[ext_resource type="Texture2D" path="res://art/textures/bark_pale/normal.png" id="2_rkj3y"]
+[ext_resource type="Texture2D" path="res://art/textures/bark_pale/roughness.png" id="3_wc5oq"]
+
+[resource]
+albedo_texture = ExtResource("1_ihw5x")
+roughness_texture = ExtResource("3_wc5oq")
+normal_enabled = true
+normal_texture = ExtResource("2_rkj3y")
+texture_filter = 5

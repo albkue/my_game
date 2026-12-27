@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/yellow_tile/albedo.png" id="1_1cyts"]
+[ext_resource type="Texture2D" path="res://art/textures/yellow_tile/normal.png" id="2_cdace"]
+[ext_resource type="Texture2D" path="res://art/textures/yellow_tile/roughness.png" id="3_04e44"]
+
+[resource]
+albedo_color = Color(0.68, 0.63, 0.66, 1)
+albedo_texture = ExtResource("1_1cyts")
+roughness_texture = ExtResource("3_04e44")
+normal_enabled = true
+normal_texture = ExtResource("2_cdace")
+texture_filter = 5

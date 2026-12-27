@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/krama_red/albedo.png" id="1_jcfen"]
+[ext_resource type="Texture2D" path="res://art/textures/krama_red/normal.png" id="2_6b8u6"]
+[ext_resource type="Texture2D" path="res://art/textures/krama_red/roughness.png" id="3_1itit"]
+
+[resource]
+cull_mode = 2
+albedo_texture = ExtResource("1_jcfen")
+roughness_texture = ExtResource("3_1itit")
+normal_enabled = true
+normal_texture = ExtResource("2_6b8u6")
+texture_filter = 5

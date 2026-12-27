@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/sandstone/albedo.png" id="1_63r0g"]
+[ext_resource type="Texture2D" path="res://art/textures/sandstone/normal.png" id="2_47ma2"]
+[ext_resource type="Texture2D" path="res://art/textures/sandstone/roughness.png" id="3_oinhw"]
+
+[resource]
+albedo_texture = ExtResource("1_63r0g")
+roughness_texture = ExtResource("3_oinhw")
+normal_enabled = true
+normal_texture = ExtResource("2_47ma2")
+texture_filter = 5

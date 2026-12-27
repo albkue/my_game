@@ -36,6 +36,26 @@ func _ready() -> void:
 	# default: Khmer dialogue would render today, even before a Khmer font is bundled.
 	var ui_font: Font = ThemeDB.fallback_font
 	_check(_missing_glyphs(SAMPLES[1], ui_font) == 0, "the default UI font renders Khmer through system fallback")
+
+	# The game theme names its own Khmer fallback and does not rely on the system picking one.
+	var theme_font: Font = (load("res://ui_theme.tres") as Theme).default_font
+	var named: Font = theme_font.fallbacks[0]
+	named.allow_system_fallback = false
+	for text in SAMPLES:
+		_check(_missing_glyphs(text, theme_font) == 0, "the game theme's font renders \"%s\"" % text)
+		_check(_missing_glyphs(text, named) == 0, "its named Khmer fallback alone renders \"%s\"" % text)
+	var label := Label.new()
+	add_child(label)
+	_check(label.get_theme_font("font") == theme_font, "labels use the game theme's font")
+	_check(theme_font.get_string_size("Low Water") == ui_font.get_string_size("Low Water"), "Latin text keeps its size")
+	# A theme with a default font hides Godot's own bold and italic ones, so it must bring its own.
+	var rich := RichTextLabel.new()
+	add_child(rich)
+	for style: String in ["bold_font", "italics_font", "bold_italics_font"]:
+		var ours := rich.get_theme_font(style) as FontVariation
+		var stock := ThemeDB.get_default_theme().get_font(style, "RichTextLabel") as FontVariation
+		_check(ours.variation_embolden == stock.variation_embolden and ours.variation_transform == stock.variation_transform, "%s keeps its look" % style)
+		_check(_missing_glyphs(SAMPLES[1], ours) == 0, "%s renders Khmer" % style)
 	get_tree().quit(1 if _failed else 0)
 
 

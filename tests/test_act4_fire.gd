@@ -3,6 +3,7 @@ extends Node
 ## lights, the segment runner puts fires in and out by the part's data, and every segment 4 part has fires.
 
 const FireEffects := preload("res://scenes/world/fire_effects.gd")
+const GraphicsQuality := preload("res://scenes/world/graphics_quality.gd")
 const SegmentRunner := preload("res://scenes/systems/segment_runner.gd")
 
 var _passed := 0
@@ -34,6 +35,20 @@ func _ready() -> void:
 			particles += 1
 			all_emit = all_emit and child.emitting
 	_check(particles == 3 and all_emit, "each fire has flames, smoke and embers, all emitting")
+	var totals: Array[int] = []
+	for level in 3:
+		fx.apply_graphics(level)
+		var total := 0
+		for part: GPUParticles3D in fire.find_children("*", "GPUParticles3D", true, false):
+			total += part.amount if part.emitting else 0
+		totals.append(total)
+	_check(totals[0] <= 56 and totals[0] < totals[1] and totals[1] < totals[2], "Low burns no more than before, Medium and High more (%s)" % [totals])
+	_check(fx._lights.filter(func(l: OmniLight3D) -> bool: return l.shadow_enabled).size() == 1, "on High one fire casts shadows")
+	fx.apply_graphics(0)
+	_check(fx.light_count() == 3 and fx._lights.all(func(l: OmniLight3D) -> bool: return not l.shadow_enabled), "on Low every fire keeps its light, without shadows")
+	_check(fire.has_node("Ground/Bed") and not fire.get_node("Ground/Ash").emitting, "Low keeps the ash bed and drops the falling ash")
+	get_tree().call_group("graphics_listeners", "apply_graphics")
+	_check(fire.get_node("Ground/Ash").emitting == (GraphicsQuality.level() > 0), "the pause menu's change reaches burning fires")
 	var many: Array = []
 	for i in 12:
 		many.append({"at": [i, i]})

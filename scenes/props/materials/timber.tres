@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/timber/albedo.png" id="1_aeggo"]
+[ext_resource type="Texture2D" path="res://art/textures/timber/normal.png" id="2_ysv78"]
+[ext_resource type="Texture2D" path="res://art/textures/timber/roughness.png" id="3_l61vy"]
+
+[resource]
+albedo_texture = ExtResource("1_aeggo")
+roughness_texture = ExtResource("3_l61vy")
+normal_enabled = true
+normal_texture = ExtResource("2_ysv78")
+texture_filter = 5
