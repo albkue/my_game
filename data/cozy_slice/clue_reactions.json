@@ -1,0 +1,64 @@
+{
+  "_note": "DRAFT lines for the author to replace. Keep the ids. rith uses self_talk (one line, said once). Everyone else uses talk_option: prompt is the choice, lines are the answer.",
+  "rith": {
+    "culvert_tally": { "self_talk": "Marks in fives. Somebody has been counting down here." },
+    "estate_spout": { "self_talk": "Clean water, straight out of the wall, in the dry season." },
+    "night_cart": { "self_talk": "A loaded cart under a dark cloth. No name on it, and the lamp turned low." }
+  },
+  "mae_srey": {
+    "culvert_tally": { "talk_option": {
+      "prompt": "I saw marks on the culvert wall.",
+      "lines": ["In fives? My mother counted rice jars that way.", "You count what you are afraid of running out of."]
+    } },
+    "estate_spout": { "talk_option": {
+      "prompt": "There is a spout in the estate wall.",
+      "lines": ["Running? Now?", "And here I use the rice water twice."]
+    } },
+    "night_cart": { "talk_option": {
+      "prompt": "Do you ever hear wheels at night?",
+      "lines": ["When the fire is low, yes. I tell Chenda it is thunder."]
+    } }
+  },
+  "ta_som": {
+    "culvert_tally": { "talk_option": {
+      "prompt": "Someone scratched a tally in the culvert.",
+      "lines": ["That low, it can only be cut when the gate is shut.", "Whoever it was knew the hour."]
+    } },
+    "estate_spout": { "talk_option": {
+      "prompt": "Water runs from the estate wall.",
+      "lines": ["Water never climbs a wall by itself. Someone gave it a road."]
+    } },
+    "night_cart": { "talk_option": {
+      "prompt": "A cart stands by the estate after dark.",
+      "lines": ["At my age one sleeps little. They go by slowly, the way heavy things do."]
+    } }
+  },
+  "cloth_dyer": {
+    "culvert_tally": { "talk_option": {
+      "prompt": "Is this chalk from your stall?",
+      "lines": ["Chalk? No. Mine is all in the dye pots, and I count on my fingers."]
+    } },
+    "estate_spout": { "talk_option": {
+      "prompt": "The estate has running water.",
+      "lines": ["All day? I rinse my indigo in whatever the canal leaves me."]
+    } },
+    "night_cart": { "talk_option": {
+      "prompt": "Have you sold any dark cloth lately?",
+      "lines": ["A piece big enough to hide a cart? I would remember that much dye.", "Nobody asked me."]
+    } }
+  },
+  "lamp_maker": {
+    "culvert_tally": { "talk_option": {
+      "prompt": "Who would work down in the culvert?",
+      "lines": ["Someone with good eyes, or a lamp. Nobody bought one from me for it."]
+    } },
+    "estate_spout": { "talk_option": {
+      "prompt": "Something glints by the estate wall.",
+      "lines": ["At night? I have seen it too. I took it for one of my lanterns."]
+    } },
+    "night_cart": { "talk_option": {
+      "prompt": "Why would a cart keep its lamp so low?",
+      "lines": ["A lamp turned that low is not for seeing by. It is for not being seen."]
+    } }
+  }
+}

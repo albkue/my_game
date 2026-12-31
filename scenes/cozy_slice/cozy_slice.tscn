@@ -1,0 +1,39 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/cozy_slice/cozy_slice.gd" id="1_root"]
+[ext_resource type="Script" path="res://scenes/cozy_slice/cozy_world_builder.gd" id="2_world"]
+[ext_resource type="Script" path="res://scenes/cozy_slice/cozy_player.gd" id="3_player"]
+[ext_resource type="Script" path="res://scenes/cozy_slice/cozy_mood_manager.gd" id="4_mood"]
+[ext_resource type="Script" path="res://scenes/cozy_slice/cozy_ambience.gd" id="5_amb"]
+[ext_resource type="Script" path="res://scenes/cozy_slice/cozy_activities.gd" id="6_act"]
+[ext_resource type="Script" path="res://scenes/cozy_slice/cozy_mystery.gd" id="7_mys"]
+[ext_resource type="Script" path="res://scenes/cozy_slice/cozy_hud.gd" id="8_hud"]
+
+[node name="CozySlice" type="Node3D"]
+script = ExtResource("1_root")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+shadow_enabled = true
+
+[node name="World" type="Node3D" parent="."]
+script = ExtResource("2_world")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+script = ExtResource("3_player")
+
+[node name="MoodManager" type="Node" parent="."]
+script = ExtResource("4_mood")
+
+[node name="Ambience" type="Node" parent="."]
+script = ExtResource("5_amb")
+
+[node name="Activities" type="Node" parent="."]
+script = ExtResource("6_act")
+
+[node name="Mystery" type="Node" parent="."]
+script = ExtResource("7_mys")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("8_hud")
